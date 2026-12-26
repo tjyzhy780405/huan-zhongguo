@@ -35,7 +35,9 @@ canvas{display:block}
 #speedNum{font-size:58px;font-variant-numeric:tabular-nums;font-style:italic}
 #speedUnit{font-size:15px;letter-spacing:.12em}
 #hint{position:absolute;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);background:rgba(5,32,58,.62);border:1.5px solid rgba(140,230,255,.55);color:#eaf9ff;font-weight:700;font-size:15px;padding:6px 18px;border-radius:999px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
-#fps{position:fixed;z-index:25;pointer-events:none;right:16px;top:calc(62px + env(safe-area-inset-top,0px));font-size:11px;color:rgba(255,255,255,.85);font-weight:700;text-shadow:0 1px 3px rgba(0,40,80,.6)}
+/* FPS line: hidden in the menu, shown only during a run (body.playing is
+   added by startRun and removed by toMenu) so screenshots can check fps */
+#fps{display:none;position:fixed;z-index:25;pointer-events:none;right:16px;top:calc(62px + env(safe-area-inset-top,0px));font-size:11px;color:rgba(255,255,255,.85);font-weight:700;text-shadow:0 1px 3px rgba(0,40,80,.6)}
 .topBtns{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:14px;display:flex;gap:9px;pointer-events:auto}
 .roundBtn{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(5,38,70,.55);color:#fff;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .roundBtn:active{transform:scale(.93)}
@@ -117,7 +119,7 @@ body.touch.playing #touch{display:block}
 body.touch #hint{bottom:auto;top:calc(196px + env(safe-area-inset-top,0px));font-size:13px}
 body.touch #speedBox{bottom:calc(216px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.touch #speedNum{font-size:35px}
-body.playing #fps{right:auto;top:auto;left:14px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.playing #fps{display:block;right:auto;top:auto;left:14px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media (max-width:640px){
   /* portrait menu: title/buttons stay top-left, character sits right-down
      (camera offset below) so the two never overlap */
@@ -611,13 +613,13 @@ var LEVEL_DEFS=[
  id:"beijing",scenery:"beijing",laps:2,startY:13,hasLoop:false,loopOffset:14,loopSeg:9,
  tunnel:[3895,3965],
  card:{accent:"#e8b13a",accent2:"#c8372d",
-   desc:{zh:"中轴直道 · 胡同S弯 · 环岛立交",en:"Axis straight · hutong S-bends · ring & interchange"}},
+   desc:{zh:"中轴直道 · 胡同S弯 · 奥林匹克椭圆弯",en:"Axis straight · hutong S-bends · Olympic ellipse"}},
  /* Beijing centreline is its OWN course, not a reskin of Tianjin:
     22 segments, NO helix loop. Chang'an ultra-wide straight (17m) ->
     two 86/84deg moat right-angle corners (R~100m) -> hutong S-bend
     string (9.5m wide, alternating +-40deg) -> Drum Tower roundabout
     (128deg ring) -> Olympic ellipse (600m, -153deg, elevated) ->
-    interchange ramp crossing OVER the gate-tunnel straight
+    Guomao Bridge ramp crossing OVER the gate-tunnel straight
     (+23.6m) and the ellipse crossing over Chang'an (+18.7m) ->
     CBD zigzag (+52/-54/+50) -> Tiantan half-ring (175deg around
     the Hall of Prayer; a full 360deg ring would cross its own
@@ -642,7 +644,7 @@ var LEVEL_DEFS=[
   {len:59.3,yaw:6.000,pitch:2.179,bank:1,w:12}, /* drumExit */
   {len:300.0,yaw:-72.000,pitch:2.617,bank:-7,w:14.5}, /* olympic1 */
   {len:300.0,yaw:-81.027,pitch:0.353,bank:-7,w:14.5}, /* olympic2 */
-  {len:180.0,yaw:-46.000,pitch:1.090,bank:-9,w:11.5}, /* interchange */
+  {len:180.0,yaw:-46.000,pitch:1.090,bank:-9,w:11.5}, /* guomaoRamp */
   {len:170.0,yaw:52.000,pitch:-0.865,bank:8,w:11}, /* cbd1 */
   {len:170.0,yaw:-54.000,pitch:-4.601,bank:-8,w:11}, /* cbd2 */
   {len:170.0,yaw:50.280,pitch:-0.056,bank:8,w:11.5}, /* cbd3 */
@@ -678,54 +680,54 @@ var LEVEL_DEFS=[
  sections:[[0,"长安街段","CHANG'AN AVE"],[420,"金水桥段","JINSHUI BRIDGE"],
   [580,"故宫角楼直角弯","CORNER TOWER HAIRPINS"],[1124,"什刹海胡同S弯","SHICHAHAI HUTONG S"],
   [1564,"鼓楼环岛","DRUM TOWER ROUNDABOUT"],[1883,"奥林匹克椭圆弯","OLYMPIC ELLIPSE"],
-  [2483,"立交匝道","INTERCHANGE RAMP"],[2663,"国贸CBD折线","CBD ZIGZAG"],
+  [2483,"国贸桥段","GUOMAO BRIDGE"],[2663,"国贸CBD折线","CBD ZIGZAG"],
   [3173,"天坛半环弯","TIANTAN HALF-RING"],[3623,"正阳门段","ZHENGYANGMEN"],
   [3895,"城门洞段","GATE TUNNEL"],[4083,"前门大街冲线","QIANMEN SPRINT"]],
  hints:[
   [0,"长安街超宽直道 · 右侧天安门华表 · 全速前进","Chang'an ultra-wide straight · Tiananmen right · full speed"],
   [420,"前方穿金水桥下 · 准备护城河直角弯","Under Jinshui Bridge · moat right-angle corners ahead"],
-  [580,"护城河90°直角弯！左侧故宫角楼","90-degree moat corner! Corner Tower on the left"],
+  [580,"护城河90°直角弯！右侧故宫角楼","90-degree moat corner! Corner Tower on the right"],
   [760,"上护城河金色滑轨！","Take the golden moat rail!"],
   [974,"第二个直角弯 · 前方胡同S弯收窄","Second right-angle corner · narrow hutong S-bends ahead"],
   [1124,"什刹海胡同S弯 · 灰砖墙垂柳夹道 · 右侧北海白塔","Hutong S-bends · grey walls & willows · White Pagoda right"],
   [1450,"前方穿银锭桥下 · 鼓楼环岛在即","Under Yinding Bridge · Drum Tower roundabout ahead"],
   [1564,"分段计时 01 · 绕鼓楼环岛","SPLIT 01 · around the Drum Tower roundabout"],
   [1883,"奥林匹克椭圆大弯 · 粉色跳台穿五环！","Olympic ellipse · pink ramp through the five rings!"],
-  [2150,"椭圆弯高架跨过长安街 · 右侧鸟巢钢网架","Elevated ellipse over Chang'an Ave · Bird's Nest right"],
-  [2483,"立交匝道 · 前方穿斜拉桥下换岸","Interchange ramp · under the cable bridge ahead"],
+  [2150,"椭圆弯高架跨过长安街 · 左侧水立方、鸟巢在前","Elevated ellipse over Chang'an Ave · Water Cube left, Bird's Nest ahead"],
+  [2483,"国贸桥段 · 前方穿国贸桥下进CBD","Guomao Bridge ahead · under the arch bridge into the CBD"],
   [2663,"CBD玻璃峡谷折线弯 · 右侧央视大裤衩","CBD glass-canyon zigzag · CCTV loop right"],
   [3000,"左侧中国尊 · 跳台穿环进天坛半环弯","China Zun left · ramp through the ring into the Tiantan half-ring"],
-  [3173,"分段计时 02 · 天坛祈年殿半环弯 · 蓝瓦三重檐在左","SPLIT 02 · half-ring bend past the Hall of Prayer, blue triple eaves left"],
+  [3173,"分段计时 02 · 天坛祈年殿半环弯 · 蓝瓦三重檐在右","SPLIT 02 · half-ring bend past the Hall of Prayer, blue triple eaves right"],
   [3623,"前门大街 · 右侧正阳门箭楼","Qianmen St · Zhengyangmen arrow tower right"],
   [3850,"前方城门洞下穿 — 跟着金币线","Gate tunnel ahead — follow the coin line"],
   [4083,"出城门洞！前门大街铛铛车轨道冲线！","Out of the gate tunnel! Qianmen tram-track sprint!"]],
- autoStops:[110,430,800,1180,1600,1980,2150,2500,2700,3030,3250,3680,3925,4120],
+ autoStops:[110,430,800,1180,1600,1980,2120,2500,2700,3030,3250,3720,3925,4120],
  landmarks:[
-  {key:"tiananmen",name:"天安门",cn:"天安门",en:"TIANANMEN",form:"platform",s:240,side:-1,dist:78,faceS:0,blend:0.7,hl:44,hd:16,zone:96},
+  {key:"tiananmen",name:"天安门",cn:"天安门",en:"TIANANMEN",form:"platform",s:300,side:-1,dist:50,faceS:40,blend:0.7,hl:44,hd:16,zone:96,scale:1.15},
   {key:"jinshui",name:"金水桥",cn:"金水桥",en:"JINSHUI BRIDGE",form:"bridgeCross",s:500,side:1,dist:0,faceS:200,blend:0,hl:80,hd:12,zone:130},
-  {key:"corner",name:"故宫角楼",cn:"故宫角楼",en:"CORNER TOWER",form:"platform",s:650,side:1,dist:52,faceS:420,blend:0.7,hl:30,hd:20,zone:84},
-  {key:"baita",name:"北海白塔",cn:"北海白塔",en:"WHITE PAGODA",form:"island",s:1200,side:-1,dist:68,faceS:1000,blend:0.6,hl:30,hd:30,zone:96},
+  {key:"corner",name:"故宫角楼",cn:"故宫角楼",en:"CORNER TOWER",form:"platform",s:650,side:-1,dist:46,faceS:400,blend:0.7,hl:30,hd:12,zone:84,scale:1.12},
+  {key:"baita",name:"北海白塔",cn:"北海白塔",en:"WHITE PAGODA",form:"island",s:1300,side:-1,dist:50,faceS:1060,blend:0.6,hl:30,hd:18,zone:96,scale:1.1},
   {key:"yinding",name:"银锭桥",cn:"银锭桥",en:"YINDING BRIDGE",form:"bridgeCross",s:1500,side:1,dist:0,faceS:1250,blend:0,hl:76,hd:12,zone:124},
-  {key:"gulou",name:"鼓楼",cn:"鼓楼",en:"DRUM TOWER",form:"platform",s:1690,side:1,dist:84,faceS:1564,blend:0.55,hl:34,hd:20,zone:100},
-  {key:"niaochao",name:"鸟巢",cn:"鸟巢",en:"BIRD'S NEST",form:"plaza",s:2220,side:-1,dist:124,faceS:1950,blend:0.5,hl:54,hd:40,zone:140},
-  {key:"shuili",name:"水立方",cn:"水立方",en:"WATER CUBE",form:"plaza",s:2020,side:1,dist:80,faceS:1883,blend:0.5,hl:52,hd:36,zone:118},
-  {key:"cable",name:"斜拉桥",cn:"斜拉桥",en:"CABLE BRIDGE",form:"bridgeCross",s:2570,side:1,dist:0,faceS:2400,blend:0,hl:84,hd:12,zone:132},
-  {key:"cctv",name:"央视总部",cn:"央视总部",en:"CCTV HQ",form:"plaza",s:2750,side:-1,dist:78,faceS:2663,blend:0.6,hl:40,hd:30,zone:110},
-  {key:"zun",name:"中国尊",cn:"中国尊",en:"CHINA ZUN",form:"plaza",s:3080,side:1,dist:84,faceS:3003,blend:0.6,hl:30,hd:30,zone:104},
-  {key:"tiantan",name:"天坛祈年殿",cn:"天坛祈年殿",en:"TEMPLE OF HEAVEN",form:"platform",s:3340,side:1,dist:100,faceS:3173,blend:0.55,hl:40,hd:40,zone:112},
-  {key:"zhengyang",name:"正阳门",cn:"正阳门",en:"ZHENGYANGMEN",form:"platform",s:3750,side:-1,dist:64,faceS:3623,blend:0.7,hl:44,hd:22,zone:100}],
+  {key:"gulou",name:"鼓楼",cn:"鼓楼",en:"DRUM TOWER",form:"platform",s:1600,side:-1,dist:56,faceS:1360,blend:0.6,hl:34,hd:20,zone:100,scale:1.12},
+  {key:"shuili",name:"水立方",cn:"水立方",en:"WATER CUBE",form:"plaza",s:2050,side:1,dist:58,faceS:1830,blend:0.55,hl:52,hd:24,zone:118,scale:1.12},
+  {key:"niaochao",name:"鸟巢",cn:"鸟巢",en:"BIRD'S NEST",form:"plaza",s:2320,side:1,dist:72,faceS:2080,blend:0.55,hl:54,hd:40,zone:140,scale:1.15},
+  {key:"guomao",name:"国贸桥",cn:"国贸桥",en:"GUOMAO BRIDGE",form:"bridgeCross",s:2570,side:1,dist:0,faceS:2400,blend:0,hl:84,hd:12,zone:132},
+  {key:"cctv",name:"央视总部",cn:"央视总部",en:"CCTV HQ",form:"plaza",s:2820,side:-1,dist:68,faceS:2620,blend:0.6,hl:40,hd:30,zone:110},
+  {key:"zun",name:"中国尊",cn:"中国尊",en:"CHINA ZUN",form:"plaza",s:3050,side:1,dist:74,faceS:2850,blend:0.6,hl:30,hd:30,zone:104},
+  {key:"tiantan",name:"天坛祈年殿",cn:"天坛祈年殿",en:"TEMPLE OF HEAVEN",form:"platform",s:3260,side:-1,dist:88,faceS:3060,blend:0.55,hl:40,hd:40,zone:112,scale:1.1},
+  {key:"zhengyang",name:"正阳门",cn:"正阳门",en:"ZHENGYANGMEN",form:"platform",s:3800,side:-1,dist:48,faceS:3560,blend:0.7,hl:44,hd:14,zone:100,scale:1.12}],
  strings:{
   zh:{docTitle:"超级库珀 · 北京拉力",
    subtitle:function(a,b){return "☀ 北京拉力 | 单圈"+a+"公里 ×2圈="+b+"公里 · 8车竞速";},
    subtitleTT:function(a,b){return "☀ 北京拉力 · 计时赛 | 单圈"+a+"公里 ×2圈="+b+"公里 · 挑战最佳成绩";},
-   menuFoot:"北京城市拉力 · 8 车竞速 · 封闭环线跑 2 圈（长安街超宽直道 → 护城河双直角弯 → 什刹海胡同S弯 → 鼓楼环岛 → 奥林匹克椭圆弯 → 立交匝道 → CBD折线 → 天坛半环弯 → 正阳门 → 城门洞 → 前门大街冲线）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
-   creditsBody:"（Wikimedia Commons 真实照片卡通化贴图+凹凸/粗糙度贴图，贴于按实物比例重做的三维模型）：天安门 张瑜 公有领域 · 故宫角楼 武舒 CC BY-SA 3.0 · 北海白塔 Czzhermit CC BY-SA 4.0 · 鼓楼 Gary Todd CC0、Bjoertvedt CC BY-SA 4.0 · 鸟巢 CEphoto/Uwe Aranas CC BY-SA 3.0 · 水立方 Jorge Láscar CC BY 2.0 · 央视总部 Hugh Llewelyn CC BY-SA 2.0 · 中国尊 N509FZ CC BY-SA 4.0 · 天坛 star5112 CC BY-SA 2.0、xiquinhosilva CC BY 2.0 · 正阳门 Windmemories CC BY-SA 4.0。矮建筑在临水平台/展示岛上，金水桥、银锭桥、斜拉桥跨赛道换岸，左岸老北京、右岸新北京。",
+   menuFoot:"北京城市拉力 · 8 车竞速 · 封闭环线跑 2 圈（长安街超宽直道 → 护城河双直角弯 → 什刹海胡同S弯 → 鼓楼环岛 → 奥林匹克椭圆弯 → 国贸桥 → CBD折线 → 天坛半环弯 → 正阳门 → 城门洞 → 前门大街冲线）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
+   creditsBody:"（Wikimedia Commons 真实照片卡通化贴图+凹凸/粗糙度贴图，贴于按实物比例重做的三维模型）：天安门 张瑜 公有领域 · 故宫角楼 武舒 CC BY-SA 3.0 · 北海白塔 Czzhermit CC BY-SA 4.0 · 鼓楼 Gary Todd CC0、Bjoertvedt CC BY-SA 4.0 · 鸟巢 CEphoto/Uwe Aranas CC BY-SA 3.0 · 水立方 Jorge Láscar CC BY 2.0 · 央视总部 Hugh Llewelyn CC BY-SA 2.0 · 中国尊 N509FZ CC BY-SA 4.0 · 天坛 star5112 CC BY-SA 2.0、xiquinhosilva CC BY 2.0 · 正阳门 Windmemories CC BY-SA 4.0。矮建筑在临水平台/展示岛上，金水桥、银锭桥、国贸桥跨赛道换岸，左岸老北京、右岸新北京。",
    tunnelMsg:"☀ 城门洞",gateMid:"前门大街",tunnelIn:"☀ 城门洞",tunnelOut:"长安街 ☀",rallyBanner:"北京拉力"},
   en:{docTitle:"SUPERDUPER COOPER · Beijing Rally",
    subtitle:function(a,b){return "☀ BEIJING RALLY | "+a+" KM × 2 LAPS = "+b+" KM · 8 RACERS";},
    subtitleTT:function(a,b){return "☀ BEIJING RALLY · TIME TRIAL | "+a+" KM × 2 LAPS = "+b+" KM · BEAT YOUR BEST";},
-   menuFoot:"Beijing city rally · 8 racers · closed circuit, 2 laps (Chang'an ultra-wide straight → moat right-angle corners → hutong S-bends → Drum Tower roundabout → Olympic ellipse → interchange ramp → CBD zigzag → Tiantan half-ring → Zhengyangmen → gate tunnel → Qianmen sprint) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
-   creditsBody:" (Wikimedia Commons photos, cartoonised with bump/roughness maps onto true-proportion 3D models): Tiananmen Zhang Yu, public domain · Corner Tower Wu Shu CC BY-SA 3.0 · White Pagoda Czzhermit CC BY-SA 4.0 · Drum Tower Gary Todd CC0, Bjoertvedt CC BY-SA 4.0 · Bird's Nest CEphoto/Uwe Aranas CC BY-SA 3.0 · Water Cube Jorge Láscar CC BY 2.0 · CCTV HQ Hugh Llewelyn CC BY-SA 2.0 · China Zun N509FZ CC BY-SA 4.0 · Temple of Heaven star5112 CC BY-SA 2.0, xiquinhosilva CC BY 2.0 · Zhengyangmen Windmemories CC BY-SA 4.0. Low buildings sit on waterfront platforms/islands; Jinshui, Yinding and cable bridges cross the track between old-Beijing and new-Beijing banks.",
+   menuFoot:"Beijing city rally · 8 racers · closed circuit, 2 laps (Chang'an ultra-wide straight → moat right-angle corners → hutong S-bends → Drum Tower roundabout → Olympic ellipse → Guomao Bridge → CBD zigzag → Tiantan half-ring → Zhengyangmen → gate tunnel → Qianmen sprint) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
+   creditsBody:" (Wikimedia Commons photos, cartoonised with bump/roughness maps onto true-proportion 3D models): Tiananmen Zhang Yu, public domain · Corner Tower Wu Shu CC BY-SA 3.0 · White Pagoda Czzhermit CC BY-SA 4.0 · Drum Tower Gary Todd CC0, Bjoertvedt CC BY-SA 4.0 · Bird's Nest CEphoto/Uwe Aranas CC BY-SA 3.0 · Water Cube Jorge Láscar CC BY 2.0 · CCTV HQ Hugh Llewelyn CC BY-SA 2.0 · China Zun N509FZ CC BY-SA 4.0 · Temple of Heaven star5112 CC BY-SA 2.0, xiquinhosilva CC BY 2.0 · Zhengyangmen Windmemories CC BY-SA 4.0. Low buildings sit on waterfront platforms/islands; Jinshui, Yinding and Guomao bridges cross the track between old-Beijing and new-Beijing banks.",
    tunnelMsg:"☀ GATE TUNNEL",gateMid:"QIANMEN ST",tunnelIn:"☀ GATE TUNNEL",tunnelOut:"CHANG'AN AVE ☀",rallyBanner:"BEIJING RALLY"}}
 }
 ];
@@ -867,13 +869,15 @@ function repaintDynTex(){for(var i=0;i<dynTex.length;i++){var d=dynTex[i];
 /* ================= difficulty + game mode =================
    Difficulty scales AI cruise speed, boost threshold, mistake rate,
    lane-decision interval, rubber-band strength and launch delay.
-   Normal = the original tuning. Easy slows the pack enough for a
-   newcomer to fight for the podium; hard adds pressure through pace
-   and a stronger (still capped, no-teleport) rubber band. */
+   Normal keeps the pack within reach of a clean player run (cruise
+   just under the player's, boost held back at the launch, rubber
+   band from 70m). Easy slows the pack enough for a newcomer to fight
+   for the podium; hard adds pressure through pace and a stronger
+   (still capped, no-teleport) rubber band. */
 var DIFFS={
- easy:  {cruise:-4.6,boostAt:26,mistake:2.3,lane:1.55,bandBehind:1.6,bandAhead:-4.8,bandRange:210,launch:0.28,aggro:0.35,itemUse:1.7},
- normal:{cruise:0,   boostAt:0, mistake:1.0,lane:1.0, bandBehind:3.2,bandAhead:-3.0,bandRange:260,launch:0,   aggro:1.0, itemUse:1.0},
- hard:  {cruise:2.7, boostAt:-15,mistake:0.32,lane:0.60,bandBehind:4.7,bandAhead:-1.1,bandRange:350,launch:-0.06,aggro:1.7,itemUse:0.55}
+ easy:  {cruise:-6.2,boostAt:34,mistake:2.3,lane:1.55,bandBehind:1.2,bandAhead:-7.0,bandRange:170,bandStart:60,launch:0.34,aggro:0.35,itemUse:1.7,boostDelay:7},
+ normal:{cruise:-1.7,boostAt:20,mistake:1.0,lane:1.0, bandBehind:3.4,bandAhead:-5.6,bandRange:190,bandStart:70,launch:0.10,aggro:1.0, itemUse:1.0,boostDelay:5},
+ hard:  {cruise:1.3, boostAt:-8,mistake:0.32,lane:0.60,bandBehind:4.7,bandAhead:-2.2,bandRange:300,bandStart:110,launch:-0.04,aggro:1.7,itemUse:0.55,boostDelay:2.5}
 };
 var DIFF="normal",MODE="race"; /* MODE: race | tt (time trial) */
 try{
@@ -2146,9 +2150,16 @@ function buildLmLabels(plans){
        }else if(y<170&&x<320)x=320;
      }
      var op=1;
-     op*=clamp((470-dist)/130,0,1);
+     /* only on this landmark's own stretch: straight-line distance
+        alone would label buildings on other legs across the circuit */
+     if(typeof state!=="undefined"&&state!=="menu"
+        &&typeof P!=="undefined"&&P){
+       var dsL=wrapDiff(L.plan.s-P.s);
+       if(dsL<-140||dsL>460)op=0;
+     }
+     op*=clamp((560-dist)/150,0,1);
      op*=clamp((dist-17)/20,0,1);
-     op*=clamp((facing-0.18)/0.25,0,1);
+     op*=clamp((facing-0.05)/0.25,0,1);
      op*=clamp((1.04-Math.abs(_lv.x))/0.16,0,1);
      op*=clamp((1.06-Math.abs(_lv.y))/0.18,0,1);
      if(_lv.z>1)op=0;
@@ -2594,8 +2605,7 @@ function beijingWorld(){
    outer.rotation.y=Math.atan2(-f.R.z,f.R.x);
    scene.add(outer);
    var deckY=f.pos.y+12.4,len=plan.hl*2;
-   var isCable=plan.key==="cable";
-   var deckMat=isCable?M.steel:M.white;
+   var deckMat=M.white;
    lmBox(outer,len,2.2,13,0,deckY,0,deckMat);
    lmBox(outer,len,0.7,10.6,0,deckY+1.4,0,lmStd(0x565a5e,0.9));
    [-1,1].forEach(function(sd){
@@ -2603,14 +2613,7 @@ function beijingWorld(){
      for(var bx=-len/2+4;bx<len/2-2;bx+=6.5)
        lmBox(outer,0.65,2.3,0.65,bx,deckY+1.9,sd*6.1,deckMat);
    });
-   if(isCable){
-     lmBox(outer,4.5,58,4.5,0,deckY+24,0,M.white);
-     lmBox(outer,7,4,7,0,deckY+54,0,M.red);
-     for(var ci=-3;ci<=3;ci++){if(!ci)continue;
-       lmStrut(outer,new V3(0,deckY+50,0),new V3(ci*19,deckY+2,5.4),0.22,M.steel);
-       lmStrut(outer,new V3(0,deckY+50,0),new V3(ci*19,deckY+2,-5.4),0.22,M.steel);
-     }
-   }else{
+   {
      var arch=new THREE.Mesh(new THREE.TorusGeometry(38,3.2,10,30,Math.PI),M.white);
      arch.position.y=deckY-9;arch.scale.y=0.42;outer.add(arch);
      var arch2=new THREE.Mesh(new THREE.TorusGeometry(24,2.4,10,26,Math.PI),M.white);
@@ -2644,7 +2647,7 @@ function beijingWorld(){
    sign.position.set(0,deckY+7.6,7.2);outer.add(sign);
    plan.x=f.pos.x;plan.z=f.pos.z;plan.deckY=deckY;plan.bridgeLen=len;
    plan.clearance=+(deckY-1.1-f.pos.y).toFixed(1);
-   plan.height=deckY+(isCable?56:14);
+   plan.height=deckY+14;
    outer.updateMatrixWorld(true);
    plan.labelPos=outer.localToWorld(new V3(0,plan.height+7,0));
  }
@@ -2671,11 +2674,46 @@ function beijingWorld(){
    var topY=plan.form==="plaza"?7:clamp(plan.trackY-13,9,19);
    var baseY=platform(outer,plan,topY);
    var inner=new THREE.Group();inner.position.y=baseY;outer.add(inner);
-   var h=builders[plan.key]?builders[plan.key](inner):30;
+   if(plan.scale)inner.scale.setScalar(plan.scale);
+   var h=(builders[plan.key]?builders[plan.key](inner):30)*(plan.scale||1);
    plan.islandTop=topY;plan.height=baseY+h;
    outer.updateMatrixWorld(true);
    plan.labelPos=outer.localToWorld(new V3(0,baseY+h+8,0));
  });
+ /* ---- Zhengyangmen gate tower over the gate-tunnel portal ---- */
+ (function gateTower(){
+   var plan=LM_BY_KEY.zhengyang;
+   var f=frameAt(TUN0-2);
+   var g=new THREE.Group();
+   g.position.copy(f.pos);
+   g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
+   scene.add(g);
+   /* local +Z = direction of travel; front faces -Z (the approach) */
+   [-1,1].forEach(function(sd){
+     lmBox(g,13,21,10,sd*16.5,10.5,0,M.greyBrick);
+     photoPlane(g,12.6,20.4,sd*16.5,10.5,-5.1,M.zhengBase,Math.PI);
+     lmBox(g,8,14,8,sd*27,7,0,M.greyBrick); /* flanking city wall */
+     hipRoof(g,10,3.4,10,sd*27,14,0,M.greyRoof);
+     lanternRow(g,2,sd*13.5,sd*19.5,19.2,-5.8,0.9);
+   });
+   lmBox(g,46,7,10,0,24.5,0,M.redWall); /* lintel over the arch */
+   photoPlane(g,45,6.6,0,24.5,-5.1,M.zhengTop,Math.PI);
+   var sign=new THREE.Mesh(new THREE.BoxGeometry(17,3.4,0.5),lmPlaque(plan));
+   sign.position.set(0,24.5,-5.7);sign.rotation.y=Math.PI;g.add(sign);
+   lmBox(g,36,13,9,0,34.5,0,M.red);
+   photoPlane(g,35,12.6,0,34.5,-4.6,M.zhengTop,Math.PI);
+   [-1,1].forEach(function(sd){
+     for(var row=0;row<3;row++)for(var col=0;col<3;col++)
+       lmBox(g,0.5,2.6,2.0,sd*18.2,30.5+row*4.2,-2.6+col*2.6,M.dark);
+   });
+   hipRoof(g,44,7,16,0,41,0,M.greyRoof);
+   lmBox(g,24,6,8,0,48,0,M.red);
+   photoPlane(g,23,5.6,0,48,-4.1,M.zhengTop,Math.PI);
+   hipRoof(g,32,6.5,14,0,51,0,M.greyRoof);
+   lanternRow(g,7,-18,18,27.4,-5.8,0.9);
+   g.updateMatrixWorld(true);
+   plan.labelPos=g.localToWorld(new V3(0,60,0));
+ })();
  /* ---- banks: old Beijing left/west, new Beijing right/east ---- */
  function zoneAt(s){
    if(s<1124)return "imperial";
@@ -4391,32 +4429,32 @@ gates.forEach(function(gt){
  var bj=LEVEL.scenery==="beijing";
  var pillarMat=new THREE.MeshStandardMaterial({color:bj?0xa83226:0x0e7d99,roughness:0.55,metalness:0.15,emissive:bj?0x4a1008:0x063d4d,emissiveIntensity:0.6});
  [-1,1].forEach(function(sd){
-   var pil=new THREE.Mesh(new THREE.BoxGeometry(bj?1.25:0.9,9.5,bj?1.25:0.9),pillarMat);
-   pil.position.set(sd*half,4.75,0);pil.castShadow=true;g.add(pil);
+   var pil=new THREE.Mesh(new THREE.BoxGeometry(bj?1.25:0.9,11.5,bj?1.25:0.9),pillarMat);
+   pil.position.set(sd*half,5.75,0);pil.castShadow=true;g.add(pil);
    if(bj){ /* stone base + bracket block, paifang style */
      var base=new THREE.Mesh(new THREE.BoxGeometry(2.0,1.6,2.0),
        new THREE.MeshStandardMaterial({color:0xc9bfa8,roughness:0.9}));
      base.position.set(sd*half,0.8,0);g.add(base);
      var brk=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.8,1.6),
        new THREE.MeshStandardMaterial({color:0x1d6e5a,roughness:0.6,emissive:0x0a3028,emissiveIntensity:0.6}));
-     brk.position.set(sd*half,9.2,0);g.add(brk);
+     brk.position.set(sd*half,11.2,0);g.add(brk);
    }
    var cap=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.7,1.5),
      new THREE.MeshStandardMaterial({color:bj?0xe8b13a:0x19f2e2,emissive:bj?0x8a5c00:0x0aa8b8,emissiveIntensity:1.9}));
-   cap.position.set(sd*half,9.8,0);g.add(cap);
+   cap.position.set(sd*half,11.8,0);g.add(cap);
    if(bj){var orb=new THREE.Mesh(new THREE.SphereGeometry(0.62,10,8),
      new THREE.MeshStandardMaterial({color:0xe8262d,emissive:0xa81208,emissiveIntensity:1.2,roughness:0.5}));
-     orb.scale.y=0.86;orb.position.set(sd*half,7.6,0.95);g.add(orb);}
+     orb.scale.y=0.86;orb.position.set(sd*half,9.6,0.95);g.add(orb);}
  });
  var banner=new THREE.Mesh(new THREE.BoxGeometry(half*2+1,2.1,0.5),
    new THREE.MeshStandardMaterial({map:gt.checker?checkerTex:bannerTex(gt.text,gt.bg,"#ffffff"),roughness:0.5,emissive:0x222222,emissiveIntensity:0.4}));
- banner.position.y=8.6;g.add(banner);
+ banner.position.y=10.6; /* clear of the far camera */g.add(banner);
  if(bj){ /* glazed-tile paifang roof over the banner */
    var roof=new THREE.Mesh(_prismGeo,new THREE.MeshStandardMaterial({color:0xd89218,roughness:0.6,emissive:0x5e3800,emissiveIntensity:0.55}));
-   roof.scale.set(half*2+3.4,2.0,3.4);roof.position.y=9.7;g.add(roof);
+   roof.scale.set(half*2+3.4,2.0,3.4);roof.position.y=11.7;g.add(roof);
    var ridge=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,half*1.1,8),
      new THREE.MeshStandardMaterial({color:0xd8a820,roughness:0.4,metalness:0.6,emissive:0x6a4a00,emissiveIntensity:0.7}));
-   ridge.rotation.z=Math.PI/2;ridge.position.y=11.85;g.add(ridge);
+   ridge.rotation.z=Math.PI/2;ridge.position.y=13.85;g.add(ridge);
  }
  orientOnTrack(g,gt.s,0,0);scene.add(g);
 });
@@ -4636,7 +4674,8 @@ function updateCoinMatrices(playerS,time){
    if(c.taken&&raceT>=c.hideUntil)c.taken=false; /* rival-eaten coins return */
    var cds=Math.abs(c.s-(((playerS%TRACK_LEN)+TRACK_LEN)%TRACK_LEN));
    if(cds>TRACK_LEN/2)cds=TRACK_LEN-cds;
-   if(c.taken||cds>210||(state==="menu"&&cds<22)){
+   if(c.taken||cds>210||(state==="menu"&&cds<22)
+      ||c.pos.distanceToSquared(camera.position)<5.3){
      if(!c.hidden){c.hidden=true;_cm.compose(_cz,_cq,_cz);coinInst.setMatrixAt(i,_cm);}
      continue;}
    c.hidden=false;
@@ -5089,7 +5128,7 @@ function resetRacer(r,slot){
  r.finished=false;r.finishTime=null;r.lap=1;r.steerVis=0;
  r.targetX=g.x;r.laneTimer=rand(0.4,1.4);r.mistakeT=0;r.mistakeCd=rand(6,20);
  r.crashCd=0;r.scrapeCd=0;r.launchDelay=r.def?Math.max(0,r.def.launch+diffP().launch):0;
- r.item=null;r.itemCd=0;r.shieldT=0;r.mushT=0;r.magnetT=0;r.spinT=0;r.spinA=0;
+ r.item=null;r.itemCd=0;r.shieldT=0;r.mushT=0;r.magnetT=0;r.spinT=0;r.spinA=0;r.crashT=0;
  r.rampOffset=rand(-2.2,2.2);r.loopOffset=rand(-2.8,2.8);r.squash=0;
 }
 function resetPlayer(){
@@ -5098,7 +5137,7 @@ function resetPlayer(){
    squash:0,shake:0,dashKick:0,crashCd:0,scrapeCd:0,splitIdx:0,finished:false,airDashed:false,
    statMaxVx:0,statMaxYaw:0,statMinY:999,isPlayer:true,name:"1号 你",nameEn:"You",color:0xe8262d,
    finishTime:null,lap:1,steerVis:0,slot:PLAYER_SLOT,
-   item:null,itemCd:0,shieldT:0,mushT:0,magnetT:0,spinT:0,spinA:0};
+   item:null,itemCd:0,shieldT:0,mushT:0,magnetT:0,spinT:0,spinA:0,crashT:0};
  var g=GRID[PLAYER_SLOT];
  P.s=START_S+g.d;P.x=g.x;P.checkpoint=P.s;
 }
@@ -5248,16 +5287,19 @@ function applyLang(){
  sectionEl.textContent=sectionFor(P.s);
  hintEl.textContent=hintFor(P.s);
  $("camToast").textContent=camAuto?T("camAuto"):T("camLock");
- if(typeof lastFps!=="undefined"&&lastFps>0)renderFpsText(lastFps);
+ if(typeof displayFps!=="undefined"&&displayFps>0)renderFpsText(Math.round(displayFps));
  else fpsEl.textContent=T("fps")(60,"16.7",T("bloomOff"));
  if(lastResult&&$("resultCard").classList.contains("on"))renderResult();
  refreshItemSlot(true);
  if(typeof renderLevelCards==="function")renderLevelCards();
 }
+var displayFps=0;
 function renderFpsText(fps){
  var bloom=bloomPipeline?(bloomScale>0?T("bloomOn"):T("bloomEco")):
    (bloomState==="fallback"?T("bloomFallback"):T("bloomOff"));
- fpsEl.textContent=T("fps")(fps,frameMsEMA.toFixed(1),bloom);
+ /* ms derived from the displayed fps so the two numbers always agree */
+ var ms=fps>0?(1000/fps).toFixed(1):frameMsEMA.toFixed(1);
+ fpsEl.textContent=T("fps")(fps,ms,bloom);
 }
 function setLang(l){
  if(l!=="zh"&&l!=="en")return;
@@ -5307,10 +5349,10 @@ var CAM_MODES=[
 ];
 var CAM_KEYS=["back","backSpeed","backBoost","backNarrow","height","heightH",
  "heightSpeed","lookAhead","lookUp","lat","fov","fovSpeed","fovBoost",
- "fovDash","speedline","vig","side","backAdd","heightAdd"];
+ "fovDash","speedline","vig","side","backAdd","heightAdd","lookSide","lookUpAdd"];
 var camAuto=true;
 try{camAuto=window.localStorage.getItem("cooperCamAuto")!=="lock";}catch(e){}
-var camCur={side:0,backAdd:0,heightAdd:0};
+var camCur={side:0,backAdd:0,heightAdd:0,lookSide:0,lookUpAdd:0};
 CAM_KEYS.forEach(function(k){
  if(camCur[k]===undefined)camCur[k]=CAM_MODES[1][k];});
 var camEffBack=camCur.back,camEffHeight=camCur.height,camToastTimer=null;
@@ -5320,7 +5362,7 @@ var camShotAge=99,camPackHold=0,camBoostHold=0,camCrashHold=0,
     camOverride=null;
 function camShot(id,mode,opts){
  var sh={id:id,mode:mode,side:0,tau:0.3,pri:10,special:null,
-   posRate:11,lookRate:13,backAdd:0,heightAdd:0};
+   posRate:11,lookRate:13,backAdd:0,heightAdd:0,lookSide:0,lookUpAdd:0};
  if(opts)for(var k in opts)sh[k]=opts[k];
  return sh;
 }
@@ -5329,7 +5371,7 @@ function directorReset(){
  camPackHold=camBoostHold=camCrashHold=camFinalHold=0;
  camPrevLap=1;camOverride=null;
  CAM_KEYS.forEach(function(k){
-   camCur[k]=(k==="side"||k==="backAdd"||k==="heightAdd")?0:CAM_MODES[1][k];});
+   camCur[k]=(CAM_MODES[1][k]===undefined)?0:CAM_MODES[1][k];});
 }
 function showCamToast(){
  var t=$("camToast");
@@ -5351,9 +5393,9 @@ function gridCamPose(stage,playerPos){
     ahead reads behind them. 3: rear-side high, pack diagonal;
     2: low side profile close-up; 1: front three-quarter. */
  var pose={},ds,dx,h,lookF;
- if(stage<=0){ds=-9.5;dx=6.0;h=4.6;lookF=7;}
- else if(stage===1){ds=-2.5;dx=5.0;h=1.8;lookF=0;}
- else{ds=5.4;dx=5.4;h=3.0;lookF=0;}
+ if(stage<=0){ds=-13;dx=7.2;h=6.2;lookF=8;}
+ else if(stage===1){ds=-6.5;dx=7.0;h=3.4;lookF=2;}
+ else{ds=7.5;dx=7.2;h=4.4;lookF=0;}
  var f=frameAt(P.s+ds);
  pose.pos=f.pos.clone().addScaledVector(f.R,P.x+dx)
    .addScaledVector(f.U,h);
@@ -5389,7 +5431,7 @@ function directorDesired(dt){
    var ov={near:camShot("near",0,{tau:0.2,pri:100}),
      standard:camShot("standard",1,{pri:100}),
      far:camShot("far",2,{tau:0.32,pri:100}),
-     loop:camShot("loop",2,{side:5.5,tau:0.38,pri:100}),
+     loop:camShot("loop",2,{side:4.2,tau:0.38,pri:100}),
      tunnel:camShot("tunnel",0,{tau:0.3,pri:100}),
      pack:camShot("pack",2,{side:1.2,tau:0.32,pri:100}),
      boost:camShot("boost",0,{tau:0.2,pri:100}),
@@ -5401,14 +5443,16 @@ function directorDesired(dt){
    var stage=Math.floor(countdownT/0.68);
    if(stage<3)return camShot("grid"+(3-stage),1,
      {special:"grid",stage:stage,pri:100,tau:0.3});
-   return camShot("go",1,{pri:95,tau:0.3,posRate:4.2,lookRate:4.5,lookAhead:5});
+   return camShot("go",1,{pri:95,tau:0.3,posRate:6.5,lookRate:6,lookAhead:5,heightAdd:2.6});
  }
  if(state==="finished")
    return camShot("celebrate",1,{special:"celebrate",pri:100,tau:0.35});
+ if(state==="paused")
+   return camShot("paused",2,{side:1.6,pri:100,tau:0.35});
  var pw=ws(P.s),prog=P.s-START_S;
  if(camCrashHold>0)return camShot("crash",0,{tau:0.16,pri:95});
  if(pw>LOOP_START-110&&pw<LOOP_END+50)
-   return camShot("loop",2,{side:5.5,tau:0.38,pri:90});
+   return camShot("loop",2,{side:4.2,tau:0.38,pri:90});
  var rampNear=false;
  ramps.forEach(function(r){
    var d=wrapDiff(r.s+14.5-pw);
@@ -5420,13 +5464,45 @@ function directorDesired(dt){
  if(pw>=TUN1&&pw<TUN1+180)
    return camShot("tunnelExit",2,{tau:0.34,pri:78});
  if(camFinalHold>0)return camShot("finalLap",2,{tau:0.32,pri:70});
- if(raceT<1.8)return camShot("go",1,{pri:65,tau:0.3,posRate:5,lookRate:7,lookAhead:12});
+ if(raceT<1.8)return camShot("go",1,{pri:65,tau:0.3,posRate:6.5,lookRate:7,lookAhead:12,heightAdd:1.8});
+ /* landmark glance: portrait half-FOV is only ~23deg, so a trackside
+    landmark leaves the frame long before it is recognisable. On the
+    approach, ease the look point toward it (max ~20deg of yaw, road
+    ahead stays in frame) from the far shot, offset away from it.
+    Outranks the pack shot (also far) so landmarks actually get seen. */
+ var lmShot=landmarkGlance();
+ if(lmShot)return lmShot;
  if(camPackHold>0)return camShot("pack",2,{side:1.2,tau:0.32,pri:60});
  if(playerLap===RACE_LAPS&&(pw>4250||prog>TOTAL_DIST-700)
      &&camAheadGap>0&&camAheadGap<30)
    return camShot("home",0,{tau:0.24,pri:55});
  if(camBoostHold>0)return camShot("boost",0,{tau:0.20,pri:50});
  return camShot("standard",1,{tau:0.30,pri:10});
+}
+function landmarkGlance(){
+ if(state!=="playing")return null;
+ var best=null,bestDs=1e9;
+ for(var i=0;i<LM_PLAN.length;i++){
+   var plan=LM_PLAN[i];
+   if(plan.form==="bridgeCross")continue;
+   var ds=wrapDiff(plan.s-P.s);
+   if(ds>45&&ds<330&&ds<bestDs){best=plan;bestDs=ds;}
+ }
+ if(!best)return null;
+ var f=frameAt(P.s);
+ var dx=best.x-f.pos.x,dz=best.z-f.pos.z;
+ var dl=Math.hypot(dx,dz)||1;dx/=dl;dz/=dl;
+ var fh=Math.hypot(f.F.x,f.F.z)||1,rh=Math.hypot(f.R.x,f.R.z)||1;
+ var cosB=(f.F.x/fh)*dx+(f.F.z/fh)*dz;
+ var sinB=(f.R.x/rh)*dx+(f.R.z/rh)*dz; /* + = landmark toward R */
+ var bearing=Math.atan2(Math.abs(sinB),cosB); /* 0 = dead ahead */
+ if(bearing<0.20)return null; /* already centred */
+ var fade=clamp((330-bestDs)/70,0,1)*clamp((bestDs-45)/55,0,1);
+ var yaw=Math.min(bearing-0.16,0.36)*fade; /* <= ~20deg */
+ if(yaw<0.03)return null;
+ var lookSide=Math.tan(yaw)*40*(sinB>=0?1:-1);
+ return camShot("lm:"+best.key,2,{side:(sinB>=0?-1.8:1.8),tau:0.38,pri:62,
+   lookSide:lookSide,lookUpAdd:1.1*fade});
 }
 function directorUpdate(dt){
  var desired=directorDesired(dt);
@@ -6188,6 +6264,7 @@ function stepPhysics(dt){
  var steer=steerInput();
  var boosting=false;
  P.crashCd=Math.max(0,P.crashCd-dt);P.scrapeCd=Math.max(0,P.scrapeCd-dt);
+ P.crashT=Math.max(0,(P.crashT||0)-dt);
  P.overdrive=Math.max(0,P.overdrive-dt);
  P.shieldT=Math.max(0,P.shieldT-dt);P.mushT=Math.max(0,P.mushT-dt);
  P.magnetT=Math.max(0,P.magnetT-dt);
@@ -6217,6 +6294,7 @@ function stepPhysics(dt){
  /* --- speed --- */
  var target;
  if(P.spinT>0)target=24;
+ else if(P.crashT>0)target=30; /* crash recovery: speed stays down */
  else if(P.overdrive>0)target=88;
  else if(P.mushT>0)target=84;
  else if(P.onRail)target=72;
@@ -6237,15 +6315,16 @@ function stepPhysics(dt){
  /* --- steering: direct lateral translation (lane-change), KartRider-style.
     Left/right slides the car sideways across the road width while the nose
     stays parallel to the track direction — no heading angle, no diagonal
-    cut. Lateral speed is capped small (~6.4m/s at cruise, ~7.4 at top
-    speed), ramps up smoothly, and stops almost immediately on release so
-    the car never darts across lanes. Same model on straights, bends, the
-    helix loop and in the air; the rail pins x as before. --- */
+    cut. Lateral speed caps at ~8.8m/s at cruise (~9.6 boosting),
+    ramps up fast, and stops almost immediately on release so a tap
+    is a small step and a hold crosses the road in about a second
+    without drifting into the edge. Same model on straights, bends,
+    the helix loop and in the air; the rail pins x as before. --- */
  if(!P.onRail){
-   var maxLat=5.0+P.v*0.034;
+   var maxLat=6.2+P.v*0.045;
    var desiredVx=-steer*maxLat;
-   P.vx+=clamp(desiredVx-P.vx,-42*dt,42*dt);
-   if(steer===0)P.vx*=Math.exp(-16*dt);
+   P.vx+=clamp(desiredVx-P.vx,-58*dt,58*dt);
+   if(steer===0)P.vx*=Math.exp(-20*dt);
    P.x+=P.vx*dt;
  }
  /* run stats for the autopilot log: measured lateral speed / nose yaw /
@@ -6317,7 +6396,8 @@ function stepPhysics(dt){
    if(crossed(prevS,P.s,b.s)&&Math.abs(P.x-b.x)<b.w/2+0.75&&P.h<1.35&&b.hitCooldown<=0){
      b.hitCooldown=1.2;
      if(shieldAbsorb(P,"barrier")){P.v*=0.94;return;}
-     P.v*=0.52;P.boost=Math.max(0,P.boost-18);
+     P.v=Math.min(P.v*0.38,26);P.crashT=0.95;
+     P.boost=Math.max(0,P.boost-18);
      P.shake=reducedMotion?0.15:0.85;P.squash=0.9;
      AudioSys.crash();logEvent("barrierHit");bigMessage(T("crash"),"#ff8a8a");
      spawnParticles(trackPoint(b.s,P.x,1.1),30,0xffa03d,5.5,4.5,0.7,10);
@@ -6375,8 +6455,8 @@ function stepPhysics(dt){
    lateral lane-change translation (nose parallel to the road).
    Personalities differ in cruise speed, lane-change frequency, boost
    timing and mistake rate. Rubber-banding is deliberately mild:
-   at most +3.2 m/s when >120m behind the player, -3.0 m/s when
-   >160m ahead, ramped over ~260m — no teleporting, no face-hugging. */
+   at most +3.4 m/s when >120m behind the player, -5.6 m/s when
+   >70m ahead (normal), ramped — no teleporting, no face-hugging. */
 function aiChooseLane(r){
  var ps=ws(r.s),tx=r.targetX;
  /* feature alignment first */
@@ -6432,6 +6512,7 @@ function aiChooseLane(r){
 function stepAI(r,dt){
  var prevS=r.s,ps=ws(r.s);
  r.crashCd=Math.max(0,r.crashCd-dt);r.scrapeCd=Math.max(0,r.scrapeCd-dt);
+ r.crashT=Math.max(0,(r.crashT||0)-dt);
  r.overdrive=Math.max(0,r.overdrive-dt);
  r.mistakeT=Math.max(0,r.mistakeT-dt);
  r.shieldT=Math.max(0,r.shieldT-dt);r.mushT=Math.max(0,r.mushT-dt);
@@ -6483,14 +6564,15 @@ function stepAI(r,dt){
  var gap=(r.s-START_S)-(P.s-START_S);
  var dp=diffP(),band=0;
  if(gap<-120)band=dp.bandBehind*Math.min(1,(-gap-120)/dp.bandRange);
- else if(gap>160)band=dp.bandAhead*Math.min(1,(gap-160)/dp.bandRange);
+ else if(gap>dp.bandStart)band=dp.bandAhead*Math.min(1,(gap-dp.bandStart)/dp.bandRange);
  var cruise=r.def.cruise+dp.cruise;
  var boosting=false,target;
  if(r.spinT>0)target=24;
+ else if(r.crashT>0)target=30;
  else if(r.overdrive>0)target=88;
  else if(r.mushT>0)target=84;
  else if(r.onRail)target=72;
- else if(r.boost>r.def.boostAt+dp.boostAt&&r.v>20&&!f.loop&&r.mistakeT<=0){
+ else if(r.boost>r.def.boostAt+dp.boostAt&&r.v>34&&raceT>dp.boostDelay&&!f.loop&&r.mistakeT<=0){
    target=75;boosting=true;r.boost=Math.max(0,r.boost-21*dt);
  }
  else target=cruise+band;
@@ -6511,9 +6593,9 @@ function stepAI(r,dt){
  r.s+=r.v*dt;
  /* lateral slide (same model/caps as the player) */
  if(!r.onRail){
-   var maxLat=5.0+r.v*0.034;
+   var maxLat=6.2+r.v*0.045;
    var desiredVx=clamp((r.targetX-r.x)*1.7,-maxLat,maxLat);
-   r.vx+=clamp(desiredVx-r.vx,-42*dt,42*dt);
+   r.vx+=clamp(desiredVx-r.vx,-58*dt,58*dt);
    r.x+=r.vx*dt;
    r.steerVis=clamp(-r.vx/maxLat,-1,1);
  }
@@ -6552,7 +6634,8 @@ function stepAI(r,dt){
    if(crossed(prevS,r.s,b.s)&&Math.abs(r.x-b.x)<b.w/2+0.75&&r.h<1.35&&r.crashCd<=0){
      r.crashCd=1.4;
      if(shieldAbsorb(r,"barrier")){r.v*=0.94;return;}
-     r.v*=0.52;r.boost=Math.max(0,r.boost-18);r.squash=0.9;
+     r.v=Math.min(r.v*0.42,28);r.crashT=0.9;
+     r.boost=Math.max(0,r.boost-18);r.squash=0.9;
      if(Math.abs(wrapDiff(r.s-P.s))<140)
        spawnParticles(trackPoint(b.s,r.x,1.1),22,0xffa03d,5,4,0.7,10);
    }
@@ -6789,6 +6872,8 @@ function updateCamera(dt,time){
      var tv=(key==="side")?shot.side
        :(key==="backAdd")?shot.backAdd
        :(key==="heightAdd")?shot.heightAdd
+       :(key==="lookSide")?shot.lookSide
+       :(key==="lookUpAdd")?shot.lookUpAdd
        :(key==="lookAhead"&&shot.lookAhead!==undefined)?shot.lookAhead
        :modeParams[key];
      camCur[key]+=(tv-camCur[key])*camBlend;
@@ -6803,17 +6888,17 @@ function updateCamera(dt,time){
    }else if(shot.special==="celebrate"){
      /* front-side three-quarter tracking shot, slow sway orbit;
         player cruises on, rivals cross the line in the same frame */
-     var ang=0.68+Math.sin(time*0.22)*0.38;
-     var dist=innerWidth<640?13:11.5;
+     var ang=0.68+Math.sin(time*0.22)*0.30;
+     var dist=innerWidth<640?16.5:14.5;
      var cDes=playerPos.clone()
        .addScaledVector(f.F,Math.cos(ang)*dist)
        .addScaledVector(f.R,Math.sin(ang)*dist)
-       .addScaledVector(f.U,2.9);
+       .addScaledVector(f.U,4.4);
      camPos.lerp(cDes,1-Math.exp(-dt*3.0));
      var cLook=playerPos.clone().addScaledVector(f.U,1.35);
      camLook.lerp(cLook,1-Math.exp(-dt*4.0));
      camUp.lerp(f.U,1-Math.exp(-dt*3)).normalize();
-     camEffBack=dist;camEffHeight=2.9;
+     camEffBack=dist;camEffHeight=4.4;
    }else{
      var speedNorm=clamp(P.v/88,0,1);
      var back=camCur.back+camCur.backAdd+speedNorm*camCur.backSpeed
@@ -6837,6 +6922,17 @@ function updateCamera(dt,time){
        back=lerp(back,Math.min(back,16),loopCap);
        height=lerp(height,Math.min(height,5.6),loopCap);
      }
+     /* gate banners (bottom ~9.6m) and bridge decks (~11.3m): cap the
+        far shot's height near them so it never clips through */
+     gates.forEach(function(gt){
+       var gd=Math.abs(wrapDiff(gt.s-(pw-back)));
+       if(gd<26)height=Math.min(height,6.1);
+     });
+     LM_PLAN.forEach(function(plan){
+       if(plan.form!=="bridgeCross")return;
+       var bd=Math.abs(wrapDiff(plan.s-(pw-back)));
+       if(bd<30)height=Math.min(height,8.2);
+     });
      camEffBack=back;camEffHeight=height;
      /* chase on the track spline behind the car, lifted along the road
         normal: through the loop it stays inside the ring following the
@@ -6847,10 +6943,28 @@ function updateCamera(dt,time){
        .addScaledVector(camF.R,camCur.side-P.x*camCur.lat);
      camPos.lerp(desired2,1-Math.exp(-dt*shot.posRate));
      var look2=playerPos.clone().addScaledVector(f.F,camCur.lookAhead)
-       .addScaledVector(f.U,camCur.lookUp);
+       .addScaledVector(f.R,camCur.lookSide)
+       .addScaledVector(f.U,camCur.lookUp+camCur.lookUpAdd);
      camLook.lerp(look2,1-Math.exp(-dt*shot.lookRate));
      camUp.lerp(camF.U,1-Math.exp(-dt*7.5)).normalize();
    }
+ }
+ /* proximity guards: never sit inside the player or a rival car.
+    Push out to a minimum distance; lift over rivals (not in the loop,
+    where world-up would clip the ring). */
+ if(state!=="menu"){
+   var toCam=camPos.clone().sub(playerPos);
+   var camDist=toCam.length();
+   if(camDist<6.5&&camDist>0.001)
+     camPos.copy(playerPos).addScaledVector(toCam,6.5/camDist);
+   var pwNow=ws(P.s),inLoop=pwNow>LOOP_START-40&&pwNow<LOOP_END+40;
+   if(!inLoop&&MODE!=="tt")rivals.forEach(function(r){
+     if(!r.mesh.group.visible)return;
+     var rp=r.mesh.group.position;
+     var ddx=camPos.x-rp.x,ddy=camPos.y-(rp.y+1.1),ddz=camPos.z-rp.z;
+     var dd=Math.sqrt(ddx*ddx+ddy*ddy+ddz*ddz);
+     if(dd<3.6)camPos.y+=(3.6-dd)*0.95;
+   });
  }
  P.shake*=Math.exp(-5.5*dt);
  shakeOffset.set(rand(-1,1),rand(-1,1),rand(-1,1)).multiplyScalar(P.shake*0.35);
@@ -7045,7 +7159,10 @@ function animateWorld(dt,time){
 }
 
 /* ================= main loop ================= */
-var clock=new THREE.Clock(),elapsed=0,fpsFrames=0,fpsTime=0,qualityLevel=0,loadingHidden=false,lastRealT=performance.now();
+/* frame delta via performance.now (THREE.Clock is deprecated in this
+   three build); lastFrameT=0 makes the first frame's rawDt 0, exactly
+   like Clock's autoStart first getDelta() */
+var lastFrameT=0,elapsed=0,fpsFrames=0,fpsTime=0,qualityLevel=0,loadingHidden=false,lastRealT=performance.now();
 var frameMsEMA=16.7,qualityGoodStreak=0,lastFps=0;
 function applyQuality(level){
  qualityLevel=Math.max(0,Math.min(5,level));
@@ -7053,14 +7170,17 @@ function applyQuality(level){
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,prs[qualityLevel]));
  renderer.setSize(innerWidth,innerHeight);
  sun.castShadow=qualityLevel<3&&!softwareGL&&!window.__lite;
- /* shed bloom resolution/radius first, then bloom itself, then pixels */
- bloomScale=[0.18,0.12,0.08,0,0,0][qualityLevel];
+ /* shed bloom resolution/radius first, then bloom itself, then pixels;
+    ?bloom=1 is an explicit force-on (screenshot checks), so it pins */
+ bloomScale=bloomForced?0.18:[0.18,0.12,0.08,0,0,0][qualityLevel];
  resizeBloom();
 }
 P.s=START_S+26;P.x=-1.4;
 function animate(){
  requestAnimationFrame(animate);
- var rawDt=clock.getDelta();
+ var nowFrame=performance.now();
+ var rawDt=lastFrameT?(nowFrame-lastFrameT)/1000:0;
+ lastFrameT=nowFrame;
  var dt=Math.min(rawDt,0.05);
  if(dt<=0)dt=0.016;
  elapsed+=dt;
@@ -7114,7 +7234,11 @@ function animate(){
   }else if(state==="menu"){
     placeCooper(dt,elapsed);placeRivals(dt,elapsed);
   }else if(state==="paused"){
-    /* frozen */
+    /* world frozen; camera still eases to the far paused shot below */
+  }
+  if(state==="paused"){
+    updateCamera(dt,elapsed);
+    if(window.__updateLmLabels)window.__updateLmLabels();
   }
   if(state!=="paused"){
     placeGhost();
@@ -7134,11 +7258,16 @@ function animate(){
   renderFrame();
   /* fps + auto quality */
   var nowReal=performance.now(),frameMsNow=nowReal-lastRealT;
-  fpsFrames++;fpsTime+=frameMsNow/1000;lastRealT=nowReal;
+  /* cap one huge frame (shader compile / tab jank) so a single stall
+     cannot drag the 0.5s average to a bogus near-zero reading */
+  fpsFrames++;fpsTime+=Math.min(frameMsNow,250)/1000;lastRealT=nowReal;
   if(frameMsNow<250)frameMsEMA=frameMsEMA*0.92+frameMsNow*0.08;
   if(fpsTime>=0.5){
-    var fps=Math.round(fpsFrames/fpsTime);lastFps=fps;
-    renderFpsText(fps);
+    var fps=fpsFrames/fpsTime;lastFps=Math.round(fps);
+    /* smoothed display value (quality adaptation below still uses the
+       raw measurement so it reacts immediately) */
+    displayFps=displayFps>0?displayFps+(fps-displayFps)*0.35:fps;
+    renderFpsText(Math.round(displayFps));
     fpsFrames=0;fpsTime=0;
     if((state==="playing"||state==="countdown")&&!AUTO){
       /* aggressive: below ~75fps shed a tier every half second (two
@@ -7257,8 +7386,11 @@ window.__cooperGame={
    overdrive:+P.overdrive.toFixed(2),pos:playerPos,lap:playerLap,ws:Math.round(ws(P.s)),
    prog:Math.round(P.s-START_S),tunnelAmt:+tunnelAmt.toFixed(2),
    camAuto:camAuto,camShot:camShotCur.id,camBack:+camEffBack.toFixed(2),
+   camPos:{x:+camPos.x.toFixed(1),y:+camPos.y.toFixed(1),z:+camPos.z.toFixed(1)},
+   camLook:{x:+camLook.x.toFixed(1),y:+camLook.y.toFixed(1),z:+camLook.z.toFixed(1)},
    camHeight:+camEffHeight.toFixed(2),camFov:+camera.fov.toFixed(1),
-   fps:lastFps,frameMs:+frameMsEMA.toFixed(1),
+   fps:Math.round(displayFps),fpsRaw:lastFps,
+   frameMs:+(displayFps>0?1000/displayFps:frameMsEMA).toFixed(1),
    quality:qualityLevel,bloom:bloomPipeline?bloomScale:0,bloomState:bloomState,
    drawCalls:renderer.info.render.calls,
    triangles:renderer.info.render.triangles};},
@@ -7266,10 +7398,11 @@ window.__cooperGame={
  gotoS:function(s,v){
    if(state==="menu"||state==="countdown"||state==="finished")startRun();
    state="playing";countMsgEl.style.opacity=0;
+   raceT=Math.max(raceT,10);directorReset();
    P.s=s;P.x=0;P.vx=0;P.v=v||40;P.h=0;P.vh=0;P.airborne=false;P.onRail=false;
    P.flip=0;P.flipping=false;autoFrozen=true;
    rivals.forEach(function(r,i){
-     r.s=s+[-26,-14,-6,9,18,30,44][i];r.x=[-2.8,2.6,-3.2,2.9,-2.4,3.3,0.5][i];
+     r.s=s+[20,34,50,68,88,110,134][i];r.x=[-2.8,2.6,-3.2,2.9,-2.4,3.3,0.5][i];
      r.v=v||40;r.h=0;r.airborne=false;r.onRail=false;r.launchDelay=0;
    });
    updateRanking(true);
