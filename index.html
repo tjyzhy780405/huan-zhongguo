@@ -608,7 +608,7 @@ var LEVEL_DEFS=[
   [3380,"崖壁回程 — 前方隧道！","Cliff return — tunnel ahead!"],
   [3668,"海岸隧道 — 跟着金币线走！","SUNSPIRE TUNNEL — follow the coin line!"],
   [4200,"出隧道！津塔天塔在右 · 津湾夹道冲刺！","Out of the tunnel! Jin Tower & Tianta right · Jinwan sprint!"]],
- autoStops:[120,300,1150,1680,1930,2580,3060,3300,4240,4400],
+ autoStops:[120,300,1150,1540,1930,2580,2940,3300,4240,4340],
  landmarks:[
   {key:"clock",name:"世纪钟",cn:"世纪钟",en:"CENTURY CLOCK",form:"island",s:270,side:-1,dist:62,faceS:60,blend:1.0,hl:23,hd:23,zone:62},
   {key:"jiefang",name:"解放桥",cn:"解放桥",en:"JIEFANG BRIDGE",form:"bridgeCross",s:400,side:1,dist:0,faceS:80,blend:0,hl:95,hd:13,zone:152},
@@ -716,7 +716,7 @@ var LEVEL_DEFS=[
   [3623,"前门大街 · 右侧正阳门箭楼","Qianmen St · Zhengyangmen arrow tower right"],
   [3850,"前方城门洞下穿 — 跟着金币线","Gate tunnel ahead — follow the coin line"],
   [4083,"出城门洞！前门大街铛铛车轨道冲线！","Out of the gate tunnel! Qianmen tram-track sprint!"]],
- autoStops:[110,430,800,1180,1600,1980,2120,2500,2700,3030,3250,3720,3925,4120],
+ autoStops:[110,430,560,800,1080,1420,1980,2180,2500,2700,3030,3080,3720,3925,4120],
  landmarks:[
   {key:"tiananmen",name:"天安门",cn:"天安门",en:"TIANANMEN",form:"platform",s:300,side:-1,dist:88,faceS:40,blend:0.7,hl:44,hd:16,zone:96,scale:1.0},
   {key:"jinshui",name:"金水桥",cn:"金水桥",en:"JINSHUI BRIDGE",form:"bridgeCross",s:500,side:1,dist:0,faceS:200,blend:0,hl:80,hd:12,zone:130},
@@ -828,7 +828,7 @@ var LEVEL_DEFS=[
   [3226,"分段计时 02 · 石库门弄堂收窄 · 前方过街楼门洞","SPLIT 02 · shikumen lilong narrows · gatehouse tunnel ahead"],
   [3506,"南京路步行街 · 霓虹老字号夹道 · 跳台穿霓虹环","Nanjing Rd · neon old-brand signs · ramp through the neon ring"],
   [4118,"外滩源回程 · 汇丰银行在右 · 冲线","Bund return · HSBC Building right · sprint home"]],
- autoStops:[150,330,520,740,1120,1460,1780,1980,2190,2400,2800,3060,3345,3900,4200],
+ autoStops:[150,330,520,740,1000,1320,1660,1980,2190,2400,2660,2940,3220,3760,4200],
  landmarks:[
   {key:"hsbc",name:"汇丰银行大楼",cn:"汇丰银行大楼",en:"HSBC BUILDING",form:"platform",s:210,side:-1,dist:58,faceS:40,blend:0.6,hl:46,hd:18,zone:95},
   {key:"customs",name:"海关大楼",cn:"海关大楼",en:"CUSTOMS HOUSE",form:"platform",s:330,side:-1,dist:56,faceS:120,blend:0.6,hl:40,hd:18,zone:90},
@@ -926,7 +926,7 @@ var LEVEL_DEFS=[
   [3584,"分段计时 02 · 朝天门两江交汇 · 来福士朝天扬帆","SPLIT 02 · Chaotianmen confluence · Raffles City sails"],
   [3812,"南滨路回程 · 两江暮色灯火夹道 · 前方山体隧道","Nanbin Rd return · dusk river lights both sides · mountain tunnel ahead"],
   [4200,"出隧道 · 解放碑在前 · 冲线","Out of the tunnel · Jiefangbei ahead · sprint home"]],
- autoStops:[120,150,500,620,840,1250,1820,2180,2600,3190,3460,3590,4120,4380],
+ autoStops:[120,150,500,660,840,1250,1820,2180,2600,3260,3460,3590,4120,4260],
  landmarks:[
   {key:"jiefangbei",name:"解放碑",cn:"解放碑",en:"JIEFANGBEI",form:"platform",s:4420,side:1,dist:103,wx:-70,wz:430,faceS:4250,blend:0.4,hl:46,hd:30,zone:100},
   {key:"hongyadong",name:"洪崖洞",cn:"洪崖洞",en:"HONGYADONG",form:"platform",s:340,side:1,dist:158,wx:-492,wz:214,faceS:40,blend:0.25,hl:78,hd:26,zone:125,scale:0.76},
@@ -4565,28 +4565,72 @@ function chongqingWorld(){
       lmCyl(g,1.7,2.2,28,px,14,15,M.stone,10);
     }
     glowRow(g,9,-48,48,55,12.4,0.7,M.lampGlow);
-    /* dynamic train: front-lit, stripe, windows; slides through */
+    /* dynamic train: blue-white, front-lit, stripe, windows; sized
+       to read at driving distance against the facade (mouth frame
+       spans y27-44, train body y31-41) */
     var train=new THREE.Group();
-    var tBody=lmBox(train,64,8.6,7.6,0,0,0,
-      lmStd(0x1e7fb8,0.35,0.3,{emissive:0x0a3d5e,emissiveIntensity:0.85}));
-    lmBox(train,64.4,2.6,7.9,0,1.1,0,lmStd(0xf2f6fa,0.4,0.2,
-      {emissive:0x5e6a72,emissiveIntensity:0.8}));
-    lmBox(train,63,2.2,7.9,0,3.1,0,lmStd(0xffd98a,0.4,0,
-      {emissive:0xffa812,emissiveIntensity:1.25}));
-    lmBox(train,60,1.6,6.4,0,-4.9,0,M.dark);
+    var tBody=lmBox(train,72,10.4,8.2,0,0,0,
+      lmStd(0x1e8fd0,0.35,0.3,{emissive:0x0d4d78,emissiveIntensity:1.05}));
+    lmBox(train,72.4,3.0,8.5,0,1.4,0,lmStd(0xf2f6fa,0.4,0.2,
+      {emissive:0x7e8a92,emissiveIntensity:0.95}));
+    lmBox(train,71,2.6,8.5,0,3.9,0,lmStd(0xffd98a,0.4,0,
+      {emissive:0xffa812,emissiveIntensity:1.45}));
+    lmBox(train,68,1.8,6.8,0,-5.9,0,M.dark);
     [-1,1].forEach(function(sd){
-      var nose=lmBox(train,5,7.6,7.2,sd*34,-0.2,0,
-        lmStd(0xdfe8f0,0.35,0.3,{emissive:0x39434e,emissiveIntensity:0.5}));
+      var nose=lmBox(train,5.5,9.2,7.8,sd*38.5,-0.2,0,
+        lmStd(0xeaf2f8,0.35,0.3,{emissive:0x4a565f,emissiveIntensity:0.65}));
       nose.rotation.z=sd*0.10;
-      lmBox(train,1.2,6.4,6.6,sd*36.8,-0.2,0,lmStd(0xffb43a,0.4,0.2,
-        {emissive:0x8a5c00,emissiveIntensity:1.0}));
-      var head=new THREE.Mesh(new THREE.SphereGeometry(1.1,10,8),M.lampGlow);
-      head.position.set(sd*36.6,0.6,2.2);train.add(head);
-      var head2=head.clone();head2.position.z=-2.2;train.add(head2);
+      lmBox(train,1.4,7.6,7.2,sd*41.6,-0.2,0,lmStd(0xffb43a,0.4,0.2,
+        {emissive:0xa86a00,emissiveIntensity:1.2}));
+      var head=new THREE.Mesh(new THREE.SphereGeometry(1.35,10,8),M.lampGlow);
+      head.position.set(sd*41.4,0.8,2.5);train.add(head);
+      var head2=head.clone();head2.position.z=-2.5;train.add(head2);
     });
-    train.position.set(0,36,15);g.add(train);
-    cqDyn.push(function(time){
-      train.position.x=Math.sin(time*0.23)*56;
+    train.position.set(-56,36,15);g.add(train);
+    /* Player-triggered crossing (Mike: 列车能在玩家过之前穿过吗):
+       the train waits at one end of the beam and departs when the
+       player is ~4.2s out (150-250m by speed), so the player watches
+       it enter the mouth, fill it, and exit the far side as they pass
+       s=1070. Direction alternates each lap (bidirectional monorail,
+       no teleport back); race and time-trial both trigger, every lap.
+       Train stays on its beam in front of the facade: never on the
+       road, no collision, corridor intrusion unchanged. */
+    var tr={x:-56,dir:1,phase:"wait",speed:24,occ:null,ahead:null};
+    window.__lizibaTrain=tr;
+    var headMeshes=[];
+    train.traverse(function(o){if(o.isMesh&&o.material===M.lampGlow)headMeshes.push(o);});
+    cqDyn.push(function(time,dt){
+      var step=(dt||0.016)*((typeof AUTO!=="undefined"&&AUTO&&
+        !(typeof autoFrozen!=="undefined"&&autoFrozen))?14:1);
+      if(typeof state!=="undefined"&&state==="menu")tr.occ=null;
+      if(tr.phase==="wait"&&typeof P!=="undefined"&&P&&
+         typeof LAP_LEN!=="undefined"&&LAP_LEN>0&&
+         (state==="playing"||state==="finished")){
+        var occ=Math.ceil((P.s-1070)/LAP_LEN);
+        var ahead=1070+occ*LAP_LEN-P.s;
+        tr.ahead=Math.round(ahead);
+        var trig=Math.max(150,Math.min(250,(P.v||40)*4.2));
+        if(ahead>0&&ahead<=trig&&tr.occ!==occ){
+          tr.occ=occ;tr.phase="run";
+          /* finish ~1.1s after the player reaches the building, so
+             enter / inside / exit all happen in front of them */
+          var eta=ahead/Math.max(18,P.v||40);
+          tr.speed=112/Math.max(3.4,Math.min(7,eta+1.1));
+          if(typeof logEvent==="function")logEvent("lizibaTrain");
+        }
+      }
+      if(tr.phase==="run"){
+        tr.x+=tr.dir*tr.speed*step;
+        if(tr.dir>0&&tr.x>=56){tr.x=56;tr.dir=-1;tr.phase="wait";}
+        else if(tr.dir<0&&tr.x<=-56){tr.x=-56;tr.dir=1;tr.phase="wait";}
+      }
+      train.position.x=tr.x;
+      /* leading headlights bright, trailing dim */
+      headMeshes.forEach(function(h){
+        var lead=(h.position.x>0)===(tr.dir>0);
+        var sc=lead?1.55:0.75;h.scale.set(sc,sc,sc);
+      });
+      tr.trainX=Math.round(tr.x);
     });
     return 62;
   },
@@ -5857,14 +5901,16 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
    });
    [-0.40,-0.14,0.14,0.40].forEach(function(fr){
      var x=fr*len;
-     box(g,6.5,9,6.5,x,4.5,-6.2,M.beianStatue);
-     cyl(g,1.15,1.9,6.5,x,12.2,-6.2,M.gold,10);
-     var head=new THREE.Mesh(new THREE.SphereGeometry(1.45,12,10),M.gold);
-     head.position.set(x,16.6,-6.2);g.add(head);
-     box(g,6,2.8,0.55,x,13.6,-8.1,M.gold,0.5);
-     box(g,6,2.8,0.55,x,13.6,-4.3,M.gold,-0.5);
+     box(g,8.5,11,8.5,x,5.5,-6.2,M.beianStatue);
+     cyl(g,1.6,2.6,9,x,15.5,-6.2,M.gold,10);
+     var head=new THREE.Mesh(new THREE.SphereGeometry(2.0,12,10),M.gold);
+     head.position.set(x,21.6,-6.2);g.add(head);
+     box(g,8,3.6,0.6,x,17.6,-8.6,M.gold,0.5);
+     box(g,8,3.6,0.6,x,17.6,-3.8,M.gold,-0.5);
    });
    box(g,len,0.75,0.75,0,2.1,-8.6,M.rimLight);
+   var bplaque=new THREE.Mesh(new THREE.BoxGeometry(19,4.4,0.8),plaqueMat(plan));
+   bplaque.position.set(-len/2+14,6.5,-9.4);bplaque.rotation.y=Math.PI;g.add(bplaque);
    plan.height=deckY+19;plan.bridgeLen=len;
    finishBridge(g,plan,center,yaw,deckY,deckY+27,spots);
  })();
@@ -7520,10 +7566,11 @@ function landmarkGlance(){
  var cosB=(f.F.x/fh)*dx+(f.F.z/fh)*dz;
  var sinB=(f.R.x/rh)*dx+(f.R.z/rh)*dz; /* + = landmark toward R */
  var bearing=Math.atan2(Math.abs(sinB),cosB); /* 0 = dead ahead */
- if(bearing<0.14)return null; /* already centred */
  var fade=clamp((360-bestDs)/70,0,1)*clamp((bestDs-35)/45,0,1);
- var yaw=Math.min(bearing-0.14,0.40)*fade; /* <= ~23deg */
- if(yaw<0.03)return null;
+ if(fade<0.08)return null;
+ /* dead-ahead landmark: still hold the far shot (yaw 0) so the
+    boost near-cam cannot crop it out (Bird's Nest check) */
+ var yaw=Math.min(Math.max(bearing-0.14,0),0.40)*fade; /* <= ~23deg */
  var lookSide=Math.tan(yaw)*44*(sinB>=0?1:-1);
  return camShot("lm:"+best.key,2,{side:(sinB>=0?-2.4:2.4),tau:0.38,pri:62,
    lookSide:lookSide,lookUpAdd:((best.height||0)>80?2.0:1.3)*fade});
@@ -9179,7 +9226,7 @@ function animateWorld(dt,time){
      new THREE.Matrix4().makeBasis(tf2.R,tf2.U,tf2.F));
    if(tu.sp<0)bjTram.rotateY(Math.PI);
  }
- cqDyn.forEach(function(fn){fn(time);});
+ cqDyn.forEach(function(fn){fn(time,dt);});
  birds.forEach(function(b){var u=b.userData;var a=time*u.sp+u.ph;
    b.position.set(u.cx+Math.cos(a)*u.r,u.h+Math.sin(time*0.7+u.ph)*4,u.cz+Math.sin(a)*u.r);
    b.rotation.y=-a+(u.sp>0?0:Math.PI);
@@ -9432,6 +9479,7 @@ window.__cooperGame={
    ranking:raceRanking().map(function(r){return {name:r.name,prog:Math.round(r.s-START_S),
      ws:Math.round(ws(r.s)),x:+r.x.toFixed(1),v:Math.round(r.v),lap:r.lap||playerLap,
      finished:!!r.finished,finishTime:r.finishTime?+r.finishTime.toFixed(2):null,coins:r.coins};})};},
+ get lizibaTrain(){return window.__lizibaTrain||null;},
  get camAuto(){return camAuto;},
  get scene(){return scene;},
  corridorAudit:function(){return window.__corridorAudit();},
