@@ -183,7 +183,7 @@ body.touch #itemSlot{display:none}
 #tItem.empty{opacity:.45;border-color:rgba(255,255,255,.5);background:rgba(5,38,70,.30)}
 @media (max-width:640px){.modeBtn{font-size:14px;padding:8px 16px}.diffOpts .langBtn{min-width:80px;padding:11px 8px;font-size:15.5px}#itemSlot{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-width:104px;font-size:13.5px}}
 /* ---------- level select cards ---------- */
-#levelRow{display:flex;gap:8px;margin-top:14px;pointer-events:auto;width:min(920px,68vw)}
+#levelRow{display:flex;gap:7px;margin-top:14px;pointer-events:auto;width:min(1080px,84vw)}
 .levelCard{flex:1 1 0;min-width:0;text-align:left;cursor:pointer;font-family:inherit;color:#eaf9ff;
  background:linear-gradient(165deg,rgba(8,44,78,.82),rgba(6,30,56,.78));border:2px solid rgba(140,230,255,.45);
  border-radius:14px;padding:10px 12px 9px;box-shadow:0 8px 22px rgba(0,40,80,.35);transition:transform .1s,border-color .1s}
@@ -191,10 +191,10 @@ body.touch #itemSlot{display:none}
 .levelCard.sel{border-color:#ffe45e;background:linear-gradient(165deg,rgba(64,48,6,.88),rgba(40,30,4,.82));
  box-shadow:0 0 0 2px rgba(255,228,94,.55),0 10px 24px rgba(60,40,0,.4)}
 .levelCard .lcTop{display:flex;align-items:center;gap:9px}
-.levelCard .lcRoute{flex:none;width:42px;height:34px}
-.levelCard .lcName{font-size:16px;font-weight:800;font-style:italic;line-height:1.05;color:#fff;white-space:nowrap}
+.levelCard .lcRoute{flex:none;width:38px;height:31px}
+.levelCard .lcName{font-size:15px;font-weight:800;font-style:italic;line-height:1.05;color:#fff;white-space:nowrap}
 .levelCard .lcDesc{display:block;font-size:10.5px;font-weight:700;opacity:.85;line-height:1.35;margin-top:2px}
-.levelCard .lcMeta{display:block;font-size:10.5px;font-weight:800;color:#ffe9a8;margin-top:7px;letter-spacing:.01em;white-space:nowrap}
+.levelCard .lcMeta{display:block;font-size:9.5px;font-weight:800;color:#ffe9a8;margin-top:7px;letter-spacing:.01em;white-space:nowrap}
 .levelCard .lcBest{display:block;font-size:11px;font-weight:700;color:#bfe3f5;margin-top:2px}
 .levelCard .lcBadge{display:none;font-size:10px;font-weight:800;color:#27324a;background:#ffe45e;
  border-radius:999px;padding:2px 8px;margin:3px 0 1px;font-style:normal;width:fit-content}
@@ -209,6 +209,8 @@ body.level-chongqing #subtitle{border-left-color:#ffb43a}
 body.level-chongqing .levelCard.sel{border-color:#ffd98a}
 body.level-xian #subtitle{border-left-color:#ff9d2e}
 body.level-xian .levelCard.sel{border-color:#ffc21f}
+body.level-sichuan #subtitle{border-left-color:#2ee6a8}
+body.level-sichuan .levelCard.sel{border-color:#ff5a3c}
 @media (max-width:640px){
  #levelRow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;max-width:92vw;width:92vw}
  .levelCard{padding:7px 7px 6px;border-radius:11px}
@@ -219,8 +221,8 @@ body.level-xian .levelCard.sel{border-color:#ffc21f}
  .levelCard .lcDesc{display:none}
  .levelCard .lcMeta{font-size:9.5px;margin-top:4px;line-height:1.35}
  .levelCard .lcBest{font-size:9.5px}
- #levelRow .levelCard:last-child{grid-column:1/-1}
- #levelRow .levelCard:last-child .lcDesc{display:block}
+ #levelRow .levelCard:last-child:nth-child(odd){grid-column:1/-1}
+ #levelRow .levelCard:last-child:nth-child(odd) .lcDesc{display:block}
 }
 #autoLog{position:fixed;left:8px;bottom:34px;z-index:26;max-width:92vw;display:none;background:rgba(4,30,52,.82);color:#aef7ff;font:11px/1.5 monospace;padding:6px 10px;border-radius:8px;white-space:pre-wrap;pointer-events:none}
 #errorBox{position:fixed;left:10px;right:10px;top:10px;z-index:99;background:#7a1020;color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:700;display:none;white-space:pre-wrap}
@@ -259,8 +261,8 @@ body.level-xian .levelCard.sel{border-color:#ffc21f}
  try{
    var ql=/[?&]level=([a-z]+)/.exec(location.search);
    var savedLevel=window.localStorage.getItem("cooperLevel");
-   if(ql&&(ql[1]==="tianjin"||ql[1]==="beijing"||ql[1]==="shanghai"||ql[1]==="chongqing"||ql[1]==="xian"))LEVEL_ID=ql[1];
-   else if(savedLevel==="tianjin"||savedLevel==="beijing"||savedLevel==="shanghai"||savedLevel==="chongqing"||savedLevel==="xian")LEVEL_ID=savedLevel;
+   if(ql&&(ql[1]==="tianjin"||ql[1]==="beijing"||ql[1]==="shanghai"||ql[1]==="chongqing"||ql[1]==="xian"||ql[1]==="sichuan"))LEVEL_ID=ql[1];
+   else if(savedLevel==="tianjin"||savedLevel==="beijing"||savedLevel==="shanghai"||savedLevel==="chongqing"||savedLevel==="xian"||savedLevel==="sichuan")LEVEL_ID=savedLevel;
  }catch(e){}
  window.__levelId=LEVEL_ID;
  var LVL_NAME={tianjin:{zh:["天津拉力","超级库珀 · 天津拉力","正在搭建海岸赛道…"],
@@ -272,7 +274,9 @@ body.level-xian .levelCard.sel{border-color:#ffc21f}
                chongqing:{zh:["重庆拉力","超级库珀 · 重庆拉力","正在搭建山城暮色赛道…"],
                         en:["CHONGQING RALLY","SUPERDUPER COOPER · Chongqing Rally","Building the mountain-city dusk track…"]},
                xian:{zh:["西安拉力","超级库珀 · 西安拉力","正在搭建城墙方环赛道…"],
-                        en:["XI'AN RALLY","SUPERDUPER COOPER · Xi'an Rally","Building the city-wall square circuit…"]}};
+                        en:["XI'AN RALLY","SUPERDUPER COOPER · Xi'an Rally","Building the city-wall square circuit…"]},
+               sichuan:{zh:["四川拉力","超级库珀 · 四川拉力","正在搭建锦江竹海赛道…"],
+                        en:["SICHUAN RALLY","SUPERDUPER COOPER · Sichuan Rally","Building the Jinjiang bamboo circuit…"]}};
  var LVN=LVL_NAME[LEVEL_ID][LANG];
  var LS=LANG==="en"?{
    title:"SUPERDUPER COOPER",sub:LVN[0],doc:LVN[1],
@@ -309,7 +313,9 @@ body.level-xian .levelCard.sel{border-color:#ffc21f}
        ?"linear-gradient(180deg,#232a5e,#6d3a63 55%,#e0703e)"
        :(LEVEL_ID==="xian"
          ?"linear-gradient(180deg,#3a2c5e,#8a4a52 55%,#e88a3e)"
-         :"linear-gradient(180deg,#2e6fc4,#bcd9ea)"));}
+         :(LEVEL_ID==="sichuan"
+           ?"linear-gradient(180deg,#0d3a3e,#1d6e5e 55%,#e86a3e)"
+           :"linear-gradient(180deg,#2e6fc4,#bcd9ea)")));}
  var lt=document.getElementById("loadTitle");if(lt)lt.textContent=LS.title;
  var lsub=document.getElementById("loadSub");if(lsub)lsub.textContent=LS.sub;
  var lst=document.getElementById("loadStage");if(lst)lst.textContent=LS.stage;
@@ -1084,6 +1090,112 @@ var LEVEL_DEFS=[
    menuFoot:"Xi'an city rally · golden-red dusk · closed circuit, 2 laps (Yongningmen south wall → Andingmen west wall → Anyuanmen north wall → Huimin St → Bell Tower ring → Changlemen gate tunnel → Huaqing and Mt Li → Terracotta Army → Qujiang lake and Tang Paradise → upright spring loop, roll through the ring → Giant Wild Goose Pagoda fountain plaza → Beilin south-wall return) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
    creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Yongningmen city wall Fyw321 CC BY-SA 3.0 · Bell Tower Windmemories CC BY-SA 4.0 · Drum Tower xiquinhosilva CC BY 2.0 · Huimin St H2v5o68z CC0, 别管我是谁 CC BY-SA 4.0 · Huaqing Pool Larry Koester CC BY 2.0 · Terracotta Army kevinmcgill CC BY-SA 2.0 · Tang Paradise Shirkarni CC BY-SA 4.0 · Qujiang lake Charlie fong, public domain · Giant Wild Goose Pagoda Alex Kwok CC BY-SA 3.0 · Beilin Gary Todd CC0. The crenellated wall hugs the outside of the ring with the moat beyond it, the Bell Tower sits inside its ring bend, and the spring loop hangs over Qujiang lake.",
    tunnelMsg:"☾ CHANGLEMEN GATE",gateMid:"BEILIN SOUTH WALL",tunnelIn:"☾ CHANGLEMEN",tunnelOut:"HUAQING ☾",rallyBanner:"XI'AN RALLY"}}
+},
+{
+ id:"sichuan",scenery:"sichuan",laps:2,startY:31,loopOffset:29.4,loopSeg:0,
+ lapKm:4.35,loopRange:[1502,1767],openTunnel:true,
+ tunnel:[3890,3995],
+ card:{accent:"#2ee6a8",accent2:"#c22e12",
+   desc:{zh:"熊猫基地 · 锦江弹簧环道 · 竹海隧道",en:"Panda Base · Jinjiang spring loop · bamboo tunnel"}},
+ /* Sichuan centreline is Liam's standalone course integrated
+    unchanged (control points + Chaikin x4 + arc-length table,
+    parallel-transport frames): Panda Base -> Kuanzhai Alley ->
+    Jinli/Wuhou Shrine -> Du Fu Thatched Cottage -> JINJIANG
+    UPRIGHT SPRING LOOP (vertical-plane 360deg, R42m, loop top
+    y=101.8m, entry/exit offset 29.4m, car inverted at the top,
+    upright everywhere outside the ring) -> Dujiangyan Fish Mouth
+    -> Qingcheng Mountain -> Leshan Giant Buddha -> Mount Emei
+    Golden Summit -> Jiuzhaigou colourful pools -> bamboo tunnel
+    -> home. Measured: lap 4354.9m (menu 4.35km), loop
+    s 1502-1767, segment bounds u [0,.08,.18,.27,.46,.555,.65,
+    .75,.92], corridor intrusion 0 and label avoidance 0 in the
+    skeleton audit. Integration improvements over the skeleton:
+    real-photo cartoon facade textures with bump/roughness on
+    true-proportion models, panda island moved 190m -> 82m from
+    the centreline with start-line panda statues framing the
+    grid so the pandas read from the chase camera. */
+ segments:[],
+ curve:{width:15,chaikin:4,parallelTransport:true,loopRange:[1502,1767],
+  pointsBefore:[[0,34,580],[-360,28,420],[-600,22,110],[-600,18,-250],
+   [-460,18,-560],[-360,18,-650]],
+  spring:{x0:-260,y:18,z:-650,r:42,pitch:30,steps:36},
+  pointsAfter:[[-40,20,-620],[200,24,-690],[530,44,-530],[730,20,-110],
+   [660,58,300],[340,34,580]]},
+ theme:{fog:0x356e66,fogNear:620,fogFar:3400,hemiSky:0xcfeee0,hemiGround:0x2a3a2a,hemiI:1.22,
+  fill:0x8ad8c0,fillI:0.85,sun:0xffd9a0,sunI:2.0,rim:0xff8a5c,ambientWave:0.03,
+  exposure:1.22,sunDir:[-0.62,0.34,0.42],
+  sky:{horizon:[0.88,0.64,0.46],zenith:[0.04,0.32,0.46],mid:[0.16,0.58,0.55]},
+  cloud:{shade:[0.30,0.48,0.48],lit:[1.0,0.78,0.60]},
+  water:{deep:[0.01,0.20,0.24],mid:[0.03,0.45,0.48],shallow:[0.20,0.80,0.72],glitter:0.8,foam:0.06},
+  curb:["#c8372d","#e8e2d4"],edgeBeam:0x2ee6a8,edgeBeamEm:0x0a5e42,vegetation:"sichuan",
+  road:{tint:0xa8b8b0,emissive:0x0c1e1a,edge:0xff5a3c,edgeEm:0x8a2408,
+   railStripe:"#ff5a3c",vergeTint:0x3d7a4a,vergeEmissive:0x14301c},
+  tunnel:{bore:0x2e4a3a,boreEm:0x0c2418,ridge:0x2e5c46,cap:0x3d7a52,ridgeScale:0.6,arch:0x2ee6a8,arch2:0xffffff,
+   ceil:0xd8ffe8,wall:0x2ee6a8,guide:0xffd23e,apron:0x2c3a34,rib:0x2ee6a8,ribEm:0x0a7a52}},
+ music:{stepMs:205,
+  melody:[659,784,880,784,659,587,659,784,1046,880,784,659,587,523,587,659,784,880,1046,880,784,659,587,659,523,0,587,659,784,0,0,0],
+  bass:[131,0,196,0,220,0,196,0,147,0,220,0,165,0,196,0]},
+ features:{
+  boost:[[160,0],[520,-2],[900,2],[1250,0],[1420,0],[1900,-2],[2300,2],[2680,0],[3080,-2],[3500,0],[3850,0],[4180,0]],
+  barriers:[[880,-2.4,4.8],[2150,2.4,4.8],[2950,-2.4,4.8],[3750,2.6,5.0]],
+  ramps:[[920,0,986],[3560,0,3626]],rail:[180,360,-2.2],
+  gates:[{s:60,checker:true},{s:1502,split:"01"},{s:3266,split:"02"},{s:4006,labelKey:"gateMid"}],
+  itemBoxes:[[260,-3],[620,3],[980,0],[1300,-3],[1900,3],[2250,-3],[2600,3],[2950,0],[3300,-3],[3650,3],[3950,0],[4250,-3]],
+  coins:[["line",80,170,0],["line",195,345,-2.2,1.7,7],["weave",380,560,3.0],
+   ["line",600,860,2.5],["arc",938,1018,0,7.6],["line",1040,1280,0],
+   ["weave",1310,1470,2.8],["loop"],["line",1800,2020,2.5],
+   ["weave",2060,2240,3.0],["line",2280,2520,-2.5],["weave",2560,2760,2.8],
+   ["line",2800,3020,0],["weave",3060,3240,3.0],["line",3300,3520,2.5],
+   ["arc",3578,3658,0,7.6],["weave",3700,3880,2.8],["weave",3900,3990,2.4],
+   ["line",4020,4300,0]]},
+ sections:[[0,"熊猫基地","PANDA BASE"],[348,"宽窄巷子","KUANZHAI ALLEY"],
+  [784,"锦里武侯祠","JINLI & WUHOU SHRINE"],[1176,"杜甫草堂","DU FU THATCHED COTTAGE"],
+  [1502,"锦江弹簧环道","JINJIANG SPRING LOOP"],[2003,"都江堰鱼嘴","DUJIANGYAN FISH MOUTH"],
+  [2417,"青城山","QINGCHENG MOUNTAIN"],[2831,"乐山大佛","LESHAN GIANT BUDDHA"],
+  [3266,"峨眉金顶 · 九寨五彩池","EMEI SUMMIT · JIUZHAIGOU POOLS"],
+  [3880,"竹海隧道","BAMBOO TUNNEL"],[4006,"熊猫基地","PANDA BASE"]],
+ hints:[
+  [0,"熊猫基地出发 · 左侧熊猫岛 · 上金色滑轨","Panda Base start · panda island left · take the gold rail"],
+  [300,"Shift 氮气 · 吃金币补充","Shift = BOOST · grab coins to refill"],
+  [348,"宽窄巷子 · 青砖茶馆火锅霓虹在左","Kuanzhai Alley · grey-brick teahouses and hotpot neon left"],
+  [784,"锦里武侯祠 · 红墙红灯笼在左","Jinli and Wuhou Shrine · red wall and lanterns left"],
+  [1176,"杜甫草堂 · 安顺廊桥九眼桥 · 前方弹簧环道","Du Fu Thatched Cottage · Anshun and Jiuyan bridges · spring loop ahead"],
+  [1400,"前方锦江立式弹簧环道 · 全速准备翻滚","Jinjiang upright spring loop ahead · full speed, get ready to roll"],
+  [1502,"分段计时 01 · 锦江弹簧环道 · 翻滚过环，环顶倒置！","SPLIT 01 · JINJIANG SPRING LOOP · roll through, inverted at the top!"],
+  [2003,"都江堰鱼嘴分水堤在左 · 岷江分流","Dujiangyan Fish Mouth levee left · the Min River splits"],
+  [2417,"青城山道观云雾在左","Qingcheng Mountain temples in the mist, left"],
+  [2831,"乐山大佛临江坐像在左 · 赛道从佛脚前过","Leshan Giant Buddha left · the course passes at its feet"],
+  [3266,"分段计时 02 · 峨眉金顶云海 · 九寨五彩池","SPLIT 02 · Mount Emei Golden Summit sea of clouds · Jiuzhaigou pools"],
+  [3822,"九寨沟五彩池在左 · 前方竹海隧道","Jiuzhaigou colourful pools left · bamboo tunnel ahead"],
+  [3880,"竹海隧道 · 竹拱跨赛道","Bamboo Tunnel · bamboo arches over the course"],
+  [4006,"熊猫基地回程 · 冲线","Panda Base return · sprint home"]],
+ autoStops:[120,242,580,1018,1356,1450,1634,1830,2234,2609,3048,3472,3822,3941,4200],
+ landmarks:[
+  {key:"panda",name:"熊猫基地",cn:"熊猫基地",en:"PANDA BASE",form:"platform",s:242,side:1,dist:82,wx:-427,wz:440,faceS:60,blend:0.35,hl:56,hd:38,zone:105,scale:1.05},
+  {key:"kuanzhai",name:"宽窄巷子",cn:"宽窄巷子",en:"KUANZHAI ALLEY",form:"platform",s:580,side:1,dist:75,wx:-640,wz:132,faceS:380,blend:0.4,hl:58,hd:30,zone:105,scale:1.12},
+  {key:"jinli",name:"锦里武侯祠",cn:"锦里武侯祠",en:"JINLI & WUHOU SHRINE",form:"platform",s:1018,side:1,dist:79,wx:-636,wz:-348,faceS:820,blend:0.4,hl:62,hd:32,zone:110,scale:1.08},
+  {key:"caotang",name:"杜甫草堂",cn:"杜甫草堂",en:"DU FU THATCHED COTTAGE",form:"platform",s:1356,side:1,dist:79,wx:-446,wz:-678,faceS:1180,blend:0.4,hl:50,hd:32,zone:100,scale:1.28},
+  {key:"bridges",name:"安顺廊桥 · 九眼桥",cn:"安顺廊桥 · 九眼桥",en:"ANSHUN & JIUYAN BRIDGES",form:"bridgePair",s:1250,side:1,dist:90,wx:-516,wz:-620,faceS:1050,blend:0,hl:70,hd:30,zone:125},
+  {key:"springLoop",name:"锦江弹簧环道",cn:"锦江弹簧环道",en:"JINJIANG SPRING LOOP",form:"loopCenter",s:1634,side:1,dist:0,wx:-260,wz:-635,faceS:1400,blend:0,hl:60,hd:60,zone:135},
+  {key:"dujiangyan",name:"都江堰鱼嘴",cn:"都江堰鱼嘴",en:"DUJIANGYAN FISH MOUTH",form:"platform",s:2234,side:1,dist:82,wx:214,wz:-744,faceS:2050,blend:0.4,hl:58,hd:36,zone:108,scale:1.15},
+  {key:"qingcheng",name:"青城山",cn:"青城山",en:"QINGCHENG MOUNTAIN",form:"platform",s:2609,side:1,dist:94,wx:596,wz:-546,faceS:2420,blend:0.4,hl:62,hd:44,zone:118},
+  {key:"leshan",name:"乐山大佛",cn:"乐山大佛",en:"LESHAN GIANT BUDDHA",form:"platform",s:3048,side:1,dist:91,wx:790,wz:-100,faceS:2840,blend:0.4,hl:60,hd:36,zone:115},
+  {key:"emei",name:"峨眉山金顶",cn:"峨眉山金顶",en:"MOUNT EMEI GOLDEN SUMMIT",form:"platform",s:3472,side:1,dist:94,wx:688,wz:368,faceS:3280,blend:0.4,hl:58,hd:42,zone:115},
+  {key:"jiuzhai",name:"九寨沟五彩池",cn:"九寨沟五彩池",en:"JIUZHAIGOU COLOURFUL POOLS",form:"platform",s:3822,side:1,dist:85,wx:384,wz:618,faceS:3650,blend:0.4,hl:60,hd:38,zone:110,scale:1.15},
+  {key:"bamboo",name:"竹海隧道",cn:"竹海隧道",en:"BAMBOO TUNNEL",form:"bambooTunnel",s:3941,side:1,dist:0,wx:234,wz:575,faceS:3850,blend:0,hl:30,hd:30,zone:80}],
+ strings:{
+  zh:{docTitle:"超级库珀 · 四川拉力",
+   subtitle:function(a,b){return "☾ 四川拉力 | 单圈"+a+"公里 ×2圈="+b+"公里 · 8车竞速";},
+   subtitleTT:function(a,b){return "☾ 四川拉力 · 计时赛 | 单圈"+a+"公里 ×2圈="+b+"公里 · 挑战最佳成绩";},
+   menuFoot:"四川城市拉力 · 蓝绿山水火锅红 · 封闭环线跑 2 圈（熊猫基地 → 宽窄巷子 → 锦里武侯祠 → 杜甫草堂 → 锦江立式弹簧环道翻滚过环 → 都江堰鱼嘴 → 青城山 → 乐山大佛 → 峨眉金顶 → 九寨五彩池 → 竹海隧道）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
+   creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：宽窄巷子 Daderot CC0 · 锦里 Shizhao CC BY-SA 3.0 · 武侯祠 螺钉 CC BY-SA 4.0 · 杜甫草堂 Daderot CC0 · 安顺廊桥 N509FZ CC BY-SA 4.0 · 都江堰 星星 CC BY-SA 4.0 · 青城山 JianEn Yu CC BY 2.0 · 乐山大佛崖壁 xiquinhosilva CC BY 2.0 · 峨眉金顶 AlexHe34 CC BY-SA 3.0 · 九寨五花海 EditQ CC BY-SA 4.0 · 川剧变脸 cb007 CC BY 2.0 · 竹林 Anonymous0006 CC0 · 熊猫基地竹围 CEphoto, Uwe Aranas CC BY-SA 3.0。赛道骨架由 Liam 的四川关初始化整合：锦江立式弹簧环道半径42米、环顶101.8米、出入口错位29.4米，熊猫吃竹爬树行走动态运行。",
+   tunnelMsg:"☾ 竹海隧道",gateMid:"熊猫基地",tunnelIn:"☾ 竹海隧道",tunnelOut:"熊猫基地 ☾",rallyBanner:"四川拉力"},
+  en:{docTitle:"SUPERDUPER COOPER · Sichuan Rally",
+   subtitle:function(a,b){return "☾ SICHUAN RALLY | "+a+" KM × 2 LAPS = "+b+" KM · 8 RACERS";},
+   subtitleTT:function(a,b){return "☾ SICHUAN RALLY · TIME TRIAL | "+a+" KM × 2 LAPS = "+b+" KM · BEAT YOUR BEST";},
+   menuFoot:"Sichuan city rally · blue-green mountains, hotpot red · closed circuit, 2 laps (Panda Base → Kuanzhai Alley → Jinli & Wuhou Shrine → Du Fu Thatched Cottage → Jinjiang upright spring loop, roll through the ring → Dujiangyan Fish Mouth → Qingcheng Mountain → Leshan Giant Buddha → Mount Emei Golden Summit → Jiuzhaigou pools → bamboo tunnel) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
+   creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Kuanzhai Alley Daderot CC0 · Jinli Shizhao CC BY-SA 3.0 · Wuhou Shrine 螺钉 CC BY-SA 4.0 · Du Fu Thatched Cottage Daderot CC0 · Anshun Bridge N509FZ CC BY-SA 4.0 · Dujiangyan 星星 CC BY-SA 4.0 · Mount Qingcheng JianEn Yu CC BY 2.0 · Leshan cliff xiquinhosilva CC BY 2.0 · Emei Golden Summit AlexHe34 CC BY-SA 3.0 · Jiuzhaigou Five Flower Lake EditQ CC BY-SA 4.0 · Sichuan opera face-changing cb007 CC BY 2.0 · bamboo grove Anonymous0006 CC0 · panda base bamboo CEphoto, Uwe Aranas CC BY-SA 3.0. Course skeleton initialised by Liam's Sichuan level: Jinjiang upright spring loop R42m, top 101.8m, entry/exit offset 29.4m, with live pandas eating, climbing and walking.",
+   tunnelMsg:"☾ BAMBOO TUNNEL",gateMid:"PANDA BASE",tunnelIn:"☾ BAMBOO TUNNEL",tunnelOut:"PANDA BASE ☾",rallyBanner:"SICHUAN RALLY"}}
 }
 
 
@@ -1137,7 +1249,7 @@ zh:{docTitle:"超级库珀 · 天津拉力",titleL1:"超级库珀",
  changeLevel:"换关卡",levelCurrent:"当前关卡",levelBestNone:"最佳 —",
  levelMeta:function(km,laps,n){return "单圈 "+km+" 公里 ×"+laps+"圈 · "+n+" 处地标";},
  levelBest:function(t){return "最佳 "+t;},levelSwitching:function(n){return "正在切换到"+n+"…";},
- levelName_tianjin:"天津拉力",levelName_beijing:"北京拉力",levelName_shanghai:"上海拉力",levelName_chongqing:"重庆拉力",levelName_xian:"西安拉力",gateMid:"崖壁回程",
+ levelName_tianjin:"天津拉力",levelName_beijing:"北京拉力",levelName_shanghai:"上海拉力",levelName_chongqing:"重庆拉力",levelName_xian:"西安拉力",levelName_sichuan:"四川拉力",gateMid:"崖壁回程",
  modeRace:"竞速",modeTT:"计时赛",
  subtitleTT:function(a,b){return "☀ 天津拉力 · 计时赛 | 单圈"+a+"公里 ×2圈="+b+"公里 · 挑战最佳成绩";},
  menuFootTT:"计时赛 · 单人两圈刷成绩（加速带和金币保留，无对手无道具）· 有纪录时半透明幽灵车按最佳单圈陪跑，左上实时显示与最佳的差距 · W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
@@ -1196,7 +1308,7 @@ en:{docTitle:"SUPERDUPER COOPER · Tianjin Rally",titleL1:"SUPERDUPER",
  changeLevel:"CHANGE LEVEL",levelCurrent:"CURRENT",levelBestNone:"BEST —",
  levelMeta:function(km,laps,n){return km+" KM × "+laps+" LAPS · "+n+" LANDMARKS";},
  levelBest:function(t){return "BEST "+t;},levelSwitching:function(n){return "Switching to "+n+"…";},
- levelName_tianjin:"TIANJIN RALLY",levelName_beijing:"BEIJING RALLY",levelName_shanghai:"SHANGHAI RALLY",levelName_chongqing:"CHONGQING RALLY",levelName_xian:"XI'AN RALLY",gateMid:"CLIFF RETURN",
+ levelName_tianjin:"TIANJIN RALLY",levelName_beijing:"BEIJING RALLY",levelName_shanghai:"SHANGHAI RALLY",levelName_chongqing:"CHONGQING RALLY",levelName_xian:"XI'AN RALLY",levelName_sichuan:"SICHUAN RALLY",gateMid:"CLIFF RETURN",
  modeRace:"RACE",modeTT:"TIME TRIAL",
  subtitleTT:function(a,b){return "☀ TIANJIN RALLY · TIME TRIAL | "+a+" KM × 2 LAPS = "+b+" KM · BEAT YOUR BEST";},
  menuFootTT:"Time trial · solo, 2 laps against the clock (boost pads and coins stay, no rivals, no items) · with a record set, a translucent ghost car replays your best lap and the top-left shows your live delta · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
@@ -1713,14 +1825,29 @@ var samples=[],TRACK_LEN=0,segStarts=[];
       heading change ~11.4deg per 10m. Frames are world-up based;
       bank follows signed curvature, capped, so the spiral leans in. */
    var cv=LEVEL.curve,ctrl=[];
-   cv.before.forEach(function(p){ctrl.push(new V3(p[0],p[1],p[2]));});
-   var sp=cv.spiral;
-   for(var si=0;si<=54;si++){
-     var sa=-Math.PI/2+(si/54)*Math.PI*3;
-     ctrl.push(new V3(sp.cx+sp.r*Math.cos(sa),
-       sp.y0+(sp.y1-sp.y0)*(si/54),sp.cz+sp.r*Math.sin(sa)));
+   if(cv.pointsBefore){
+     /* Sichuan (Liam skeleton, integrated unchanged): control points
+        + a TIANJIN-STYLE UPRIGHT SPRING LOOP generated exactly as in
+        the standalone (vertical-plane 360deg, R42m, entry/exit
+        offset 30m along the loop axis), Chaikin x4 as delivered. */
+     cv.pointsBefore.forEach(function(p){ctrl.push(new V3(p[0],p[1],p[2]));});
+     var spr=cv.spring;
+     for(var sj=0;sj<=spr.steps;sj++){
+       var th=sj/spr.steps*Math.PI*2;
+       ctrl.push(new V3(spr.x0+spr.r*Math.sin(th),
+         spr.y+spr.r*(1-Math.cos(th)),spr.z+spr.pitch*sj/spr.steps));
+     }
+     cv.pointsAfter.forEach(function(p){ctrl.push(new V3(p[0],p[1],p[2]));});
+   }else{
+     cv.before.forEach(function(p){ctrl.push(new V3(p[0],p[1],p[2]));});
+     var sp=cv.spiral;
+     for(var si=0;si<=54;si++){
+       var sa=-Math.PI/2+(si/54)*Math.PI*3;
+       ctrl.push(new V3(sp.cx+sp.r*Math.cos(sa),
+         sp.y0+(sp.y1-sp.y0)*(si/54),sp.cz+sp.r*Math.sin(sa)));
+     }
+     cv.after.forEach(function(p){ctrl.push(new V3(p[0],p[1],p[2]));});
    }
-   cv.after.forEach(function(p){ctrl.push(new V3(p[0],p[1],p[2]));});
    var cur=ctrl;
    for(var it=0;it<4;it++){
      var out=[],nn=cur.length;
@@ -1743,10 +1870,43 @@ var samples=[],TRACK_LEN=0,segStarts=[];
      return cur[lo%cur.length].clone().lerp(cur[(lo+1)%cur.length],fr);
    }
    var bankSm=0;
+   /* parallel-transport side vectors (Sichuan spring loop): the
+      world-up frame flips where the tangent goes vertical, so the
+      side vector is carried along the curve by minimal rotation
+      and the closure twist is spread evenly over the lap -- road
+      upright everywhere outside the ring, inverted at the top. */
+   var ptSides=null;
+   if(cv.parallelTransport){
+     var nS=Math.ceil(total),tans=[],sides=[];
+     for(var ti=0;ti<nS;ti++)
+       tans.push(ptAt(ti+3).sub(ptAt(ti-3)).normalize());
+     var side0=new V3(tans[0].z,0,-tans[0].x).normalize();
+     var curSide=side0.clone(),prevTan=tans[0];
+     for(var tj=0;tj<nS;tj++){
+       var qq=new THREE.Quaternion().setFromUnitVectors(prevTan,tans[tj]);
+       curSide=curSide.clone().applyQuaternion(qq);
+       curSide.addScaledVector(tans[tj],-curSide.dot(tans[tj])).normalize();
+       sides.push(curSide.clone());prevTan=tans[tj];
+     }
+     var qEnd=new THREE.Quaternion().setFromUnitVectors(prevTan,tans[0]);
+     var endSide=curSide.clone().applyQuaternion(qEnd);
+     endSide.addScaledVector(tans[0],-endSide.dot(tans[0])).normalize();
+     var mismatch=Math.atan2(
+       new V3().crossVectors(sides[0],endSide).dot(tans[0]),
+       sides[0].dot(endSide));
+     for(var tk=0;tk<nS;tk++){
+       var corr=new THREE.Quaternion()
+         .setFromAxisAngle(tans[tk],-mismatch*tk/nS);
+       sides[tk].applyQuaternion(corr).normalize();
+     }
+     ptSides=sides;
+   }
    for(var sd=0;sd<total;sd+=1){
      var pos2=ptAt(sd);
      var F2=ptAt(sd+3).sub(ptAt(sd-3)).normalize();
-     var R2=new V3(F2.z,0,-F2.x).normalize();
+     var R2=ptSides?ptSides[Math.min(ptSides.length-1,Math.round(sd))].clone()
+       :new V3(F2.z,0,-F2.x).normalize();
+     R2.addScaledVector(F2,-R2.dot(F2)).normalize();
      var U2=new V3().crossVectors(F2,R2).normalize();
      var Fb=ptAt(sd+13).sub(ptAt(sd+7)).normalize();
      var Fa=ptAt(sd-7).sub(ptAt(sd-13)).normalize();
@@ -1754,9 +1914,18 @@ var samples=[],TRACK_LEN=0,segStarts=[];
      var dot=Fa.x*Fb.x+Fa.z*Fb.z;
      var dHead=Math.atan2(crossY,dot)*180/Math.PI; /* deg per 20m */
      var bankT=clamp(-dHead*0.85,-9,9);
+     if(cv.loopRange&&sd>cv.loopRange[0]-70&&sd<cv.loopRange[1]+70)bankT=0;
      bankSm+=(bankT-bankSm)*0.045;
+     var wdt=cv.width;
+     if(cv.loopRange){
+       var ld=sd<cv.loopRange[0]?cv.loopRange[0]-sd
+         :(sd>cv.loopRange[1]?sd-cv.loopRange[1]:0);
+       var lt=clamp(ld/60,0,1);lt=lt*lt*(3-2*lt);
+       wdt=11+(cv.width-11)*lt; /* thin spring band through the ring */
+     }
      samples.push({s:sd,pos:pos2,R:R2,U:U2,F:F2,bank:bankSm,
-       width:cv.width,seg:0,loop:false});
+       width:wdt,seg:0,
+       loop:!!(cv.loopRange&&sd>=cv.loopRange[0]&&sd<=cv.loopRange[1])});
    }
    var lastSm=samples[samples.length-1];
    samples.push({s:total,pos:ptAt(0),R:lastSm.R.clone(),U:lastSm.U.clone(),
@@ -1815,8 +1984,10 @@ var samples=[],TRACK_LEN=0,segStarts=[];
  TRACK_LEN=s;
 })();
 var HAS_LOOP=LEVEL.hasLoop!==false;
-var LOOP_START=HAS_LOOP?segStarts[LEVEL.loopSeg]:-100000;
-var LOOP_END=HAS_LOOP?segStarts[LEVEL.loopSeg+1]:-99999;
+var LOOP_START=LEVEL.loopRange?LEVEL.loopRange[0]
+  :(HAS_LOOP?segStarts[LEVEL.loopSeg]:-100000);
+var LOOP_END=LEVEL.loopRange?LEVEL.loopRange[1]
+  :(HAS_LOOP?segStarts[LEVEL.loopSeg+1]:-99999);
 /* bridge-approach spiral range (Chongqing Huangjuewan): director far
    shot, camera caps, AI lane discipline and vegetation/pier exclusion
    treat it like the loop, without thinning the viaduct section */
@@ -1843,7 +2014,7 @@ samples.forEach(function(sm){
  /* tun: 0 inside the tunnel bore, 1 outside (30m feather at portals) —
     sinks the grass verge and guardrails away inside the tunnel */
  var td=sm.s<TUN0?TUN0-sm.s:(sm.s>TUN1?sm.s-TUN1:0);
- var tt=clamp(td/30,0,1);sm.tun=tt*tt*(3-2*tt);
+ var tt=clamp(td/30,0,1);sm.tun=LEVEL.openTunnel?1:tt*tt*(3-2*tt);
 });
 function frameAt(s,out){
  s=((s%TRACK_LEN)+TRACK_LEN)%TRACK_LEN;
@@ -1964,6 +2135,13 @@ var underTex=canvasTex(256,256,function(c,w,h){
    c.fillStyle="#38281a";for(var xx=0;xx<w;xx+=64)c.fillRect(xx,0,10,h);
    c.fillStyle="#ffb52e";for(var xx2=10;xx2<w;xx2+=64)c.fillRect(xx2,0,3,h);
    c.fillStyle="rgba(232,38,45,0.55)";c.fillRect(0,h/2-2,w,4);
+   return;
+ }
+ if(LEVEL.scenery==="sichuan"){
+   grain(c,w,h,"#1d4a42",["#265c50","#163a34","#2f6e5e"],1600,0.4);
+   c.fillStyle="#102e2a";for(var scx=0;scx<w;scx+=64)c.fillRect(scx,0,10,h);
+   c.fillStyle="#2ee6a8";for(var scx2=10;scx2<w;scx2+=64)c.fillRect(scx2,0,3,h);
+   c.fillStyle="rgba(255,90,60,0.55)";c.fillRect(0,h/2-2,w,4);
    return;
  }
  if(LEVEL.scenery==="beijing"){
@@ -5977,6 +6155,749 @@ function xianWorld(){
  })();
  buildLmLabels(LM_PLAN);
 }
+/* ================= Sichuan world =================
+   Blue-green mountain water + hotpot-red neon, deliberately unlike
+   the other five: Jinjiang river ribbon under the course, bamboo
+   groves, grey-brick old-town banks with lantern strings and
+   hotpot signs, misty green peaks on the horizon. Landmarks are
+   real-photo facades (Wikimedia Commons, credited in CONTROLS)
+   cropped to facade detail on true-proportion models -- no photo
+   plates, no sky/background in any texture, roofs overlap walls.
+   Skeleton/landmark positions are Liam's Sichuan level; the panda
+   island is pulled in from 190m to 82m and start-line panda
+   statues frame the grid so pandas read from the chase camera. */
+function sichuanWorld(){
+ var SW=softwareGL;
+ var rng=20261227;function rnd(){rng=(rng*16807)%2147483647;return (rng-1)/2147483646;}
+ function rr(a,b){return a+rnd()*(b-a);}
+ /* procedural fallbacks */
+ var greyBrickTex=canvasTex(256,256,function(c,w,h){
+   c.fillStyle="#5c6066";c.fillRect(0,0,w,h);
+   c.strokeStyle="rgba(30,32,36,.6)";c.lineWidth=2;
+   for(var y=0;y<=h;y+=20){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
+   for(var x=0;x<=w;x+=42){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}
+   grain(c,w,h,"rgba(0,0,0,0)",["#6d7178","#4c5054","#7d8188"],1200,0.35);});
+ var winTex2=canvasTex(128,256,function(c,w,h){
+   c.fillStyle="#3c4a52";c.fillRect(0,0,w,h);
+   for(var y=10;y<h-12;y+=22)for(var x=8;x<w-10;x+=20){
+     c.fillStyle=Math.random()<0.5?"#ffd98a":"#1c2c34";c.fillRect(x,y,12,14);}});
+ var D="assets/tex/sc/";
+ function toon(name,fallback,opts){
+   opts=opts||{};
+   opts.bumpFile=name+"-bump.jpg";opts.roughFile=name+"-rough.jpg";
+   if(opts.emissiveI==null)opts.emissiveI=0.5;
+   opts.emissiveMap=true;
+   return lmPhoto(D,name+".jpg",fallback,opts);
+ }
+ var M={
+  stone:lmStd(0x9aa49c,0.9),stoneDark:lmStd(0x4c5a52,0.92),
+  white:lmStd(0xf4f1e8,0.6),dark:lmStd(0x1c2422,0.8),
+  steel:lmStd(0xa8b8b2,0.42,0.6),
+  tileRoof:lmStd(0x2c3236,0.88),redWood:lmStd(0x9a3626,0.72,{emissive:0x471408,emissiveIntensity:0.6}),
+  redWall:lmStd(0xa83226,0.85,{emissive:0x3d0d06,emissiveIntensity:0.55}),
+  thatch:lmStd(0x9a7d46,1),gold:lmStd(0xd8a820,0.35,0.75,{emissive:0x6a4a00,emissiveIntensity:0.65}),
+  goldRoof:lmStd(0xc89218,0.5,0.3,{emissive:0x6a3c00,emissiveIntensity:0.8}),
+  green:lmStd(0x2e7a4a,1,0,{emissive:0x0e301c,emissiveIntensity:0.5}),
+  bamboo:lmStd(0x3f9e4d,0.8,{emissive:0x1c5e2a,emissiveIntensity:0.85}),
+  bambooDark:lmStd(0x2a6e38,0.85),
+  lantern:lmStd(0xe8262d,0.5,0,{emissive:0xa81208,emissiveIntensity:1.35}),
+  lampGlow:lmStd(0xffd98a,0.4,0,{emissive:0xffa812,emissiveIntensity:1.7}),
+  hotpotNeon:lmStd(0xff5a3c,0.4,0,{emissive:0xc22e12,emissiveIntensity:1.9}),
+  tealNeon:lmStd(0x2ee6a8,0.4,0,{emissive:0x0a8a5e,emissiveIntensity:1.7}),
+  mist:new THREE.MeshStandardMaterial({color:0xeaf4f2,transparent:true,opacity:0.34,roughness:1}),
+  cloud:new THREE.MeshStandardMaterial({color:0xf2f7f5,transparent:true,opacity:0.72,roughness:1}),
+  pandaWhite:lmStd(0xf4f1e8,0.85),pandaBlack:lmStd(0x1c1e24,0.85),
+  nightWin:new THREE.MeshStandardMaterial({map:winTex2,roughness:0.85,
+    emissive:0x2c2416,emissiveIntensity:0.55}),
+  /* cartoonised real-photo facades (see header note) */
+  kuanzhai:toon("kuanzhai-toon",greyBrickTex,{rough:0.9,bump:1.0,emissiveI:0.72}),
+  jinli:toon("jinli-toon",greyBrickTex,{rough:0.88,bump:1.0,emissiveI:0.78}),
+  wuhou:toon("wuhou-toon",greyBrickTex,{rough:0.9,bump:1.0}),
+  caotang:toon("caotang-toon",greyBrickTex,{rough:0.95,bump:1.0}),
+  anshun:toon("anshun-toon",winTex2,{rough:0.8,bump:0.9,emissiveI:0.75}),
+  dujiangyan:toon("dujiangyan-toon",null,{rough:0.85,bump:0.8,color:0x7ab8a0}),
+  qingcheng:toon("qingcheng-toon",null,{rough:1.0,bump:1.1,color:0x2e6b46,repeat:[3,2]}),
+  leshan:toon("leshan-toon",null,{rough:1.0,bump:1.2,color:0xb8a888,repeat:[2,2],emissiveI:0.34}),
+  leshanBuddha:toon("leshan-toon",null,{rough:0.95,bump:1.0,color:0xe8d8b8,emissive:0x8a6a42,emissiveI:1.0}),
+  emei:toon("emei-toon",winTex2,{rough:0.7,metal:0.2,bump:0.9,emissiveI:0.8}),
+  jiuzhai:toon("jiuzhai-toon",null,{rough:0.25,metal:0.15,bump:0.5,color:0x18b8c9,emissiveI:0.85}),
+  facemask:toon("facemask-toon",null,{rough:0.6,bump:0.7,emissiveI:0.9}),
+  bambooTex:toon("bamboo-toon",null,{rough:0.95,bump:1.0,color:0x3f9e4d,repeat:[3,1]}),
+  pandaTex:toon("panda-toon",null,{rough:0.95,bump:1.0,color:0x8a6a4a,repeat:[2,1]})
+ };
+ /* ---- ground: green basin disc + Jinjiang ribbon under course ---- */
+ var cityTex=canvasTex(512,512,function(c,w,h){
+   c.fillStyle="#2e5c46";c.fillRect(0,0,w,h);
+   for(var i=0;i<90;i++){c.fillStyle=["#386e52","#26503c","#42785c","#5c6e52","#2a6248"][(Math.random()*5)|0];
+     c.fillRect(Math.random()*w,Math.random()*h,30+Math.random()*90,24+Math.random()*70);}
+   c.strokeStyle="rgba(70,90,84,.85)";c.lineWidth=9;
+   for(var x=0;x<=w;x+=86){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}
+   for(var y=0;y<=h;y+=74){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
+   c.strokeStyle="rgba(255,190,120,.5)";c.lineWidth=2;c.setLineDash([10,8]);
+   for(var x2=0;x2<=w;x2+=86){c.beginPath();c.moveTo(x2,0);c.lineTo(x2,h);c.stroke();}
+   c.setLineDash([]);
+ });
+ cityTex.repeat.set(26,26);
+ var ground=new THREE.Mesh(new THREE.CircleGeometry(SW?3000:4200,48),
+   new THREE.MeshStandardMaterial({map:cityTex,roughness:1,color:0xb8d8c4,
+     emissive:0x14281c,emissiveIntensity:0.5}));
+ ground.rotation.x=-Math.PI/2;ground.position.set(TRACK_CX,0.1,TRACK_CZ);
+ scene.add(ground);
+ function ribbon(profile,mat,step){
+   var rows=[];
+   for(var s=0;s<=TRACK_LEN;s+=step)rows.push(Math.min(s,TRACK_LEN-0.01));
+   var posArr=[],uvArr=[],idxArr=[];
+   rows.forEach(function(sv,r){
+     var f=frameAt(sv);
+     var rh=Math.hypot(f.R.x,f.R.z)||1;
+     var rx=f.R.x/rh,rz=f.R.z/rh;
+     profile.forEach(function(p,ci){
+       posArr.push(f.pos.x+rx*p[0],p[1],f.pos.z+rz*p[0]);
+       uvArr.push(ci,sv/18);
+     });
+     if(r>0){var a=(r-1)*profile.length,b=r*profile.length;
+       for(var c2=0;c2<profile.length-1;c2++)
+         idxArr.push(a+c2,b+c2,a+c2+1,b+c2,b+c2+1,a+c2+1);}
+   });
+   var g=new THREE.BufferGeometry();
+   g.setAttribute("position",new THREE.Float32BufferAttribute(posArr,3));
+   g.setAttribute("uv",new THREE.Float32BufferAttribute(uvArr,2));
+   g.setIndex(idxArr);g.computeVertexNormals();
+   var mesh=new THREE.Mesh(g,mat);scene.add(mesh);return mesh;
+ }
+ ribbon([[-48,0.05],[-39,0.32],[-25,0.28],[0,0.28],[25,0.28],[39,0.32],[48,0.05]],seaMat,8);
+ var bankMat=new THREE.MeshStandardMaterial({map:grassCanvas,roughness:1,
+   color:0x8ac49a,emissive:0x18301e,emissiveIntensity:0.55,side:THREE.DoubleSide});
+ ribbon([[37,0.34],[52,1.1],[70,0.2]],bankMat,8);
+ ribbon([[-37,0.34],[-52,1.1],[-70,0.2]],bankMat,8);
+ /* ---- instanced pools ---- */
+ var pools={box:[],prism:[],cyl:[],cone:[],sphere:[]};
+ function pool(kind,x,y,z,sx,sy,sz,ry,color,rz){
+   pools[kind].push({x:x,y:y,z:z,sx:sx,sy:sy,sz:sz,ry:ry||0,rz:rz||0,color:color});
+ }
+ var scTrees=[];
+ function tree(x,y,z,type,sc){scTrees.push({x:x,y:y,z:z,type:type,s:sc||1});}
+ /* distant misty peaks + Chengdu skyline */
+ var peakN=SW?14:26;
+ for(var mi=0;mi<peakN;mi++){
+   var ma=mi/peakN*Math.PI*2+rr(-0.05,0.05),md=rr(1400,2100);
+   var mh=rr(150,300);
+   pool("cone",TRACK_CX+Math.sin(ma)*md,mh/2-8,TRACK_CZ+Math.cos(ma)*md,
+     rr(260,460),mh,rr(260,460),rr(0,3),mi%3?0x3a6e5e:0x2f6258);
+   if(mi%3===0)pool("sphere",TRACK_CX+Math.sin(ma)*md,mh*0.72,TRACK_CZ+Math.cos(ma)*md,
+     150,26,90,ma,0xd8ece4);
+ }
+ var skyN=SW?22:44;
+ for(var si=0;si<skyN;si++){
+   var sa=2.4+si/skyN*1.5,sd=rr(1500,2250);
+   var sx=TRACK_CX+Math.sin(sa)*sd,sz=TRACK_CZ+Math.cos(sa)*sd;
+   var sh=rr(90,300);
+   pool("box",sx,sh/2,sz,rr(44,80),sh,rr(44,80),-sa,[0x3a5a62,0x2e4e5e,0x46666a,0x54485e][si%4]);
+   if(si%5===0)pool("sphere",sx,sh+4,sz,2.4,2.4,2.4,0,0xff5a3c);
+ }
+ /* ---- landmark platforms ---- */
+ function platform(outer,plan,topY){
+   var rx=plan.hl+15,rz=plan.hd+17;
+   var base=lmCyl(outer,1,1.06,topY,0,topY/2,0,M.stoneDark,26);
+   base.scale.set(rx,1,rz);
+   var top=lmCyl(outer,1,1,1.4,0,topY+0.4,0,M.green,26);
+   top.scale.set(rx*0.97,1,rz*0.97);
+   var trim=new THREE.Mesh(new THREE.TorusGeometry(1,0.03,6,44),M.tealNeon);
+   trim.rotation.x=Math.PI/2;trim.scale.set(rx*0.97,rz*0.97,1);
+   trim.position.y=topY+1.15;outer.add(trim);
+   var lampN=SW?0:8;
+   for(var li=0;li<lampN;li++){
+     var la=li/lampN*Math.PI*2;
+     var lx=Math.cos(la)*rx*0.86,lz=Math.sin(la)*rz*0.86;
+     lmCyl(outer,0.16,0.22,6.5,lx,topY+4.2,lz,M.dark,6);
+     var orb=new THREE.Mesh(new THREE.SphereGeometry(0.85,10,8),M.lantern);
+     orb.scale.y=0.86;orb.position.set(lx,topY+7.8,lz);outer.add(orb);
+     if(li%2===0)tree(outer.position.x+lx*0.92,topY+1,outer.position.z+lz*0.92,
+       li%4?"bamboo":"pine",rr(1.2,1.7));
+   }
+   var sign=new THREE.Mesh(new THREE.BoxGeometry(17,3.4,0.5),lmPlaque(plan));
+   sign.position.set(0,topY+4.6,rz*0.92);outer.add(sign);
+   lmCyl(outer,0.22,0.22,4.4,-7,topY+2.2,rz*0.92,M.dark,6);
+   lmCyl(outer,0.22,0.22,4.4,7,topY+2.2,rz*0.92,M.dark,6);
+   return topY+1.1;
+ }
+ function lanternRow(parent,n,x0,x1,y,z,r){
+   if(SW)return;
+   for(var i=0;i<n;i++){
+     var orb=new THREE.Mesh(new THREE.SphereGeometry(r||0.85,10,8),M.lantern);
+     orb.scale.y=0.86;
+     orb.position.set(lerp(x0,x1,n===1?0.5:i/(n-1)),y,z);parent.add(orb);
+   }
+ }
+ function tileRoof(parent,w,h,d,x,y,z,mat,ry){
+   var g=new THREE.Group();g.position.set(x,y,z);if(ry)g.rotation.y=ry;parent.add(g);
+   lmBox(g,w+2.6,0.8,d+2.6,0,0.4,0,mat);
+   lmHip(g,w,h,d,0,0.6,0,mat);
+   var ridgeLen=Math.max(w,d)*0.52;
+   if(w>=d)lmBox(g,ridgeLen,0.8,1.2,0,h+0.7,0,M.redWood);
+   else lmBox(g,1.2,0.8,ridgeLen,0,h+0.7,0,M.redWood);
+   if(!SW)[-1,1].forEach(function(sx){[-1,1].forEach(function(sz){
+     var up=new THREE.Mesh(new THREE.ConeGeometry(0.8,3.0,7),mat);
+     up.position.set(sx*(w/2+0.9),1.7,sz*(d/2+0.9));
+     up.rotation.z=-sx*0.5;up.rotation.x=sz*0.5;g.add(up);
+   });});
+   return g;
+ }
+ function columnRow(parent,n,x0,x1,yBase,height,z,r,mat){
+   if(SW)return;
+   for(var i=0;i<n;i++)
+     lmCyl(parent,r||0.55,r||0.55,height,lerp(x0,x1,n===1?0.5:i/(n-1)),yBase+height/2,z,mat||M.redWood,9);
+ }
+ function bambooClump(parent,x,y,z,n,hgt){
+   for(var i=0;i<n;i++){
+     var bx=x+rr(-4,4),bz=z+rr(-4,4),bh=hgt*rr(0.75,1.15);
+     var stalk=lmCyl(parent,0.32,0.45,bh,bx,y+bh/2,bz,M.bamboo,7);
+     stalk.rotation.z=rr(-0.06,0.06);
+     var leaf=new THREE.Mesh(new THREE.ConeGeometry(2.6,7,6),
+       lmStd(0x57b84f,0.95,0,{emissive:0x1c4a1e,emissiveIntensity:0.5}));
+     leaf.position.set(bx,y+bh+2.4,bz);leaf.rotation.z=rr(-0.5,0.5);parent.add(leaf);
+   }
+ }
+ function neonSign(parent,text,x,y,z,w,ry,bg){
+   function draw(c,cw,ch){
+     c.fillStyle=bg||"#7a1408";c.fillRect(0,0,cw,ch);
+     c.strokeStyle="#ffb43a";c.lineWidth=6;c.strokeRect(8,8,cw-16,ch-16);
+     c.textAlign="center";c.textBaseline="middle";c.fillStyle="#ffe9a8";
+     c.font="800 74px 'PingFang SC','Microsoft YaHei',sans-serif";
+     c.fillText(text,cw/2,ch/2+4);
+   }
+   var tex=canvasTex(384,128,draw);
+   var m=new THREE.Mesh(new THREE.BoxGeometry(w,w/3,0.6),
+     new THREE.MeshStandardMaterial({map:tex,roughness:0.5,
+       emissive:0xffffff,emissiveMap:tex,emissiveIntensity:0.85}));
+   m.position.set(x,y,z);if(ry)m.rotation.y=ry;parent.add(m);return m;
+ }
+ /* ---- panda model (dynamic actors) ---- */
+ function makePanda(scale){
+   var g=new THREE.Group();
+   function sph(r,x,y,z,mat,sx,sy,sz){
+     var m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat);
+     m.position.set(x,y,z);if(sx)m.scale.set(sx,sy,sz);g.add(m);return m;
+   }
+   sph(7,0,6.5,0,M.pandaWhite,1,0.92,1.15);
+   sph(5,0,13.5,5.5,M.pandaWhite);
+   [-1,1].forEach(function(sd){
+     sph(1.9,sd*3.6,17.6,4.6,M.pandaBlack);
+     sph(1.35,sd*1.87,14.2,10.1,M.pandaBlack,1,1.35,0.45);
+     var arm=lmCyl(g,1.7,2,8,sd*5.6,7,4,M.pandaBlack,9);
+     arm.rotation.z=sd>0?-0.6:0.6;
+     var leg=lmCyl(g,2,2.4,7,sd*4.5,2.6,6.5,M.pandaBlack,9);
+     leg.rotation.x=1.15;
+   });
+   sph(0.9,0,12.6,10.4,M.pandaBlack);
+   g.scale.setScalar(scale||1);
+   return g;
+ }
+ var pandaActors=[];
+ var builders={
+  panda:function(g){
+    /* display island: bamboo grove, enclosure fence with real
+       bamboo-stem photo texture, three live pandas */
+    var isle=lmCyl(g,58,64,3,0,1.5,0,M.green,28);isle.scale.set(1,1,0.72);
+    for(var i=0;i<9;i++){
+      var a=i/9*Math.PI*2;
+      bambooClump(g,Math.cos(a)*42,2.6,Math.sin(a)*28,SW?2:4,rr(20,30));
+    }
+    /* front enclosure wall (photo bamboo stems) + rail */
+    lmBox(g,86,7,1.6,0,5.5,34,M.pandaTex);
+    lmBox(g,88,0.8,2.2,0,9.2,34,M.bambooDark);
+    for(var fx=-40;fx<=40;fx+=10)lmCyl(g,0.35,0.35,9,fx,4.5,34,M.bambooDark,7);
+    var eater=makePanda(1.75);eater.position.set(-16,2.8,14);eater.rotation.y=0.5;g.add(eater);
+    var stalk=lmCyl(g,0.7,0.9,17,-8,10,20,M.bamboo,7);stalk.rotation.z=0.5;
+    pandaActors.push({obj:eater,kind:"eat",y0:2.8});
+    lmCyl(g,2.4,3.4,34,26,17,-10,lmStd(0x5a4230,1),9);
+    var canopy=new THREE.Mesh(new THREE.SphereGeometry(15,14,10),
+      lmStd(0x3e8a44,1,0,{emissive:0x14301a,emissiveIntensity:0.5}));
+    canopy.position.set(26,40,-10);canopy.scale.y=0.78;g.add(canopy);
+    var climber=makePanda(1.25);climber.position.set(30,17,-5);climber.rotation.z=-0.3;g.add(climber);
+    pandaActors.push({obj:climber,kind:"climb",y0:17});
+    var walker=makePanda(1.7);walker.position.set(4,2.8,24);g.add(walker);
+    pandaActors.push({obj:walker,kind:"walk",y0:2.8});
+    neonSign(g,"熊猫基地",0,15,35.2,26,0,"#0d4a3a");
+    return 48;
+  },
+  kuanzhai:function(g){
+    /* grey-brick teahouse row, photo shopfronts, hotpot neon */
+    for(var i=0;i<5;i++){
+      var bx=(i-2)*27,bh=24+((i*13)%14),bz=(i%2)*10-5;
+      lmBox(g,25,bh,24,bx,bh/2,bz,M.kuanzhai);
+      tileRoof(g,29,5.5,28,bx,bh-0.4,bz,M.tileRoof);
+      lanternRow(g,4,bx-9,bx+9,bh-3,bz+13.2,0.8);
+      columnRow(g,4,bx-10,bx+10,0,bh-4,bz+12.4,0.5,M.dark);
+    }
+    lmBox(g,120,2,30,0,1,14,M.stoneDark);
+    neonSign(g,"火锅",-27,43,8,24,0);
+    neonSign(g,"宽窄巷子",27,45,8,30,0,"#123a4a");
+    lanternRow(g,11,-55,55,17,19,0.95);
+    return 44;
+  },
+  jinli:function(g){
+    /* Wuhou red wall + Jinli lantern street behind it */
+    lmBox(g,132,15,4,0,7.5,20,M.redWall);
+    lmBox(g,134,1.6,6,0,15.6,20,M.tileRoof);
+    for(var i=0;i<4;i++){
+      var bx=(i-1.5)*34,bh=22+((i*11)%10);
+      lmBox(g,30,bh,26,bx,bh/2,-2,M.jinli);
+      tileRoof(g,34,6,30,bx,bh-0.4,-2,M.tileRoof);
+      lanternRow(g,5,bx-12,bx+12,bh-3,11.8,0.85);
+    }
+    /* shrine gate tier rising through the roofs */
+    lmBox(g,34,20,24,0,26,-14,M.wuhou);
+    tileRoof(g,40,7,30,0,35.6,-14,M.tileRoof);
+    lmBox(g,24,13,18,0,42,-14,M.wuhou);
+    tileRoof(g,30,6.5,24,0,48.2,-14,M.tileRoof);
+    lanternRow(g,13,-60,60,19.5,23.5,1.0);
+    neonSign(g,"锦里",-42,26,12.5,20,0);
+    return 57;
+  },
+  caotang:function(g){
+    /* white-wall thatched cottage + bamboo grove + stele */
+    lmBox(g,58,3,40,0,1.5,0,M.stone);
+    lmBox(g,50,20,32,0,13,0,M.caotang);
+    columnRow(g,7,-21,21,3,20,16.4,0.6,M.dark);
+    var thatch=new THREE.Mesh(new THREE.ConeGeometry(40,17,4),M.thatch);
+    thatch.position.set(0,30,0);thatch.rotation.y=Math.PI/4;thatch.scale.set(1.15,1,0.82);g.add(thatch);
+    lmBox(g,30,14,22,-38,10,-6,M.caotang);
+    tileRoof(g,34,5,26,-38,16.6,-6,M.tileRoof);
+    bambooClump(g,36,2,14,SW?3:6,26);
+    bambooClump(g,-30,2,18,SW?2:5,22);
+    lmBox(g,7,17,2.4,30,8.5,20,M.stoneDark);
+    lmBox(g,9,2,3.4,30,17.8,20,M.tileRoof);
+    lanternRow(g,7,-24,24,20.5,17.4,0.85);
+    return 40;
+  },
+  dujiangyan:function(g){
+    /* fish-mouth levee splitting the river, temple on the bank,
+       mini suspension bridge over the channel */
+    var top=lmCyl(g,52,56,2.4,0,1.2,0,M.dujiangyan,26);top.scale.set(1.15,1,0.78);
+    var wedge=lmCyl(g,4,34,24,0,11,-6,M.stone,3);
+    wedge.scale.set(1,1,2.2);wedge.rotation.y=0.5;
+    lmBox(g,16,5,74,0,2.5,-6,M.stoneDark);
+    [-46,46].forEach(function(dx){
+      var chan=new THREE.Mesh(new THREE.PlaneGeometry(34,86),
+        new THREE.MeshStandardMaterial({color:0x1f8a9e,roughness:0.2,metalness:0.3,
+          emissive:0x0a3a4a,emissiveIntensity:0.7}));
+      chan.rotation.x=-Math.PI/2;chan.position.set(dx,2.8,0);g.add(chan);
+    });
+    lmBox(g,34,22,26,30,13,-30,M.qingcheng);
+    tileRoof(g,40,6.5,32,30,23.6,-30,M.tileRoof);
+    lmBox(g,24,14,20,30,30,-30,M.caotang);
+    tileRoof(g,30,6,26,30,36.6,-30,M.tileRoof);
+    /* suspension footbridge across the front channel */
+    lmBox(g,74,1.6,7,0,13,30,M.redWood);
+    [-34,34].forEach(function(dx){
+      lmBox(g,3,24,3,dx,12,30,M.steel);
+      lmStrut(g,new V3(dx,24,30),new V3(0,14.2,30),0.28,M.steel);
+      lmStrut(g,new V3(dx,24,30),new V3(dx*1.5,8,30),0.28,M.steel);
+    });
+    lanternRow(g,7,-30,30,16.5,34,0.8);
+    return 46;
+  },
+  qingcheng:function(g){
+    /* misty green peak, temple tiers on the slope, waterfall */
+    var peak=new THREE.Mesh(new THREE.ConeGeometry(72,104,10),M.qingcheng);
+    peak.position.set(0,52,-18);g.add(peak);
+    var peak2=new THREE.Mesh(new THREE.ConeGeometry(40,64,9),M.qingcheng);
+    peak2.position.set(-48,32,-24);g.add(peak2);
+    for(var i=0;i<3;i++){
+      var tw=36-i*7,ty=26+i*24,tz=22-i*11;
+      lmBox(g,tw,15,24,0,ty,tz,M.caotang);
+      tileRoof(g,tw+5,5.5,29,0,ty+7.1,tz,M.tileRoof);
+      lanternRow(g,5,-tw/2+4,tw/2-4,ty+5,tz+12.8,0.8);
+    }
+    var fall=new THREE.Mesh(new THREE.PlaneGeometry(9,58),
+      new THREE.MeshStandardMaterial({color:0xcfeef2,transparent:true,opacity:0.75,
+        emissive:0x5e9eb8,emissiveIntensity:0.9,side:THREE.DoubleSide}));
+    fall.position.set(34,32,16);fall.rotation.x=0.24;g.add(fall);
+    if(!SW)for(var mi2=0;mi2<6;mi2++){
+      var mist=new THREE.Mesh(new THREE.SphereGeometry(rr(18,30),12,8),M.mist);
+      mist.scale.y=0.3;
+      mist.position.set(rr(-52,52),rr(30,78),rr(-6,30));g.add(mist);
+    }
+    bambooClump(g,-42,2,24,SW?2:5,24);
+    bambooClump(g,46,2,26,SW?2:5,22);
+    return 100;
+  },
+  leshan:function(g){
+    /* red cliff with seated Buddha geometry in cliff-stone photo
+       texture; course passes at its feet */
+    var cliff=lmBox(g,118,92,30,0,46,-26,M.leshan);
+    cliff.rotation.x=0.05;
+    lmBox(g,96,10,44,0,5,2,M.leshan);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(15.5,20,16),M.leshanBuddha);
+    head.position.set(0,82,2);g.add(head);
+    var bun=new THREE.Mesh(new THREE.SphereGeometry(6.5,12,10),M.leshanBuddha);
+    bun.position.set(0,95,2);g.add(bun);
+    [-14,14].forEach(function(dx){
+      lmCyl(g,2.6,3.4,19,dx,74,2,M.leshanBuddha,9);
+    });
+    lmCyl(g,17,26,52,0,48,0,M.leshanBuddha,16);
+    [-23,23].forEach(function(dx){
+      var arm=lmCyl(g,6,7.5,48,dx,46,7,M.leshanBuddha,11);
+      arm.rotation.z=dx>0?-0.22:0.22;
+      var knee=new THREE.Mesh(new THREE.SphereGeometry(13.5,14,10),M.leshanBuddha);
+      knee.scale.set(1,0.72,1.25);knee.position.set(dx*0.9,20,14);g.add(knee);
+      lmBox(g,12,6,23,dx*0.6,8,20,M.leshanBuddha);
+    });
+    /* face features + robe sash so the figure reads against cliff */
+    [-5.5,5.5].forEach(function(dx){
+      lmBox(g,5.5,1.6,1.2,dx,86,16.8,M.dark);
+      lmBox(g,3.6,1.1,1.2,dx,83.4,17.2,M.dark);
+    });
+    lmBox(g,4.5,2,1.4,0,78.5,17,M.dark);
+    var sash=lmBox(g,7,44,2,-4,50,21,lmStd(0x8a4a34,0.9));
+    sash.rotation.z=0.42;
+    lmBox(g,30,3.2,2,0,34,22,lmStd(0x8a4a34,0.9));
+    var river=new THREE.Mesh(new THREE.PlaneGeometry(130,34),
+      new THREE.MeshStandardMaterial({color:0x1b6f96,roughness:0.2,metalness:0.3,
+        emissive:0x0a3040,emissiveIntensity:0.7}));
+    river.rotation.x=-Math.PI/2;river.position.set(0,1.2,38);g.add(river);
+    bambooClump(g,-52,2,22,SW?2:4,20);
+    bambooClump(g,52,2,22,SW?2:4,20);
+    return 102;
+  },
+  emei:function(g){
+    /* golden summit hall over a sea of clouds, white elephants */
+    var peak=new THREE.Mesh(new THREE.ConeGeometry(74,104,10),M.qingcheng);
+    peak.position.set(0,52,-14);g.add(peak);
+    lmBox(g,66,34,50,0,56,-8,M.qingcheng);
+    lmBox(g,64,6,48,0,72,-6,M.stoneDark);
+    lmBox(g,52,26,38,0,88,-6,M.emei);
+    columnRow(g,7,-22,22,75,26,13.6,0.65,M.gold);
+    tileRoof(g,60,8,46,0,100.6,-6,M.goldRoof);
+    lmBox(g,36,18,28,0,112,-6,M.emei);
+    tileRoof(g,44,8,36,0,120.6,-6,M.goldRoof);
+    lmCyl(g,0.4,1.2,9,0,132,-6,M.gold,8);
+    var fin=new THREE.Mesh(new THREE.SphereGeometry(1.7,10,8),M.lantern);
+    fin.position.set(0,137,-6);g.add(fin);
+    [-30,30].forEach(function(dx){
+      var body=new THREE.Mesh(new THREE.SphereGeometry(6.5,14,10),M.white);
+      body.scale.set(1,0.85,1.3);body.position.set(dx,80,16);g.add(body);
+      var hd=new THREE.Mesh(new THREE.SphereGeometry(4,12,10),M.white);
+      hd.position.set(dx,84,24);g.add(hd);
+      var trunk=lmCyl(g,0.9,1.4,9,dx,78,28,M.white,8);trunk.rotation.x=0.35;
+      lmBox(g,7,2.4,9,dx,86.5,14,M.gold);
+    });
+    if(!SW)for(var ci=0;ci<8;ci++){
+      var cloud=new THREE.Mesh(new THREE.SphereGeometry(rr(20,34),12,8),M.cloud);
+      cloud.scale.y=0.3;
+      var ca=ci/8*Math.PI*2;
+      cloud.position.set(Math.cos(ca)*58,rr(52,68),Math.sin(ca)*44-4);g.add(cloud);
+    }
+    lanternRow(g,7,-24,24,98,14.2,0.9);
+    return 140;
+  },
+  jiuzhai:function(g){
+    /* colourful pools with real pool-water photo texture */
+    var poolCols=[0x18b8c9,0x1f7fd8,0x2ac98a,0xe8c93a,0x7a5fd8,0x18d8b0];
+    for(var i=0;i<9;i++){
+      var px=((i*53)%118)-59,pz=((i*37)%64)-26,pr=13+((i*11)%10);
+      var pool=new THREE.Mesh(new THREE.CylinderGeometry(pr,pr+1.5,2.6,22),M.jiuzhai);
+      pool.position.set(px,2.2+(i%3)*2.6,pz);g.add(pool);
+      var rim=new THREE.Mesh(new THREE.TorusGeometry(pr+0.6,0.7,6,28),
+        lmStd(poolCols[i%poolCols.length],0.4,0.1,
+          {emissive:poolCols[i%poolCols.length],emissiveIntensity:0.55}));
+      rim.rotation.x=Math.PI/2;rim.position.set(px,3.4+(i%3)*2.6,pz);g.add(rim);
+    }
+    var fall=new THREE.Mesh(new THREE.PlaneGeometry(16,30),
+      new THREE.MeshStandardMaterial({color:0xd8f4f2,transparent:true,opacity:0.8,
+        emissive:0x6eb8c8,emissiveIntensity:1.0,side:THREE.DoubleSide}));
+    fall.position.set(-38,17,-34);fall.rotation.x=0.18;g.add(fall);
+    lmBox(g,86,1.6,6,0,5,34,M.redWood);
+    for(var bx=-40;bx<=40;bx+=10)lmCyl(g,0.4,0.4,5,bx,2.5,34,M.dark,7);
+    bambooClump(g,48,2,-24,SW?2:5,26);
+    bambooClump(g,-54,2,18,SW?2:5,24);
+    lanternRow(g,7,-36,36,9,36.5,0.8);
+    return 38;
+  }
+ };
+ /* ---- place platform landmarks ---- */
+ LM_PLAN.forEach(function(plan){
+   if(plan.form!=="platform")return;
+   var f=frameAt(plan.s),rh=Math.hypot(f.R.x,f.R.z)||1;
+   var dist=plan.dist;
+   [0,-10,10,-20,20].forEach(function(off){
+     if(off===0||trackClearance(plan.x,plan.z)>=36)return;
+     var d2=plan.dist+off;
+     var x2=f.pos.x+f.R.x/rh*plan.side*d2,z2=f.pos.z+f.R.z/rh*plan.side*d2;
+     if(trackClearance(x2,z2)>trackClearance(plan.x,plan.z)){
+       plan.x=x2;plan.z=z2;dist=d2;}
+   });
+   plan.dist=dist;
+   var outer=new THREE.Group();outer.name="lm:"+plan.key;
+   outer.position.set(plan.x,0,plan.z);
+   var fp=frameAt(plan.faceS);
+   var tx=f.pos.x+(fp.pos.x-f.pos.x)*plan.blend;
+   var tz=f.pos.z+(fp.pos.z-f.pos.z)*plan.blend;
+   outer.rotation.y=Math.atan2(tx-plan.x,tz-plan.z);
+   scene.add(outer);
+   var topY=clamp(plan.trackY-13,9,19);
+   var baseY=platform(outer,plan,topY);
+   var inner=new THREE.Group();inner.position.y=baseY;outer.add(inner);
+   if(plan.scale)inner.scale.setScalar(plan.scale);
+   var h=(builders[plan.key]?builders[plan.key](inner):30)*(plan.scale||1);
+   plan.islandTop=topY;plan.height=baseY+h;
+   outer.updateMatrixWorld(true);
+   plan.labelPos=outer.localToWorld(new V3(0,baseY+h+8,0));
+ });
+ /* ---- Anshun / Jiuyan covered bridges (Liam positions) ---- */
+ (function bridges(){
+   var plan=LM_BY_KEY.bridges;
+   var grp=new THREE.Group();grp.name="lm:bridges";scene.add(grp);
+   function coveredBridge(x,z,ry,sc){
+     var b=new THREE.Group();b.position.set(x,0,z);b.rotation.y=ry;b.scale.setScalar(sc);
+     /* stepped arch deck + piers */
+     for(var i=0;i<9;i++){
+       var dx=(i-4)*11,dy=10-Math.abs(i-4)*1.1;
+       lmBox(b,11.5,2.6,15,dx,dy,0,M.stoneDark);
+     }
+     [-33,0,33].forEach(function(dx){lmBox(b,7,11,13,dx,4.5,0,M.stone);});
+     /* pavilion tiers with Anshun night-facade photo texture */
+     lmBox(b,78,13,17,0,19,0,M.anshun);
+     tileRoof(b,86,6,23,0,25.1,0,M.tileRoof);
+     lmBox(b,52,11,15,0,32,0,M.anshun);
+     tileRoof(b,60,6,21,0,37.1,0,M.tileRoof);
+     lmBox(b,28,9,13,0,43,0,M.anshun);
+     tileRoof(b,36,5.5,19,0,47.1,0,M.goldRoof);
+     lanternRow(b,9,-36,36,24,9.6,0.9);
+     lanternRow(b,7,-24,24,36,8.6,0.85);
+     grp.add(b);return b;
+   }
+   coveredBridge(-618,-442,0.7,1.32);
+   coveredBridge(-332,-716,1.1,1.18);
+   plan.height=62;
+   plan.labelPos=new V3(-500,80,-600);
+ })();
+ /* ---- spring-loop supports + Sichuan opera face masks ---- */
+ (function loopSupports(){
+   var plan=LM_BY_KEY.springLoop;
+   var grp=new THREE.Group();grp.name="lm:springLoop";scene.add(grp);
+   [-682,-588].forEach(function(sz){
+     [-330,-190].forEach(function(sx){
+       lmCyl(grp,2.4,3.2,104,sx,52,sz,M.steel,10);
+       lmCyl(grp,5,6.5,3,sx,1.5,sz,M.stoneDark,12);
+     });
+     lmBox(grp,170,4,4,-260,102,sz,M.steel);
+     lmStrut(grp,new V3(-330,6,sz),new V3(-260,100,sz),0.9,M.steel);
+     lmStrut(grp,new V3(-190,6,sz),new V3(-260,100,sz),0.9,M.steel);
+   });
+   var maskCols=[0xd84040,0x2a6fd8,0xffb43a,0x33aa66];
+   [[-330,-676],[-190,-676],[-330,-594],[-190,-594]].forEach(function(cfg,i){
+     var face=new THREE.Mesh(new THREE.CircleGeometry(11,28),M.facemask);
+     face.position.set(cfg[0],66,cfg[1]);
+     if(cfg[1]>-635)face.rotation.y=Math.PI;
+     grp.add(face);
+     var rim=new THREE.Mesh(new THREE.TorusGeometry(11,1.1,8,32),
+       lmStd(maskCols[i],0.55,0.1,{emissive:maskCols[i],emissiveIntensity:0.45}));
+     rim.position.copy(face.position);grp.add(rim);
+     var back=new THREE.Mesh(new THREE.CylinderGeometry(11,11,1.4,28),
+       lmStd(maskCols[i],0.65));
+     back.rotation.x=Math.PI/2;
+     back.position.set(cfg[0],66,cfg[1]+(cfg[1]<-635?-0.9:0.9));grp.add(back);
+   });
+   plan.height=140;
+   plan.labelPos=new V3(-260,118,-648);
+ })();
+ /* ---- bamboo tunnel: arches radius 19m, feet clear of rails ---- */
+ (function bambooTunnel(){
+   var plan=LM_BY_KEY.bamboo;
+   var grp=new THREE.Group();grp.name="lm:bamboo";scene.add(grp);
+   for(var i=0;i<9;i++){
+     var ff=frameAt(3941+(i-4)*13);
+     var arch=new THREE.Mesh(new THREE.TorusGeometry(19,1.15,7,22,Math.PI),M.bamboo);
+     arch.position.copy(ff.pos);arch.position.y+=0.6;
+     arch.quaternion.setFromRotationMatrix(
+       new THREE.Matrix4().makeBasis(ff.R,ff.U,ff.F));
+     grp.add(arch);
+     var arch2=new THREE.Mesh(new THREE.TorusGeometry(17.6,0.55,6,22,Math.PI),M.tealNeon);
+     arch2.position.copy(ff.pos);arch2.position.y+=0.6;
+     arch2.quaternion.copy(arch.quaternion);grp.add(arch2);
+     [-1,1].forEach(function(sd){
+       for(var k=0;k<(SW?2:4);k++){
+         var base=ff.pos.clone().addScaledVector(ff.R,sd*(17.5+k*2.2))
+           .addScaledVector(ff.F,(k-1.5)*2.4);
+         var stalk=lmCyl(grp,0.55,0.75,36,base.x,base.y+15,base.z,M.bamboo,7);
+         stalk.rotation.z=sd*0.30;
+         var leaf=new THREE.Mesh(new THREE.ConeGeometry(3.4,10,6),
+           lmStd(0x57b84f,0.95,0,{emissive:0x1c4a1e,emissiveIntensity:0.5}));
+         leaf.position.set(base.x-sd*6,base.y+31,base.z);
+         leaf.rotation.z=sd*0.7;grp.add(leaf);
+       }
+     });
+   }
+   var cf=frameAt(3941);
+   plan.x=cf.pos.x;plan.z=cf.pos.z;plan.height=cf.pos.y+24;
+   plan.labelPos=cf.pos.clone();plan.labelPos.y+=30;
+ })();
+ /* ---- start-line panda statues + bamboo arch framing the grid ---- */
+ (function startPanda(){
+   var grp=new THREE.Group();grp.name="lm:startPanda";scene.add(grp);
+   var f=frameAt(128);
+   [-1,1].forEach(function(sd){
+     var base=f.pos.clone().addScaledVector(f.R,sd*23);
+     var plinth=lmCyl(grp,10,12,4,base.x,f.pos.y-6,base.z,M.stoneDark,18);
+     var statue=makePanda(1.45);
+     statue.position.set(base.x,f.pos.y-4,base.z);
+     var look=frameAt(40).pos;
+     statue.lookAt(look.x,statue.position.y,look.z);
+     grp.add(statue);
+     var clumpP=base.clone().addScaledVector(f.R,sd*12).addScaledVector(f.F,4);
+     bambooClump(grp,clumpP.x,f.pos.y-7,clumpP.z,SW?2:4,30);
+     var orb=new THREE.Mesh(new THREE.SphereGeometry(1.6,12,10),M.lantern);
+     orb.scale.y=0.86;
+     orb.position.copy(f.pos).addScaledVector(f.R,sd*17).addScaledVector(f.U,15);
+     grp.add(orb);
+   });
+   var arch=new THREE.Mesh(new THREE.TorusGeometry(19,1.3,7,22,Math.PI),M.bamboo);
+   arch.position.copy(f.pos);arch.position.y+=0.6;
+   arch.quaternion.setFromRotationMatrix(
+     new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
+   grp.add(arch);
+ })();
+ /* ---- background old-town / modern clusters + bamboo groves ---- */
+ function clusterOld(px,pz,ry){
+   var n=SW?2:4;
+   for(var i=0;i<n;i++){
+     var bx=px+rr(-26,26),bz=pz+rr(-20,20),bh=rr(18,42);
+     pool("box",bx,bh/2,bz,rr(20,34),bh,rr(18,28),ry+rr(-0.2,0.2),
+       [0x5c6066,0x6d5a4a,0x4c5a52,0x7a4a3a][i%4]);
+     pool("prism",bx,bh,bz,rr(24,38),rr(4,7),rr(22,32),ry,0x2c3236);
+   }
+   if(rnd()<0.6)pool("sphere",px+rr(-18,18),rr(14,24),pz+rr(-14,14),1.6,1.4,1.6,0,0xe8262d);
+ }
+ function clusterModern(px,pz,ry){
+   var n=SW?2:3;
+   for(var i=0;i<n;i++){
+     var bx=px+rr(-30,30),bz=pz+rr(-22,22),bh=rr(44,110);
+     pool("box",bx,bh/2,bz,rr(24,40),bh,rr(24,40),ry+rr(-0.3,0.3),
+       [0x3a5a62,0x46666a,0x2e4e5e][i%3]);
+     if(rnd()<0.5)pool("sphere",bx,bh+3,bz,2,2,2,0,0xff5a3c);
+   }
+ }
+ for(var cs=46;cs<TRACK_LEN-20;cs+=54){
+   if(cs>LOOP_START-90&&cs<LOOP_END+90)continue;
+   if(cs>TUN0-120&&cs<TUN1+120)continue;
+   var cf2=frameAt(cs);
+   [1,-1].forEach(function(side){
+     if(rnd()<0.16)return;
+     var dist=58+rnd()*42;
+     var px=cf2.pos.x+cf2.R.x*side*dist,pz=cf2.pos.z+cf2.R.z*side*dist;
+     if(trackClearance(px,pz)<60||lmZoneBlocked(px,pz,6))return;
+     var ry=Math.atan2(cf2.pos.x-px,cf2.pos.z-pz);
+     if(side>0&&cs<1500)clusterOld(px,pz,ry);
+     else if(rnd()<0.45)clusterModern(px,pz,ry);
+     else if(rnd()<0.6)clusterOld(px,pz,ry);
+     else tree(px,0.4,pz,"bamboo",rr(2.2,3.2));
+   });
+ }
+ /* lantern strings on verge posts (old-town + home stretches) */
+ for(var ls=16;ls<TRACK_LEN-8;ls+=17){
+   if(ls>LOOP_START-40&&ls<LOOP_END+40)continue;
+   if(ls>TUN0-30&&ls<TUN1+30)continue;
+   var lf=frameAt(ls);
+   [1,-1].forEach(function(side){
+     var lx=lf.pos.x+lf.R.x*side*(lf.width/2+3.4);
+     var lzz=lf.pos.z+lf.R.z*side*(lf.width/2+3.4);
+     pool("cyl",lx,lf.pos.y+1.9,lzz,0.13,3.8,0.13,0,0x3a2c1c);
+     pool("sphere",lx,lf.pos.y+4.3,lzz,0.62,0.55,0.62,0,
+       (Math.floor(ls/17)%4===3)?0x2ee6a8:0xe8262d);
+   });
+ }
+ /* street bamboo / pines */
+ for(var ts2=40;ts2<TRACK_LEN-20;ts2+=34){
+   if(ts2>TUN0-60&&ts2<TUN1+60)continue;
+   if(ts2>LOOP_START-60&&ts2<LOOP_END+60)continue;
+   var tf2=frameAt(ts2);
+   [1,-1].forEach(function(sd){
+     if(rnd()<0.24)return;
+     var tx2=tf2.pos.x+tf2.R.x*sd*20.5,tz3=tf2.pos.z+tf2.R.z*sd*20.5;
+     if(trackClearance(tx2,tz3)<15||lmZoneBlocked(tx2,tz3,2))return;
+     tree(tx2,0.4,tz3,rnd()<0.62?"bamboo":"pine",rr(1.8,2.4));
+   });
+ }
+ /* Jinjiang lantern boats */
+ function makeBoat(s,side,dist,sp,lo,hi){
+   var g=new THREE.Group();
+   lmBox(g,3.6,1.1,11,0,0.7,0,lmStd(0x6d4a2e,0.85));
+   lmBox(g,3.0,2.6,6.0,0,2.6,-0.4,M.anshun);
+   lmRoof(g,3.8,1.5,7.0,0,3.9,-0.4,M.goldRoof);
+   lanternRow(g,3,-1.6,1.6,3.4,4.6,0.5);
+   lanternRow(g,3,-1.6,1.6,3.4,-5.2,0.5);
+   g.userData={s:s,side:side,dist:dist,sp:sp,lo:lo,hi:hi};
+   scene.add(g);bjBoats.push(g);
+ }
+ makeBoat(900,1,38,6,760,1120);
+ makeBoat(2900,-1,40,-5,2760,3060);
+ /* ---- build instanced pools ---- */
+ var poolGeos={
+   box:_unitBox,prism:_prismGeo,
+   cyl:new THREE.CylinderGeometry(1,1,1,12),
+   cone:new THREE.ConeGeometry(1,1,10),
+   sphere:new THREE.SphereGeometry(1,10,8)};
+ var poolMats={
+   box:new THREE.MeshStandardMaterial({map:winTex2,roughness:0.82}),
+   prism:lmStd(0xffffff,0.88),cyl:lmStd(0xffffff,0.9),
+   cone:lmStd(0xffffff,0.95),sphere:lmStd(0xffffff,0.55,0,
+     {emissive:0x661008,emissiveIntensity:0.7})};
+ Object.keys(pools).forEach(function(kind){
+   var list=pools[kind];if(!list.length)return;
+   var inst=new THREE.InstancedMesh(poolGeos[kind],poolMats[kind],list.length);
+   var m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),
+       col=new THREE.Color();
+   list.forEach(function(it,i){
+     e4.set(0,it.ry,it.rz);q4.setFromEuler(e4);
+     m4.compose(new V3(it.x,it.y,it.z),q4,new V3(it.sx,it.sy,it.sz));
+     inst.setMatrixAt(i,m4);
+     inst.setColorAt(i,col.setHex(it.color));
+   });
+   inst.frustumCulled=false;scene.add(inst);
+ });
+ /* ---- trees / bamboo instanced ---- */
+ (function trees(){
+   if(!scTrees.length)return;
+   var trunkGeo=new THREE.CylinderGeometry(0.14,0.28,4.2,7);
+   trunkGeo.translate(0,2.1,0);
+   var trunks=new THREE.InstancedMesh(trunkGeo,M.bambooDark,scTrees.length);
+   var canopyGeo=new THREE.ConeGeometry(1,1,9);canopyGeo.translate(0,0.5,0);
+   var canopies=new THREE.InstancedMesh(canopyGeo,
+     new THREE.MeshStandardMaterial({roughness:1,flatShading:true,color:0xffffff,
+       emissive:0x14301c,emissiveIntensity:0.5}),scTrees.length);
+   var m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),
+       col=new THREE.Color();
+   var styles={bamboo:[0x3f9e4d,2.0,7.5],pine:[0x2e5c34,2.5,6.4]};
+   scTrees.forEach(function(t,i){
+     e4.set(0,rnd()*6.28,0);q4.setFromEuler(e4);
+     m4.compose(new V3(t.x,t.y,t.z),q4,new V3(t.s,t.s,t.s));
+     trunks.setMatrixAt(i,m4);
+     var st=styles[t.type]||styles.bamboo;
+     m4.compose(new V3(t.x,t.y+3.4*t.s,t.z),q4,
+       new V3(st[1]*t.s,st[2]*t.s,st[1]*t.s));
+     canopies.setMatrixAt(i,m4);
+     canopies.setColorAt(i,col.setHex(st[0]));
+   });
+   trunks.frustumCulled=false;canopies.frustumCulled=false;
+   scene.add(trunks);scene.add(canopies);
+ })();
+ /* live pandas: eat / climb / walk */
+ cqDyn.push(function(time){
+   pandaActors.forEach(function(pa){
+     if(pa.kind==="eat")pa.obj.rotation.x=Math.sin(time*2.2)*0.09;
+     if(pa.kind==="climb")pa.obj.position.y=pa.y0+Math.sin(time*0.7)*6;
+     if(pa.kind==="walk"){
+       pa.obj.position.x=4+Math.sin(time*0.45)*18;
+       pa.obj.rotation.y=Math.cos(time*0.45)>0?1.57:-1.57;
+     }
+   });
+ });
+ buildLmLabels(LM_PLAN);
+}
+if(LEVEL.scenery==="sichuan")sichuanWorld();
+
 if(LEVEL.scenery==="xian")xianWorld();
 
 /* place islands along the course + distant silhouettes */
@@ -7203,7 +8124,9 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
        ?[0x1e4a34,0x265c3e,0x173d2c,0x2e6b46,0x3d7a4e,0x24483a]
        :(LEVEL.theme.vegetation==="xian"
          ?[0x4d7a3a,0x5d8a42,0x2e5c34,0x7a9a4a,0xe8a83a,0x3d6b3e]
-         :[0x2fae4e,0x43c95c,0x1f8f43,0x6ede57,0x35b873,0x8fe05a])));
+         :(LEVEL.theme.vegetation==="sichuan"
+           ?[0x1f8f5e,0x2fae6e,0x177a4a,0x43c98a,0x2e9e7a,0x57b84f]
+           :[0x2fae4e,0x43c95c,0x1f8f43,0x6ede57,0x35b873,0x8fe05a]))));
  var accents=LEVEL.theme.vegetation==="beijing"
    ?[0xe8262d,0xe8b13a,0xff8ac2]
    :(LEVEL.theme.vegetation==="shanghai"
@@ -7211,7 +8134,9 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
      :(LEVEL.theme.vegetation==="chongqing"
        ?[0xffb43a,0xff5a3c,0xffd23e]
        :(LEVEL.theme.vegetation==="xian"
-         ?[0xe8262d,0xffb52e,0xff8ac2]:[0xff7ab0,0xffd23e,0xb46bff])));
+         ?[0xe8262d,0xffb52e,0xff8ac2]
+         :(LEVEL.theme.vegetation==="sichuan"
+           ?[0xff5a3c,0xe8262d,0xffb52e]:[0xff7ab0,0xffd23e,0xb46bff]))));
  treeSpots.forEach(function(t,i){
    var rot=rand(0,6.28);
    e.set(0,rot,0);q.setFromEuler(e);
@@ -7275,7 +8200,9 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
        ?[0xffb43a,0xff5a3c,0xffd23e,0xe8262d,0xff8a3d,0xffe9a8]
        :(LEVEL.theme.vegetation==="xian"
          ?[0xe8262d,0xffb52e,0xff8ac2,0xffd23e,0xc8372d,0xffffff,0xff9d2e]
-         :[0xff2e3e,0xff2e3e,0xff5a1a,0xff7ab0,0xffd23e,0xff8a3d,0xff4fa3,0xffffff,0xb46bff])));
+         :(LEVEL.theme.vegetation==="sichuan"
+           ?[0xff5a3c,0xe8262d,0xffb52e,0xffd23e,0xffffff,0x2ee6a8]
+           :[0xff2e3e,0xff2e3e,0xff5a1a,0xff7ab0,0xffd23e,0xff8a3d,0xff4fa3,0xffffff,0xb46bff]))));
  var beds=[];for(var bi2=0;bi2<90;bi2++){var bs=rand(10,TRACK_LEN-10);if(!nearLoop(bs))beds.push(bs);}
  for(var i=0;i<NF;i++){
    var s,side;
@@ -7456,7 +8383,7 @@ ramps.forEach(function(r){
 })();
 gates.forEach(function(gt){
  var g=new THREE.Group();var f=frameAt(gt.s);var half=f.width/2+2.6;
- var bj=LEVEL.scenery==="beijing"||LEVEL.scenery==="xian",sh=LEVEL.scenery==="shanghai",cq=LEVEL.scenery==="chongqing";
+ var bj=LEVEL.scenery==="beijing"||LEVEL.scenery==="xian"||LEVEL.scenery==="sichuan",sh=LEVEL.scenery==="shanghai",cq=LEVEL.scenery==="chongqing";
  var pillarMat=new THREE.MeshStandardMaterial({color:bj?0xa83226:(sh?0x2c3a5e:(cq?0x8a2a1e:0x0e7d99)),roughness:0.55,metalness:0.15,emissive:bj?0x4a1008:(sh?0x101c3a:(cq?0x3d0f08:0x063d4d)),emissiveIntensity:0.6});
  [-1,1].forEach(function(sd){
    var pil=new THREE.Mesh(new THREE.BoxGeometry(bj?1.25:0.9,11.5,bj?1.25:0.9),pillarMat);
@@ -7530,6 +8457,22 @@ var tunnelLights=[];
    g.setAttribute("uv",new THREE.Float32BufferAttribute(uvArr,2));
    g.setIndex(idxArr);g.computeVertexNormals();
    var mesh=new THREE.Mesh(g,mat);scene.add(mesh);return mesh;
+ }
+ if(LEVEL.openTunnel){
+   /* open bamboo tunnel (Sichuan): the scenery builder raises the
+      bamboo arches; here only the guide lines + apron are laid, no
+      bore/ridge/portal shell over the road */
+   [-1,1].forEach(function(sd){
+     var guideMat2=new THREE.MeshBasicMaterial({color:new THREE.Color(LEVEL.theme.tunnel.guide).multiplyScalar(1.5),side:THREE.DoubleSide});
+     strip(TUN0,TUN1,8,[[sd*8.55,0.06],[sd*8.95,0.06]],guideMat2,10,1);
+     var apronMat2=new THREE.MeshStandardMaterial({color:LEVEL.theme.tunnel.apron,roughness:0.32,metalness:0.25,
+       emissive:0x0a2028,emissiveIntensity:0.8,side:THREE.DoubleSide});
+     strip(TUN0-2,TUN1+2,8,[[sd*6.4,-0.03],[sd*11,-0.03]],apronMat2,6,1.4);
+   });
+   for(var li2=0;li2<2;li2++){
+     var pl2=new THREE.PointLight(0xbfffe0,0,95,1.6);scene.add(pl2);tunnelLights.push(pl2);
+   }
+   return;
  }
  var boreProfile=[[-11,-1.2],[-11,3.4],[-9.6,6.4],[-6,8.6],[0,9.5],[6,8.6],[9.6,6.4],[11,3.4],[11,-1.2]];
  var boreMat=new THREE.MeshStandardMaterial({map:rockCanvas,color:LEVEL.theme.tunnel.bore,roughness:0.92,
@@ -8668,7 +9611,11 @@ $("modeTTBtn").addEventListener("click",function(){setMode("tt");});
    textures are ever resident. */
 function levelRouteSVG(def){
  var pts=[],x=0,z=0,heading=0;
- if(def.curve){
+ if(def.curve&&def.curve.pointsBefore){
+   def.curve.pointsBefore.forEach(function(p){pts.push([p[0],p[2]]);});
+   pts.push([def.curve.spring.x0,def.curve.spring.z]);
+   def.curve.pointsAfter.forEach(function(p){pts.push([p[0],p[2]]);});
+ }else if(def.curve){
    def.curve.before.forEach(function(p){pts.push([p[0],p[2]]);});
    var sp2=def.curve.spiral;
    for(var qi=0;qi<=36;qi++){
@@ -8759,6 +9706,7 @@ function switchLevel(id){
    if(def.id==="shanghai")ld.style.background="linear-gradient(180deg,#1d2c5e,#7a4a72 62%,#e88a5a)";
    if(def.id==="chongqing")ld.style.background="linear-gradient(180deg,#232a5e,#6d3a63 55%,#e0703e)";
    if(def.id==="xian")ld.style.background="linear-gradient(180deg,#3a2c5e,#8a4a52 55%,#e88a3e)";
+   if(def.id==="sichuan")ld.style.background="linear-gradient(180deg,#0d3a3e,#1d6e5e 55%,#e86a3e)";
    var lt=$("loadTitle");if(lt)lt.textContent=T("titleL1");
    var lsub=$("loadSub");if(lsub)lsub.textContent=T("levelName_"+def.id);
    var fill=$("loadBarFill");if(fill)fill.style.width="18%";
