@@ -123,15 +123,16 @@ body.playing #fps{display:block;right:auto;top:auto;left:14px;bottom:calc(8px + 
 @media (max-width:640px){
   /* portrait menu: title/buttons stay top-left, character sits right-down
      (camera offset below) so the two never overlap */
-  #menu .panel{left:5vw;top:5.5vh;max-width:78vw}
-  .gameTitle .l1{font-size:31px}
-  .gameTitle .l2{font-size:48px}
-  #subtitle{margin-top:10px;font-size:9.5px;padding:5px 9px 5px 12px;letter-spacing:.01em}
-  .menuBtns{margin-top:16px;gap:9px}
+  #menu .panel{left:5vw;top:4vh;max-width:78vw}
+  .gameTitle .l1{font-size:29px}
+  .gameTitle .l2{font-size:44px}
+  #subtitle{margin-top:8px;font-size:9.5px;padding:5px 9px 5px 12px;letter-spacing:.01em}
+  .modeRow{margin-top:12px}
+  .menuBtns{margin-top:12px;gap:8px}
   #startBtn{font-size:19px;padding:10px 22px}
   #startBtn .key{display:none}
   #controlsBtn{font-size:12.5px;padding:8px 18px}
-  #menuFoot{left:5vw;font-size:11px;max-width:62vw}
+  #menuFoot{left:5vw;font-size:10.5px;max-width:74vw;line-height:1.45}
   #menuFoot .dim{display:none}
   #coinRow{font-size:23px}.coinIcon{width:20px;height:20px}
   #boostBar{width:118px}
@@ -264,8 +265,8 @@ body.level-chongqing .levelCard.sel{border-color:#ffd98a}
                         en:["BEIJING RALLY","SUPERDUPER COOPER · Beijing Rally","Building the Beijing track…"]},
                shanghai:{zh:["上海拉力","超级库珀 · 上海拉力","正在搭建黄浦江赛道…"],
                         en:["SHANGHAI RALLY","SUPERDUPER COOPER · Shanghai Rally","Building the Huangpu River track…"]},
-               chongqing:{zh:["重庆拉力","超级库珀 · 重庆拉力","正在搭建山城夜景赛道…"],
-                        en:["CHONGQING RALLY","SUPERDUPER COOPER · Chongqing Rally","Building the mountain-city night track…"]}};
+               chongqing:{zh:["重庆拉力","超级库珀 · 重庆拉力","正在搭建山城暮色赛道…"],
+                        en:["CHONGQING RALLY","SUPERDUPER COOPER · Chongqing Rally","Building the mountain-city dusk track…"]}};
  var LVN=LVL_NAME[LEVEL_ID][LANG];
  var LS=LANG==="en"?{
    title:"SUPERDUPER COOPER",sub:LVN[0],doc:LVN[1],
@@ -299,7 +300,7 @@ body.level-chongqing .levelCard.sel{border-color:#ffd98a}
    if(ld)ld.style.background=LEVEL_ID==="shanghai"
      ?"linear-gradient(180deg,#1d2c5e,#7a4a72 62%,#e88a5a)"
      :(LEVEL_ID==="chongqing"
-       ?"linear-gradient(180deg,#0b1026,#1d2c52 58%,#7a3a1e)"
+       ?"linear-gradient(180deg,#232a5e,#6d3a63 55%,#e0703e)"
        :"linear-gradient(180deg,#2e6fc4,#bcd9ea)");}
  var lt=document.getElementById("loadTitle");if(lt)lt.textContent=LS.title;
  var lsub=document.getElementById("loadSub");if(lsub)lsub.textContent=LS.sub;
@@ -717,7 +718,7 @@ var LEVEL_DEFS=[
   [4083,"出城门洞！前门大街铛铛车轨道冲线！","Out of the gate tunnel! Qianmen tram-track sprint!"]],
  autoStops:[110,430,800,1180,1600,1980,2120,2500,2700,3030,3250,3720,3925,4120],
  landmarks:[
-  {key:"tiananmen",name:"天安门",cn:"天安门",en:"TIANANMEN",form:"platform",s:300,side:-1,dist:56,faceS:40,blend:0.7,hl:44,hd:16,zone:96,scale:1.12},
+  {key:"tiananmen",name:"天安门",cn:"天安门",en:"TIANANMEN",form:"platform",s:300,side:-1,dist:88,faceS:40,blend:0.7,hl:44,hd:16,zone:96,scale:1.0},
   {key:"jinshui",name:"金水桥",cn:"金水桥",en:"JINSHUI BRIDGE",form:"bridgeCross",s:500,side:1,dist:0,faceS:200,blend:0,hl:80,hd:12,zone:130},
   {key:"corner",name:"故宫角楼",cn:"故宫角楼",en:"CORNER TOWER",form:"platform",s:650,side:-1,dist:52,faceS:400,blend:0.7,hl:30,hd:12,zone:84,scale:1.1},
   {key:"baita",name:"北海白塔",cn:"北海白塔",en:"WHITE PAGODA",form:"island",s:1255,side:-1,dist:64,faceS:1124,blend:0.35,hl:30,hd:18,zone:96,scale:1.08},
@@ -725,7 +726,7 @@ var LEVEL_DEFS=[
   {key:"gulou",name:"鼓楼",cn:"鼓楼",en:"DRUM TOWER",form:"platform",s:1600,side:-1,dist:52,faceS:1360,blend:0.6,hl:34,hd:20,zone:100,scale:1.12},
   {key:"shuili",name:"水立方",cn:"水立方",en:"WATER CUBE",form:"plaza",s:2050,side:1,dist:58,faceS:1830,blend:0.55,hl:52,hd:24,zone:118,scale:1.12},
   {key:"niaochao",name:"鸟巢",cn:"鸟巢",en:"BIRD'S NEST",form:"plaza",s:2320,side:1,dist:72,faceS:2080,blend:0.55,hl:54,hd:40,zone:140,scale:1.15},
-  {key:"guomao",name:"国贸桥",cn:"国贸桥",en:"GUOMAO BRIDGE",form:"bridgeCross",s:2570,side:1,dist:0,faceS:2400,blend:0,hl:84,hd:12,zone:132},
+  {key:"guomao",name:"国贸桥",cn:"国贸桥",en:"GUOMAO BRIDGE",form:"bridgeCross",s:2570,side:1,dist:0,faceS:2400,blend:0,hl:96,hd:12,zone:144},
   {key:"cctv",name:"央视总部",cn:"央视总部",en:"CCTV HQ",form:"plaza",s:2820,side:-1,dist:68,faceS:2620,blend:0.6,hl:40,hd:30,zone:110},
   {key:"zun",name:"中国尊",cn:"中国尊",en:"CHINA ZUN",form:"plaza",s:3050,side:1,dist:74,faceS:2850,blend:0.6,hl:30,hd:30,zone:104},
   {key:"tiantan",name:"天坛祈年殿",cn:"天坛祈年殿",en:"TEMPLE OF HEAVEN",form:"platform",s:3260,side:-1,dist:88,faceS:3060,blend:0.55,hl:40,hd:40,zone:112,scale:1.1},
@@ -861,7 +862,7 @@ var LEVEL_DEFS=[
  lapKm:4.47,spiralRange:[1421,2221],
  tunnel:[4080,4170],
  card:{accent:"#ffb43a",accent2:"#8a2a1e",
-   desc:{zh:"山城夜景 · 两江交汇 · 黄桷湾螺旋立交1.5圈",en:"Mountain-city night · two rivers · Huangjuewan spiral 1.5 turns"}},
+   desc:{zh:"山城暮色 · 两江交汇 · 黄桷湾螺旋立交1.5圈",en:"Mountain-city dusk · two rivers · Huangjuewan spiral 1.5 turns"}},
  /* Chongqing centreline is Liam's standalone course integrated
     unchanged (control points + Chaikin x4 + arc-length table):
     Jiefangbei -> Hongyadong cliff -> Qiansimen Bridge -> Liziba
@@ -879,15 +880,15 @@ var LEVEL_DEFS=[
   after:[[-190,58,-470],[-300,56,-430],[-300,53,-330],[-150,50,-285],
    [120,43,-310],[430,34,-360],[500,16,-120],[470,12,120],[300,24,320],
    [140,32,380]]},
- theme:{fog:0x141c33,fogNear:560,fogFar:3000,hemiSky:0x9fb4e0,hemiGround:0x33261a,hemiI:1.02,
-  fill:0x7a90c8,fillI:0.75,sun:0xffd9a0,sunI:1.55,rim:0xff9d5c,ambientWave:0.04,
-  exposure:1.14,sunDir:[-0.55,0.42,0.35],
-  sky:{horizon:[0.30,0.24,0.34],zenith:[0.015,0.03,0.10],mid:[0.10,0.13,0.30]},
-  cloud:{shade:[0.20,0.22,0.38],lit:[0.55,0.47,0.56]},
-  water:{deep:[0.008,0.03,0.07],mid:[0.02,0.09,0.16],shallow:[0.06,0.20,0.30],glitter:0.8,foam:0.04},
+ theme:{fog:0x453a63,fogNear:650,fogFar:3400,hemiSky:0xbcc8f2,hemiGround:0x4a3428,hemiI:1.18,
+  fill:0x8a9ae0,fillI:0.95,sun:0xffb37a,sunI:2.15,rim:0xff9d5c,ambientWave:0.04,
+  exposure:1.22,sunDir:[-0.68,0.26,0.38],
+  sky:{horizon:[1.02,0.52,0.38],zenith:[0.10,0.16,0.44],mid:[0.48,0.30,0.55]},
+  cloud:{shade:[0.38,0.34,0.58],lit:[1.02,0.66,0.60],yMul:2.3,scale:0.62},
+  water:{deep:[0.02,0.06,0.16],mid:[0.05,0.14,0.30],shallow:[0.14,0.30,0.48],glitter:0.65,foam:0.04},
   curb:["#d84040","#e8e2d4"],edgeBeam:0xffb43a,edgeBeamEm:0x7a4a00,vegetation:"chongqing",
-  road:{tint:0xa8b0c0,emissive:0x141824,edge:0xffb43a,edgeEm:0x8a5c00,
-   railStripe:"#ffb43a",vergeTint:0x2c4a38,vergeEmissive:0x0a2416},
+  road:{tint:0xb4bccb,emissive:0x1a1e30,edge:0xffb43a,edgeEm:0x8a5c00,
+   railStripe:"#ffb43a",vergeTint:0x38604a,vergeEmissive:0x122e1e},
   tunnel:{bore:0x5a5148,boreEm:0x241a10,ridge:0x3d4a3a,cap:0x2c4634,ridgeScale:0.62,arch:0xffb43a,arch2:0xff5a3c,
    ceil:0xffe9b8,wall:0xffb43a,guide:0xffd23e,apron:0x2c3038,rib:0xffb43a,ribEm:0xa86a00}},
  music:{stepMs:198,
@@ -905,14 +906,14 @@ var LEVEL_DEFS=[
    ["line",2260,2520,0],["weave",2580,2860,3.2],["line",2920,3120,-2.5],
    ["arc",3298,3378,0,7.6],["weave",3420,3620,2.6],["line",3660,3860,2.5],
    ["line",3920,4060,0],["weave",4090,4160,2.4],["line",4200,4420,0]]},
- sections:[[0,"解放碑步行街","JIEFANGBEI"],[304,"洪崖洞临崖夜景","HONGYADONG"],
+ sections:[[0,"解放碑步行街","JIEFANGBEI"],[304,"洪崖洞临崖灯火","HONGYADONG"],
   [706,"千厮门大桥跨江","QIANSIMEN BRIDGE"],[997,"李子坝轻轨穿楼","LIZIBA MONORAIL"],
   [1421,"黄桷湾螺旋立交 · 1.5圈","HUANGJUEWAN SPIRAL · 1.5 TURNS"],
   [2221,"长江索道段","YANGTZE CABLEWAY"],[3584,"朝天门两江交汇","CHAOTIANMEN"],
   [3812,"南滨路回程","NANBIN RD RETURN"]],
  hints:[
   [0,"解放碑步行街 · 左侧解放碑与商圈灯火 · 上金色滑轨","Jiefangbei pedestrian street · monument and mall lights left · take the gold rail"],
-  [304,"洪崖洞临崖夜景在左 · 层叠吊脚楼暖光","Hongyadong cliffside night view left · tiered stilt houses in warm light"],
+  [304,"洪崖洞临崖灯火在左 · 层叠吊脚楼暖光","Hongyadong cliffside lights left · tiered stilt houses in warm light"],
   [560,"前方千厮门大桥 · 红色桁架白塔跨江 · 跳台穿环","Qiansimen Bridge ahead · red truss, white tower · ramp through the ring"],
   [800,"重庆大剧院在左 · 绿色玻璃帆影","Chongqing Grand Theatre left · green glass sails"],
   [997,"李子坝轻轨穿楼在左 · 列车正穿楼而过","Liziba monorail through the building, left · train passing through"],
@@ -923,30 +924,30 @@ var LEVEL_DEFS=[
   [2900,"注意路障 · 索道塔在左","Watch the barrier · cableway tower left"],
   [3280,"跳台穿环 · 前方朝天门","Ramp through the ring · Chaotianmen ahead"],
   [3584,"分段计时 02 · 朝天门两江交汇 · 来福士朝天扬帆","SPLIT 02 · Chaotianmen confluence · Raffles City sails"],
-  [3812,"南滨路回程 · 两江夜景夹道 · 前方山体隧道","Nanbin Rd return · river lights both sides · mountain tunnel ahead"],
+  [3812,"南滨路回程 · 两江暮色灯火夹道 · 前方山体隧道","Nanbin Rd return · dusk river lights both sides · mountain tunnel ahead"],
   [4200,"出隧道 · 解放碑在前 · 冲线","Out of the tunnel · Jiefangbei ahead · sprint home"]],
- autoStops:[120,340,620,780,1080,1460,1820,2180,2600,3300,3680,3860,4120,4380],
+ autoStops:[120,150,500,620,840,1250,1820,2180,2600,3190,3460,3590,4120,4380],
  landmarks:[
   {key:"jiefangbei",name:"解放碑",cn:"解放碑",en:"JIEFANGBEI",form:"platform",s:4420,side:1,dist:103,wx:-70,wz:430,faceS:4250,blend:0.4,hl:46,hd:30,zone:100},
-  {key:"hongyadong",name:"洪崖洞",cn:"洪崖洞",en:"HONGYADONG",form:"platform",s:340,side:1,dist:113,wx:-430,wz:222,faceS:40,blend:0.35,hl:78,hd:26,zone:125},
+  {key:"hongyadong",name:"洪崖洞",cn:"洪崖洞",en:"HONGYADONG",form:"platform",s:340,side:1,dist:158,wx:-492,wz:214,faceS:40,blend:0.25,hl:78,hd:26,zone:125,scale:0.76},
   {key:"qiansimen",name:"千厮门大桥",cn:"千厮门大桥",en:"QIANSIMEN BRIDGE",form:"bridgeCross",s:597,side:1,dist:0,faceS:420,blend:0,hl:92,hd:14,zone:135},
-  {key:"theatre",name:"重庆大剧院",cn:"重庆大剧院",en:"CHONGQING GRAND THEATRE",form:"platform",s:760,side:1,dist:124,wx:-532,wz:-282,faceS:560,blend:0.4,hl:58,hd:40,zone:112},
-  {key:"liziba",name:"李子坝轻轨穿楼",cn:"李子坝轻轨穿楼",en:"LIZIBA MONORAIL",form:"platform",s:1070,side:1,dist:74,wx:-345,wz:-585,faceS:860,blend:0.35,hl:56,hd:24,zone:102},
+  {key:"theatre",name:"重庆大剧院",cn:"重庆大剧院",en:"CHONGQING GRAND THEATRE",form:"platform",s:760,side:1,dist:150,wx:-556,wz:-296,faceS:560,blend:0.35,hl:58,hd:40,zone:112,scale:0.9},
+  {key:"liziba",name:"李子坝轻轨穿楼",cn:"李子坝轻轨穿楼",en:"LIZIBA MONORAIL",form:"platform",s:1070,side:1,dist:104,wx:-372,wz:-600,faceS:820,blend:0.25,hl:56,hd:24,zone:102},
   {key:"spiral",name:"黄桷湾螺旋立交",cn:"黄桷湾螺旋立交 · 1.5圈",en:"HUANGJUEWAN SPIRAL",form:"spiralCenter",s:1820,side:-1,dist:85,wx:40,wz:-555,faceS:1500,blend:0,hl:85,hd:85,zone:150},
-  {key:"cableway",name:"长江索道",cn:"长江索道",en:"YANGTZE CABLEWAY",form:"platform",s:3420,side:1,dist:75,wx:505,wz:-330,faceS:3220,blend:0.4,hl:72,hd:30,zone:118},
-  {key:"chaotianmen",name:"朝天门",cn:"朝天门",en:"CHAOTIANMEN",form:"platform",s:3670,side:1,dist:71,wx:560,wz:-40,faceS:3480,blend:0.4,hl:60,hd:34,zone:108},
-  {key:"raffles",name:"来福士",cn:"来福士 · 朝天扬帆",en:"RAFFLES CITY",form:"platform",s:3840,side:1,dist:112,wx:558,wz:152,faceS:3660,blend:0.45,hl:62,hd:36,zone:118}],
+  {key:"cableway",name:"长江索道",cn:"长江索道",en:"YANGTZE CABLEWAY",form:"platform",s:3420,side:1,dist:106,wx:532,wz:-344,faceS:3220,blend:0.35,hl:72,hd:30,zone:118,scale:0.92},
+  {key:"chaotianmen",name:"朝天门",cn:"朝天门",en:"CHAOTIANMEN",form:"platform",s:3670,side:1,dist:109,wx:598,wz:-40,faceS:3480,blend:0.35,hl:60,hd:34,zone:108,scale:0.88},
+  {key:"raffles",name:"来福士",cn:"来福士 · 朝天扬帆",en:"RAFFLES CITY",form:"platform",s:3840,side:1,dist:144,wx:586,wz:168,faceS:3660,blend:0.4,hl:62,hd:36,zone:118,scale:0.9}],
  strings:{
   zh:{docTitle:"超级库珀 · 重庆拉力",
    subtitle:function(a,b){return "☾ 重庆拉力 | 单圈"+a+"公里 ×2圈="+b+"公里 · 8车竞速";},
    subtitleTT:function(a,b){return "☾ 重庆拉力 · 计时赛 | 单圈"+a+"公里 ×2圈="+b+"公里 · 挑战最佳成绩";},
-   menuFoot:"重庆城市拉力 · 山城两江夜景 · 封闭环线跑 2 圈（解放碑 → 洪崖洞 → 千厮门大桥 → 李子坝轻轨穿楼 → 黄桷湾螺旋立交1.5圈540°盘旋上升 → 长江索道 → 朝天门 → 南滨路回程）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
+   menuFoot:"重庆城市拉力 · 山城两江暮色 · 封闭环线跑 2 圈（解放碑 → 洪崖洞 → 千厮门大桥 → 李子坝轻轨穿楼 → 黄桷湾螺旋立交1.5圈540°盘旋上升 → 长江索道 → 朝天门 → 南滨路回程）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
    creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：解放碑 Ecelan CC BY-SA 4.0 · 洪崖洞 Jonashtand CC BY-SA 4.0 · 千厮门大桥 メイド理世 CC BY-SA 4.0 · 重庆大剧院 Oliver Ren CC BY-SA 3.0 · 李子坝轻轨穿楼 源義信 CC BY 4.0 · 黄桷湾立交 重庆轨交18 CC BY-SA 4.0 · 长江索道 Qa003qa003 CC BY-SA 4.0 · 朝天门 HoweyYuan CC BY-SA 4.0 · 来福士 Deepak-nsk CC0。赛道骨架由 Liam 的重庆关整合：黄桷湾螺旋1.5圈半径85米爬升36米，轻轨穿楼与索道缆车动态运行。",
    tunnelMsg:"☾ 南滨路隧道",gateMid:"南滨路",tunnelIn:"☾ 南滨路隧道",tunnelOut:"解放碑 ☾",rallyBanner:"重庆拉力"},
   en:{docTitle:"SUPERDUPER COOPER · Chongqing Rally",
    subtitle:function(a,b){return "☾ CHONGQING RALLY | "+a+" KM × 2 LAPS = "+b+" KM · 8 RACERS";},
    subtitleTT:function(a,b){return "☾ CHONGQING RALLY · TIME TRIAL | "+a+" KM × 2 LAPS = "+b+" KM · BEAT YOUR BEST";},
-   menuFoot:"Chongqing city rally · mountain-city night over two rivers · closed circuit, 2 laps (Jiefangbei → Hongyadong → Qiansimen Bridge → Liziba monorail through the building → Huangjuewan spiral interchange, 1.5 turns climbing 36m → Yangtze cableway → Chaotianmen → Nanbin Rd return) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
+   menuFoot:"Chongqing city rally · mountain-city dusk over two rivers · closed circuit, 2 laps (Jiefangbei → Hongyadong → Qiansimen Bridge → Liziba monorail through the building → Huangjuewan spiral interchange, 1.5 turns climbing 36m → Yangtze cableway → Chaotianmen → Nanbin Rd return) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
    creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Jiefangbei Ecelan CC BY-SA 4.0 · Hongyadong Jonashtand CC BY-SA 4.0 · Qiansimen Bridge メイド理世 CC BY-SA 4.0 · Chongqing Grand Theatre Oliver Ren CC BY-SA 3.0 · Liziba monorail 源義信 CC BY 4.0 · Huangjuewan Interchange 重庆轨交18 CC BY-SA 4.0 · Yangtze Cableway Qa003qa003 CC BY-SA 4.0 · Chaotianmen HoweyYuan CC BY-SA 4.0 · Raffles City Deepak-nsk CC0. Course skeleton integrated from Liam's Chongqing level: Huangjuewan spiral 1.5 turns, R85m, +36m climb, with live monorail and cable cabins.",
    tunnelMsg:"☾ NANBIN TUNNEL",gateMid:"NANBIN RD",tunnelIn:"☾ NANBIN TUNNEL",tunnelOut:"JIEFANGBEI ☾",rallyBanner:"CHONGQING RALLY"}}
 }
@@ -2084,14 +2085,14 @@ var cloudGroup=new THREE.Group();scene.add(cloudGroup);
    }
    if(cy<210)shadowSpots.push({x:cx-SUN_DIR.x*cy*0.55,z:cz-SUN_DIR.z*cy*0.55,s:scale*2.5});
  }
- var i;
+ var i,cyMul=(LEVEL.theme.cloud||{}).yMul||1,csMul=(LEVEL.theme.cloud||{}).scale||1;
  for(i=0;i<26;i++) /* low hero clouds */
-   cluster(TRACK_CX+rand(-1350,1350),rand(118,185),TRACK_CZ+rand(-1350,1350),rand(46,88),false);
+   cluster(TRACK_CX+rand(-1350,1350),rand(118,185)*cyMul,TRACK_CZ+rand(-1350,1350),rand(46,88)*csMul,false);
  for(i=0;i<24;i++) /* mid layer */
-   cluster(TRACK_CX+rand(-1700,1700),rand(195,300),TRACK_CZ+rand(-1700,1700),rand(38,74),false);
+   cluster(TRACK_CX+rand(-1700,1700),rand(195,300)*cyMul,TRACK_CZ+rand(-1700,1700),rand(38,74)*csMul,false);
  for(i=0;i<20;i++){ /* distant high band */
    var ang=rand(0,Math.PI*2),dist=rand(1500,2400);
-   cluster(TRACK_CX+Math.sin(ang)*dist,rand(300,430),TRACK_CZ+Math.cos(ang)*dist,rand(90,170),true);
+   cluster(TRACK_CX+Math.sin(ang)*dist,rand(300,430)*Math.max(1,cyMul*0.75),TRACK_CZ+Math.cos(ang)*dist,rand(90,170)*csMul,true);
  }
  var geo=new THREE.SphereGeometry(1,softwareGL?9:14,softwareGL?7:10);
  var mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,
@@ -2508,8 +2509,8 @@ function buildLmLabels(plans){
      x=clamp(x,82,W-82);y=clamp(y,96,H-26);
      if(typeof state!=="undefined"&&state!=="menu"){
        if(phone){
-         if(y<205&&x<232)x=232;
-         if(y>178&&y<252&&Math.abs(x-W/2)<175)y=178;
+         if(y<215&&x<292)x=Math.min(292,W-82);
+         if(y>170&&y<270)y=170;
        }else if(y<170&&x<320)x=320;
      }
      var op=1;
@@ -3000,7 +3001,7 @@ function beijingWorld(){
  };
  function buildBridge(plan){
    var f=frameAt(plan.s);
-   var outer=new THREE.Group();
+   var outer=new THREE.Group();outer.name="lm:"+plan.key;
    outer.position.set(f.pos.x,0,f.pos.z);
    /* deck long axis (local X) must lie along R, across the course */
    outer.rotation.y=Math.atan2(-f.R.z,f.R.x);
@@ -3017,26 +3018,26 @@ function beijingWorld(){
    {
      var archMat=plan.key==="guomao"?M.steel:M.white;
      var arch=new THREE.Mesh(new THREE.TorusGeometry(38,3.2,10,30,Math.PI),archMat);
-     arch.position.y=deckY-1.2-38*0.42;arch.scale.y=0.42;outer.add(arch);
+     arch.position.y=deckY+7.3-38*0.42;arch.scale.y=0.42;outer.add(arch);
      var arch2=new THREE.Mesh(new THREE.TorusGeometry(24,2.4,10,26,Math.PI),archMat);
-     arch2.position.y=deckY-1.2-24*0.4;arch2.scale.y=0.4;outer.add(arch2);
+     arch2.position.y=deckY+4.3-24*0.4;arch2.scale.y=0.4;outer.add(arch2);
      lanternRow(outer,9,-56,56,deckY+5.4,6.8,0.95);
      lanternRow(outer,9,-56,56,deckY+5.4,-6.8,0.95);
    }
    [-1,1].forEach(function(sd){
      lmCyl(outer,3.4,4.4,deckY,sd*36,deckY/2,0,M.stone,12);
      /* bank platform + ramp landing + end barrier (scenery, not race line) */
-     lmBox(outer,34,deckY*0.72,30,sd*(len/2+12),deckY*0.36,0,M.zhengBase);
-     lmBox(outer,36,1.6,32,sd*(len/2+12),deckY*0.72+0.8,0,M.green);
+     lmBox(outer,10,deckY*0.72,8,sd*(len/2-2),deckY*0.36,0,M.zhengBase);
+     lmBox(outer,12,1.6,10,sd*(len/2-2),deckY*0.72+0.8,0,M.green);
      /* bank pavilion so the landing reads as a building, not a block */
-     var pavX=sd*(len/2+16),pavY=deckY*0.72+1.6;
-     lmBox(outer,13,7,11,pavX,pavY+3.5,0,M.redWall);
-     hipRoof(outer,16,4.5,14,pavX,pavY+6.2,0,plan.key==="guomao"?M.blueRoof:M.yellowRoof);
+     var pavX=sd*(len/2+1),pavY=deckY*0.72+1.6;
+     lmBox(outer,11,7,10,pavX,pavY+3.5,0,M.redWall);
+     hipRoof(outer,14,4.5,13,pavX,pavY+6.2,0,plan.key==="guomao"?M.blueRoof:M.yellowRoof);
      lmBox(outer,26,1.8,12,sd*(len/2-6),deckY-2.6,0,deckMat,sd*0.16);
      lmBox(outer,1.2,3.2,12.6,sd*(len/2-17),deckY+2.6,0,M.red);
-     huabiao(outer,sd*(len/2+20),11,17);
+     huabiao(outer,sd*(len/2+5),6,17);
      for(var pi=0;pi<4;pi++){
-       var px=sd*(len/2+4+pi*7),pz=(pi%2?8:-8);
+       var px=sd*(len/2-4+pi*3),pz=(pi%2?3.5:-3.5);
        lmCyl(outer,0.55,0.7,2.6,px,deckY*0.72+2.9,pz,
          lmStd([0xe8262d,0x2e8fb8,0xffd23e,0x35b873][pi],0.8),8);
        var head=new THREE.Mesh(new THREE.SphereGeometry(0.55,8,8),M.white);
@@ -3070,7 +3071,7 @@ function beijingWorld(){
        plan.x=x2;plan.z=z2;dist=d2;}
    });
    plan.dist=dist;
-   var outer=new THREE.Group();
+   var outer=new THREE.Group();outer.name="lm:"+plan.key;
    outer.position.set(plan.x,0,plan.z);
    var fp=frameAt(plan.faceS);
    var tx=f.pos.x+(fp.pos.x-f.pos.x)*plan.blend;
@@ -3090,7 +3091,7 @@ function beijingWorld(){
  (function gateTower(){
    var plan=LM_BY_KEY.zhengyang;
    var f=frameAt(TUN0-2);
-   var g=new THREE.Group();
+   var g=new THREE.Group();g.name="lm:zhengyang";
    g.position.copy(f.pos);
    g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
    scene.add(g);
@@ -3853,50 +3854,61 @@ function shanghaiWorld(){
     return 42;
   }
  };
- /* ---- Waibaidu steel truss: the course drives through it ---- */
+ /* ---- Waibaidu steel truss: the course drives through it. The
+    truss follows the centreline curve station by station (the road
+    bends through the bridge; a straight 172m chord put the truss
+    0.25m from the centreline -- corridor audit). Truss planes
+    |x|=9.2, walkway |x|=8.2, piers offset |x|=13.5, portal braces
+    >=9.4m overhead. ---- */
  function buildTruss(plan){
-   var f=frameAt(plan.s);
-   var g=new THREE.Group();g.position.copy(f.pos);
-   var m=new THREE.Matrix4().makeBasis(f.R,f.U,f.F);g.quaternion.setFromRotationMatrix(m);
-   scene.add(g);
-   var L=86; /* half length */
+   var g=new THREE.Group();g.name="lm:"+plan.key;scene.add(g);
+   var L=86,step=SW?28.6:14.3;
+   function pt(ss,lat,h){var f=frameAt(ss);
+     return f.pos.clone().addScaledVector(f.R,lat).addScaledVector(f.U,h);}
+   var sts=[];for(var ds=-L;ds<=L+0.1;ds+=step)sts.push(plan.s+ds);
    [-1,1].forEach(function(sd){
      var x=sd*9.2;
-     lmBox(g,1.1,1.3,L*2,x,0.8,0,M.waibaidu);          /* bottom chord */
-     lmBox(g,1.0,1.2,L*2,x,11.6,0,M.waibaidu);         /* top chord */
-     lmBox(g,2.6,0.7,L*2,sd*7.9,-0.5,0,M.stoneDark);   /* walkway */
-     for(var z=-L;z<=L;z+=(SW?28.6:14.3)){
-       lmBox(g,0.8,11,0.8,x,6.2,z,M.truss);            /* verticals */
-       if(z<L){
-         var dz=SW?28.6:14.3;
-         lmStrut(g,new V3(x,1.2,z),new V3(x,11.2,z+dz),0.42,M.truss);
-         if(!SW)lmStrut(g,new V3(x,11.2,z),new V3(x,1.2,z+dz),0.42,M.truss);
-       }
+     for(var i=0;i<sts.length-1;i++){
+       lmStrut(g,pt(sts[i],x,0.8),pt(sts[i+1],x,0.8),0.68,M.waibaidu);
+       lmStrut(g,pt(sts[i],x,11.6),pt(sts[i+1],x,11.6),0.62,M.waibaidu);
+       lmStrut(g,pt(sts[i],sd*8.2,-0.5),pt(sts[i+1],sd*8.2,-0.5),0.55,M.stoneDark);
+       if(i%2===0)lmStrut(g,pt(sts[i],x,1.2),pt(sts[i+1],x,11.2),0.42,M.truss);
+       else lmStrut(g,pt(sts[i],x,11.2),pt(sts[i+1],x,1.2),0.42,M.truss);
      }
-     for(var z2=-L+8;!SW&&z2<L;z2+=19){
+     sts.forEach(function(ss){
+       lmStrut(g,pt(ss,x,0.7),pt(ss,x,11.7),0.45,M.truss);
+     });
+     if(!SW)for(var lz=-L+8;lz<L;lz+=19){
        var orb=new THREE.Mesh(new THREE.SphereGeometry(0.58,9,7),M.lampGlow);
-       orb.position.set(x,12.9,z2);g.add(orb);
-       lmCyl(g,0.14,0.14,1.4,x,12.1,z2,M.dark,6);
+       orb.position.copy(pt(plan.s+lz,x,12.9));g.add(orb);
+       lmStrut(g,pt(plan.s+lz,x,12.1),pt(plan.s+lz,x,12.85),0.14,M.dark);
      }
    });
-   for(var pz=-L;pz<=L;pz+=28.7){                      /* portal frames */
-     lmBox(g,19.6,1.1,0.9,0,12.6,pz,M.waibaidu);
-     lmStrut(g,new V3(-9.2,12.2,pz),new V3(-5.5,9.8,pz),0.36,M.truss);
-     lmStrut(g,new V3(9.2,12.2,pz),new V3(5.5,9.8,pz),0.36,M.truss);
+   for(var pz=-L;pz<=L+0.1;pz+=28.7){                  /* portal frames */
+     lmStrut(g,pt(plan.s+pz,-9.2,12.6),pt(plan.s+pz,9.2,12.6),0.58,M.waibaidu);
+     lmStrut(g,pt(plan.s+pz,-9.2,12.2),pt(plan.s+pz,-5.5,9.8),0.36,M.truss);
+     lmStrut(g,pt(plan.s+pz,9.2,12.2),pt(plan.s+pz,5.5,9.8),0.36,M.truss);
    }
-   [-1,1].forEach(function(sd){                          /* river piers */
-     lmBox(g,17,22,5,0,-11.5,sd*58,M.stoneDark);
-     lmBox(g,19,2,6.4,0,-1.2,sd*58,M.stone);
+   [-58,58].forEach(function(pz2){                      /* offset river piers */
+     [-1,1].forEach(function(sd){
+       lmStrut(g,pt(plan.s+pz2,sd*13.5,-26),pt(plan.s+pz2,sd*13.5,-3.4),2.6,M.stoneDark);
+     });
+     lmStrut(g,pt(plan.s+pz2,-13.5,-3.8),pt(plan.s+pz2,13.5,-3.8),0.8,M.stone);
    });
-   var sign=new THREE.Mesh(new THREE.BoxGeometry(15,3.2,0.5),lmPlaque(plan));
-   sign.position.set(0,14.6,-L+2);g.add(sign);
+   var sf=frameAt(plan.s-L+2);
+   var signG=new THREE.Group();signG.position.copy(sf.pos);
+   signG.quaternion.setFromRotationMatrix(
+     new THREE.Matrix4().makeBasis(sf.R,sf.U,sf.F));g.add(signG);
+   var sign=new THREE.Mesh(new THREE.BoxGeometry(13,2.9,0.5),lmPlaque(plan));
+   sign.position.set(0,14.6,0);signG.add(sign);
+   var f=frameAt(plan.s);
    plan.x=f.pos.x;plan.z=f.pos.z;plan.height=20;
    plan.labelPos=new V3(f.pos.x,f.pos.y+21,f.pos.z);
  }
  /* ---- Nanpu cable-stayed bridge over the spiral exit deck ---- */
  function buildCable(plan){
    var f=frameAt(plan.s);
-   var g=new THREE.Group();g.position.copy(f.pos);
+   var g=new THREE.Group();g.name="lm:"+plan.key;g.position.copy(f.pos);
    var m=new THREE.Matrix4().makeBasis(f.R,f.U,f.F);g.quaternion.setFromRotationMatrix(m);
    scene.add(g);
    [-1,1].forEach(function(sd){
@@ -3960,7 +3972,7 @@ function shanghaiWorld(){
    });
    /* entry portal arch naming the spiral */
    var ef=frameAt(SPIRAL0-16);
-   var eg=new THREE.Group();eg.position.copy(ef.pos);
+   var eg=new THREE.Group();eg.name="spiralPortal";eg.position.copy(ef.pos);
    eg.quaternion.setFromRotationMatrix(
      new THREE.Matrix4().makeBasis(ef.R,ef.U,ef.F));
    scene.add(eg);
@@ -4012,7 +4024,7 @@ function shanghaiWorld(){
  /* ---- shikumen gatehouse over the lilong tunnel portal ---- */
  function gatehouse(s,flip){
    var f=frameAt(s);
-   var g=new THREE.Group();g.position.copy(f.pos);
+   var g=new THREE.Group();g.name="gatehouse";g.position.copy(f.pos);
    var m=new THREE.Matrix4().makeBasis(f.R,f.U,f.F);g.quaternion.setFromRotationMatrix(m);
    if(flip)g.rotateY(Math.PI);
    scene.add(g);
@@ -4044,7 +4056,7 @@ function shanghaiWorld(){
    var wx=f.pos.x+f.R.x/rh*plan.side*plan.dist;
    var wz=f.pos.z+f.R.z/rh*plan.side*plan.dist;
    plan.x=wx;plan.z=wz;
-   var outer=new THREE.Group();outer.position.set(wx,0,wz);
+   var outer=new THREE.Group();outer.name="lm:"+plan.key;outer.position.set(wx,0,wz);
    var tp=frameAt(plan.faceS||plan.s);
    var target=new V3(tp.pos.x+tp.R.x/rh*(plan.side*plan.dist*(plan.blend==null?0.55:plan.blend)),0,
                      tp.pos.z+tp.R.z/rh*(plan.side*plan.dist*(plan.blend==null?0.55:plan.blend)));
@@ -4053,7 +4065,8 @@ function shanghaiWorld(){
    var topY=plan.form==="plaza"?7:clamp(f.pos.y-11,6,16);
    var floorY=platform(outer,plan,topY);
    var inner=new THREE.Group();inner.position.y=floorY;outer.add(inner);
-   var height=builders[plan.key](inner);
+   if(plan.scale)inner.scale.setScalar(plan.scale);
+   var height=builders[plan.key](inner)*(plan.scale||1);
    plan.height=height;
    plan.labelPos=new V3(wx,floorY+height+8,wz);
  });
@@ -4254,9 +4267,10 @@ function shanghaiWorld(){
 }
 if(LEVEL.scenery==="shanghai")shanghaiWorld();
 /* ================= Chongqing world =================
-   Mountain-city night over two rivers, deliberately unlike Tianjin's
+   Mountain-city dusk over two rivers, deliberately unlike Tianjin's
    turquoise noon, Beijing's vermilion daylight and Shanghai's blue
-   hour: deep indigo sky, warm Hongyadong cliff lights, red Qiansimen
+   hour: violet-red afterglow sky (not black night), warm Hongyadong
+   cliff lights, red Qiansimen
    truss, green-glass Grand Theatre, live Liziba monorail and Yangtze
    cable cabins. Course skeleton integrated unchanged from Liam's
    standalone Chongqing level (see LEVEL_DEFS curve note); landmarks
@@ -4269,7 +4283,7 @@ function chongqingWorld(){
  var rng=20261227;function rnd(){rng=(rng*16807)%2147483647;return (rng-1)/2147483646;}
  function rr(a,b){return a+rnd()*(b-a);}
  var nightWinTex=canvasTex(256,256,function(c,w,h){
-   c.fillStyle="#2c3242";c.fillRect(0,0,w,h);
+   c.fillStyle="#3c4458";c.fillRect(0,0,w,h);
    for(var y=12;y<h-20;y+=34)for(var x=10;x<w-18;x+=30){
      c.fillStyle=Math.random()<0.58?"#ffd98a":(Math.random()<0.3?"#9fd8f2":"#161c28");
      c.fillRect(x,y,20,24);}
@@ -4329,8 +4343,8 @@ function chongqingWorld(){
  };
  /* ---- ground: dark mountain-city disc + two rivers ---- */
  var cityTex=canvasTex(512,512,function(c,w,h){
-   c.fillStyle="#1c2436";c.fillRect(0,0,w,h);
-   for(var i=0;i<110;i++){c.fillStyle=["#232c42","#182034","#2a324a","#202a3e"][(Math.random()*4)|0];
+   c.fillStyle="#2e3652";c.fillRect(0,0,w,h);
+   for(var i=0;i<110;i++){c.fillStyle=["#38425e","#2a3350","#424c6a","#333e5c"][(Math.random()*4)|0];
      c.fillRect(Math.random()*w,Math.random()*h,26+Math.random()*80,20+Math.random()*60);}
    for(var i2=0;i2<1100;i2++){c.fillStyle=Math.random()<0.72?"rgba(255,190,100,.9)":"rgba(150,205,255,.85)";
      c.fillRect(Math.random()*w,Math.random()*h,2.4,2.4);}
@@ -4340,8 +4354,8 @@ function chongqingWorld(){
  });
  cityTex.repeat.set(26,26);
  var ground=new THREE.Mesh(new THREE.CircleGeometry(SW?3000:4200,48),
-   new THREE.MeshStandardMaterial({map:cityTex,roughness:1,color:0x8a94b0,
-     emissive:0x101624,emissiveIntensity:0.55}));
+   new THREE.MeshStandardMaterial({map:cityTex,roughness:1,color:0xaab2cc,
+     emissive:0x181e30,emissiveIntensity:0.5}));
  ground.rotation.x=-Math.PI/2;ground.position.set(TRACK_CX,0.1,TRACK_CZ);
  scene.add(ground);
  [[-500,-60,0.22,230],[575,10,-0.30,260]].forEach(function(rv){
@@ -4361,7 +4375,7 @@ function chongqingWorld(){
    var starGeo=new THREE.BufferGeometry();
    starGeo.setAttribute("position",new THREE.BufferAttribute(starPos,3));
    var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({
-     color:0xcfe0ff,size:2.6,sizeAttenuation:false,transparent:true,opacity:0.85,fog:false}));
+     color:0xcfe0ff,size:2.0,sizeAttenuation:false,transparent:true,opacity:0.35,fog:false}));
    scene.add(stars);
    var moon=new THREE.Mesh(new THREE.SphereGeometry(46,20,14),
      new THREE.MeshBasicMaterial({color:0xf4ecd8,fog:false}));
@@ -4381,14 +4395,14 @@ function chongqingWorld(){
    var sx=TRACK_CX+Math.sin(sa2)*sd,sz=TRACK_CZ+Math.cos(sa2)*sd;
    var sh=rr(80,280);
    pool("box",sx,sh/2,sz,rr(44,84),sh,rr(44,84),-sa2,
-     [0x35425e,0x2c3850,0x42506e,0x4a4258][si%4]);
+     [0x4a5878,0x42506e,0x5a6484,0x5e5268][si%4]);
    if(si%5===0)pool("sphere",sx,sh+4,sz,2.2,2.2,2.2,0,0xff4444);
  }
  for(var mi=0;mi<(SW?14:26);mi++){
    var ma=mi/26*Math.PI*2+rr(-0.05,0.05),md=rr(1050,1500);
    var mh=rr(150,330);
    pool("cone",TRACK_CX+Math.sin(ma)*md,mh/2-6,TRACK_CZ+Math.cos(ma)*md,
-     rr(190,330),mh,rr(190,330),rr(0,3),0x1e3328);
+     rr(190,330),mh,rr(190,330),rr(0,3),0x2c4a3a);
  }
  /* ---- landmark platforms ---- */
  function platform(outer,plan,topY){
@@ -4526,8 +4540,10 @@ function chongqingWorld(){
     lmBox(g,108,2.4,38,0,59,-6,M.dark);
     lmBox(g,30,20,30,-58,10,-4,M.nightWin);
     lmHip(g,33,4.5,33,-58,19.6,-4,M.tileRoof);
-    lmBox(g,26,26,28,60,13,-6,M.cableway);
-    lmBox(g,28,1.8,30,60,26.8,-6,M.dark);
+    /* annex tucked back: its old front corner sat 4.1m from the
+       centreline over the road edge (corridor audit); now >=22m */
+    lmBox(g,20,26,24,48,13,-14,M.cableway);
+    lmBox(g,22,1.8,26,48,26.8,-14,M.dark);
     /* tunnel mouth frame on the front face */
     var mouthMat=lmStd(0x0c0f16,0.95);
     [-17,17].forEach(function(dx){lmBox(g,5,19,3.4,dx,36,11.8,mouthMat);});
@@ -4552,9 +4568,9 @@ function chongqingWorld(){
     /* dynamic train: front-lit, stripe, windows; slides through */
     var train=new THREE.Group();
     var tBody=lmBox(train,64,8.6,7.6,0,0,0,
-      lmStd(0xe8eef4,0.35,0.3,{emissive:0x39434e,emissiveIntensity:0.55}));
-    lmBox(train,64.4,2.6,7.9,0,1.1,0,lmStd(0x2c9ec9,0.4,0.2,
-      {emissive:0x0d5a7a,emissiveIntensity:0.9}));
+      lmStd(0x1e7fb8,0.35,0.3,{emissive:0x0a3d5e,emissiveIntensity:0.85}));
+    lmBox(train,64.4,2.6,7.9,0,1.1,0,lmStd(0xf2f6fa,0.4,0.2,
+      {emissive:0x5e6a72,emissiveIntensity:0.8}));
     lmBox(train,63,2.2,7.9,0,3.1,0,lmStd(0xffd98a,0.4,0,
       {emissive:0xffa812,emissiveIntensity:1.25}));
     lmBox(train,60,1.6,6.4,0,-4.9,0,M.dark);
@@ -4562,13 +4578,15 @@ function chongqingWorld(){
       var nose=lmBox(train,5,7.6,7.2,sd*34,-0.2,0,
         lmStd(0xdfe8f0,0.35,0.3,{emissive:0x39434e,emissiveIntensity:0.5}));
       nose.rotation.z=sd*0.10;
-      var head=new THREE.Mesh(new THREE.SphereGeometry(0.85,10,8),M.lampGlow);
+      lmBox(train,1.2,6.4,6.6,sd*36.8,-0.2,0,lmStd(0xffb43a,0.4,0.2,
+        {emissive:0x8a5c00,emissiveIntensity:1.0}));
+      var head=new THREE.Mesh(new THREE.SphereGeometry(1.1,10,8),M.lampGlow);
       head.position.set(sd*36.6,0.6,2.2);train.add(head);
       var head2=head.clone();head2.position.z=-2.2;train.add(head2);
     });
     train.position.set(0,36,15);g.add(train);
     cqDyn.push(function(time){
-      train.position.x=Math.sin(time*0.16)*72;
+      train.position.x=Math.sin(time*0.23)*56;
     });
     return 62;
   },
@@ -4654,55 +4672,71 @@ function chongqingWorld(){
   }
  };
  /* ---- Qiansimen Bridge: red truss + white A-tower over the course.
-    Truss chords and stay anchors sit outside the road corridor
-    (|x|>=9.5 vs road half-width 7.5 + verge), stays are sparse. ---- */
+    The truss FOLLOWS the centreline curve station by station: the
+    road bends ~9.6m away from the bridge-centre tangent at the
+    bridge start (s~500), so the old straight 192m chord put the
+    red truss 1.1m from the centreline, the walkway 0.4m and the
+    outer stay anchors 7.3m (inside the 7.5m road half-width) --
+    the bridge visibly crossed the road at its start. Every chord,
+    vertical, diagonal, walkway, portal and stay anchor is now
+    placed from frameAt(s) at a fixed lateral offset: truss planes
+    |x|=10.6, walkway |x|=9.4, stay anchors |x|=11.4, tower feet
+    |x|=17, portals 12.2m overhead. ---- */
  function buildQiansimen(plan){
-   var f=frameAt(plan.s);
-   var g=new THREE.Group();g.position.copy(f.pos);
-   var m=new THREE.Matrix4().makeBasis(f.R,f.U,f.F);g.quaternion.setFromRotationMatrix(m);
-   scene.add(g);
-   var L=96;
+   var g=new THREE.Group();g.name="lm:qiansimen";scene.add(g);
+   var L=96,step=SW?24:16;
+   function pt(ss,lat,h){var f=frameAt(ss);
+     return f.pos.clone().addScaledVector(f.R,lat).addScaledVector(f.U,h);}
+   var sts=[];for(var ds=-L;ds<=L;ds+=step)sts.push(plan.s+ds);
    [-1,1].forEach(function(sd){
      var x=sd*10.6;
-     lmBox(g,1.2,1.5,L*2,x,1.0,0,M.qiansimen);
-     lmBox(g,1.1,1.3,L*2,x,10.8,0,M.qiansimen);
-     lmBox(g,2.4,0.7,L*2,sd*9.4,-0.6,0,M.stoneDark);
-     for(var z=-L;z<=L;z+=(SW?32:16)){
-       lmBox(g,0.85,10,0.85,x,5.9,z,M.redTruss);
-       if(z<L){
-         var dz=SW?32:16;
-         lmStrut(g,new V3(x,1.6,z),new V3(x,10.2,z+dz),0.4,M.redTruss);
-         if(!SW)lmStrut(g,new V3(x,10.2,z),new V3(x,1.6,z+dz),0.4,M.redTruss);
-       }
+     for(var i=0;i<sts.length-1;i++){
+       lmStrut(g,pt(sts[i],x,1.0),pt(sts[i+1],x,1.0),0.72,M.qiansimen);
+       lmStrut(g,pt(sts[i],x,10.8),pt(sts[i+1],x,10.8),0.65,M.qiansimen);
+       lmStrut(g,pt(sts[i],sd*9.4,-0.6),pt(sts[i+1],sd*9.4,-0.6),0.6,M.stoneDark);
+       if(i%2===0)lmStrut(g,pt(sts[i],x,1.6),pt(sts[i+1],x,10.2),0.4,M.redTruss);
+       else lmStrut(g,pt(sts[i],x,10.2),pt(sts[i+1],x,1.6),0.4,M.redTruss);
      }
-     if(!SW)for(var z2=-L+10;z2<L;z2+=24){
+     sts.forEach(function(ss){
+       lmStrut(g,pt(ss,x,0.9),pt(ss,x,10.9),0.48,M.redTruss);
+     });
+     if(!SW)for(var lz=-L+10;lz<L;lz+=24){
        var orb=new THREE.Mesh(new THREE.SphereGeometry(0.58,9,7),M.lampGlow);
-       orb.position.set(x,12.2,z2);g.add(orb);
-       lmCyl(g,0.14,0.14,1.5,x,11.4,z2,M.dark,6);
+       orb.position.copy(pt(plan.s+lz,x,12.2));g.add(orb);
+       lmStrut(g,pt(plan.s+lz,x,11.2),pt(plan.s+lz,x,12.1),0.14,M.dark);
      }
-     /* A-tower leg leaning in to the apex, foot outside corridor */
-     lmStrut(g,new V3(sd*17,-6,0),new V3(sd*2.2,62,0),2.1,M.white);
-     lmBox(g,7,26,9,sd*17,-16,0,M.stoneDark);
+     /* A-tower leg leaning in to the apex, foot pier outside corridor */
+     lmStrut(g,pt(plan.s,sd*17,-6),pt(plan.s,sd*2.2,62),2.1,M.white);
+     lmStrut(g,pt(plan.s,sd*17,-30),pt(plan.s,sd*17,-3),3.6,M.stoneDark);
    });
-   lmBox(g,7.5,4.5,5.5,0,63,0,M.white);
+   var af=frameAt(plan.s);
+   var apex=new THREE.Group();apex.position.copy(af.pos);
+   apex.quaternion.setFromRotationMatrix(
+     new THREE.Matrix4().makeBasis(af.R,af.U,af.F));g.add(apex);
+   lmBox(apex,7.5,4.5,5.5,0,63,0,M.white);
    var beacon=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),M.lantern);
-   beacon.position.set(0,66.5,0);g.add(beacon);
-   /* sparse stays: apex area down to anchors outside the corridor */
-   [26,46,64].forEach(function(tz,i){
+   beacon.position.set(0,66.5,0);apex.add(beacon);
+   /* sparse stays: apex area down to anchors offset from the CURVED
+      centreline at their own station, so no anchor lands on the road */
+   [28,52].forEach(function(tz,i){
      [1,-1].forEach(function(dir){
        [-1,1].forEach(function(sd){
-         lmStrut(g,new V3(sd*2.6,58-i*7,0),
-           new V3(sd*11.4,1.8,dir*tz),0.17,M.white);
+         lmStrut(g,pt(plan.s,sd*2.6,56-i*9),
+           pt(plan.s+dir*tz,sd*11.4,1.8),0.15,M.white);
        });
      });
    });
    for(var pz=-L;pz<=L;pz+=32){
-     lmBox(g,22.4,1.1,0.9,0,12.2,pz,M.qiansimen);
+     lmStrut(g,pt(plan.s+pz,-10.6,12.2),pt(plan.s+pz,10.6,12.2),0.55,M.qiansimen);
    }
-   var sign=new THREE.Mesh(new THREE.BoxGeometry(16,3.4,0.5),lmPlaque(plan));
-   sign.position.set(0,15.2,-L+2);g.add(sign);
-   plan.x=f.pos.x;plan.z=f.pos.z;plan.height=67;
-   plan.labelPos=new V3(f.pos.x,f.pos.y+70,f.pos.z);
+   var sf=frameAt(plan.s-L+2);
+   var signG=new THREE.Group();signG.position.copy(sf.pos);
+   signG.quaternion.setFromRotationMatrix(
+     new THREE.Matrix4().makeBasis(sf.R,sf.U,sf.F));g.add(signG);
+   var sign=new THREE.Mesh(new THREE.BoxGeometry(11,2.5,0.5),lmPlaque(plan));
+   sign.position.set(0,16.8,0);signG.add(sign);
+   plan.x=af.pos.x;plan.z=af.pos.z;plan.height=67;
+   plan.labelPos=new V3(af.pos.x,af.pos.y+70,af.pos.z);
  }
  /* ---- spiral centre plaza + offset pier pairs + edge glow ring.
     Piers stand 20m either side of the centreline (Liam's layout);
@@ -4757,7 +4791,7 @@ function chongqingWorld(){
    });
    /* entry portal arch naming the spiral */
    var ef=frameAt(SPIRAL0-16);
-   var eg=new THREE.Group();eg.position.copy(ef.pos);
+   var eg=new THREE.Group();eg.name="spiralPortal";eg.position.copy(ef.pos);
    eg.quaternion.setFromRotationMatrix(
      new THREE.Matrix4().makeBasis(ef.R,ef.U,ef.F));
    scene.add(eg);
@@ -4778,7 +4812,7 @@ function chongqingWorld(){
    var f=frameAt(plan.s);
    var rh=Math.hypot(f.R.x,f.R.z)||1;
    var wx=plan.x,wz=plan.z;
-   var outer=new THREE.Group();outer.position.set(wx,0,wz);
+   var outer=new THREE.Group();outer.name="lm:"+plan.key;outer.position.set(wx,0,wz);
    var tp=frameAt(plan.faceS||plan.s);
    var target=new V3(tp.pos.x+tp.R.x/rh*(plan.side*plan.dist*(plan.blend==null?0.55:plan.blend)),0,
                      tp.pos.z+tp.R.z/rh*(plan.side*plan.dist*(plan.blend==null?0.55:plan.blend)));
@@ -4787,7 +4821,8 @@ function chongqingWorld(){
    var topY=clamp(f.pos.y-11,6,16);
    var floorY=platform(outer,plan,topY);
    var inner=new THREE.Group();inner.position.y=floorY;outer.add(inner);
-   var height=builders[plan.key](inner);
+   if(plan.scale)inner.scale.setScalar(plan.scale);
+   var height=builders[plan.key](inner)*(plan.scale||1);
    plan.height=height;
    plan.labelPos=new V3(wx,floorY+height+8,wz);
  });
@@ -4798,7 +4833,7 @@ function chongqingWorld(){
    if(s<2221)return"spiral";if(s<3584)return"cableway";
    if(s<3812)return"chaotianmen";return"nanbin";
  }
- var nightCols=[0x35425e,0x2c3850,0x42506e,0x4a4258,0x3a4662];
+ var nightCols=[0x4a5878,0x42506e,0x5a6484,0x5e5268,0x4e5a76];
  function clusterTower(x,z,ry){
    var h=rr(42,118),w=rr(18,30);
    pool("box",x,h/2,z,w,h,w*rr(0.8,1.1),ry,nightCols[(rnd()*nightCols.length)|0]);
@@ -4813,8 +4848,8 @@ function chongqingWorld(){
    if(rnd()<0.6)pool("sphere",x+rr(-7,7),h*0.62,z+rr(-5,5),0.65,0.65,0.65,0,0xe8262d);
  }
  function clusterHill(x,z,ry){
-   var h=rr(16,44);
-   pool("cone",x,h/2-2,z,rr(30,58),h,rr(30,58),ry,0x223c2c);
+   var h=rr(12,30);
+   pool("cone",x,h/2-2,z,rr(24,44),h,rr(24,44),ry,0x2e5240);
    tree(x+rr(-10,10),h*0.42,z+rr(-10,10),"pine",rr(1.2,1.9));
    if(rnd()<0.5)pool("sphere",x,h*0.7,z,0.7,0.7,0.7,0,0xffd98a);
  }
@@ -4829,11 +4864,14 @@ function chongqingWorld(){
        dist=rr(56,92);fn=side>0?clusterOld:clusterHill;
      }else if(zone==="jiefangbei"||zone==="chaotianmen"){
        dist=rr(58,96);fn=clusterTower;
-     }else{dist=rr(56,98);fn=rnd()<0.62?clusterTower:clusterHill;}
+     }else{dist=rr(56,98);
+       /* hills only opposite the landmarks: a cone hill on the
+          landmark side sits right on the sightline (cableway) */
+       fn=side>0?clusterTower:(rnd()<0.62?clusterTower:clusterHill);}
      var x=cf.pos.x+cf.R.x/crh*side*dist+rr(-8,8);
      var z=cf.pos.z+cf.R.z/crh*side*dist+rr(-8,8);
      if(trackClearance(x,z)<44)return;
-     if(lmZoneBlocked(x,z))return;
+     if(lmZoneBlocked(x,z,26))return;
      if(fn)fn(x,z,cry+rr(-0.12,0.12));
    });
  }
@@ -5469,7 +5507,7 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
  }
  function finishIsland(inner,plan,scale,labelY,opts){
    opts=opts||{};
-   var outer=new THREE.Group();
+   var outer=new THREE.Group();outer.name="lm:"+plan.key;
    var topY=opts.topY!=null?opts.topY:clamp(plan.trackY-15,11,30);
    inner.scale.set(scale[0],scale[1],scale[2]);
    inner.position.y=topY+0.8;
@@ -5617,7 +5655,7 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
    return cx2;
  }
  function finishBridge(inner,plan,center,yaw,deckY,labelY,spots){
-   var outer=new THREE.Group();
+   var outer=new THREE.Group();outer.name="lm:"+plan.key;
    outer.position.set(center.x,0,center.z);
    outer.rotation.y=yaw;
    inner.position.y=deckY;
@@ -7159,7 +7197,7 @@ function renderAutoLog(){
   "maxVx="+P.statMaxVx.toFixed(2)+"m/s maxYaw="+P.statMaxYaw.toFixed(2)+"deg minRoadY="+
   (P.statMinY>900?"-":P.statMinY.toFixed(2))+" trackMinY="+TRACK_MIN_Y.toFixed(2)+
   " loopOffset="+LOOP_OFFSET+"\n"+
-  gameEvents.map(function(e){return e.type+"@"+e.s;}).join(" ");
+  gameEvents.slice(-14).map(function(e){return e.type+"@"+e.s;}).join(" ");
 }
 function logEvent(type){gameEvents.push({type:type,s:Math.round(P.s),t:+P.time.toFixed(2),
   v:Math.round(P.v),h:+P.h.toFixed(1),x:+P.x.toFixed(1)});renderAutoLog();}
@@ -7472,7 +7510,7 @@ function landmarkGlance(){
    var plan=LM_PLAN[i];
    if(plan.form==="bridgeCross")continue;
    var ds=wrapDiff(plan.s-P.s);
-   if(ds>45&&ds<330&&ds<bestDs){best=plan;bestDs=ds;}
+   if(ds>35&&ds<360&&ds<bestDs){best=plan;bestDs=ds;}
  }
  if(!best)return null;
  var f=frameAt(P.s);
@@ -7482,13 +7520,13 @@ function landmarkGlance(){
  var cosB=(f.F.x/fh)*dx+(f.F.z/fh)*dz;
  var sinB=(f.R.x/rh)*dx+(f.R.z/rh)*dz; /* + = landmark toward R */
  var bearing=Math.atan2(Math.abs(sinB),cosB); /* 0 = dead ahead */
- if(bearing<0.20)return null; /* already centred */
- var fade=clamp((330-bestDs)/70,0,1)*clamp((bestDs-45)/55,0,1);
- var yaw=Math.min(bearing-0.16,0.36)*fade; /* <= ~20deg */
+ if(bearing<0.14)return null; /* already centred */
+ var fade=clamp((360-bestDs)/70,0,1)*clamp((bestDs-35)/45,0,1);
+ var yaw=Math.min(bearing-0.14,0.40)*fade; /* <= ~23deg */
  if(yaw<0.03)return null;
- var lookSide=Math.tan(yaw)*40*(sinB>=0?1:-1);
- return camShot("lm:"+best.key,2,{side:(sinB>=0?-1.8:1.8),tau:0.38,pri:62,
-   lookSide:lookSide,lookUpAdd:1.1*fade});
+ var lookSide=Math.tan(yaw)*44*(sinB>=0?1:-1);
+ return camShot("lm:"+best.key,2,{side:(sinB>=0?-2.4:2.4),tau:0.38,pri:62,
+   lookSide:lookSide,lookUpAdd:((best.height||0)>80?2.0:1.3)*fade});
 }
 function directorUpdate(dt){
  var desired=directorDesired(dt);
@@ -7526,6 +7564,7 @@ window.addEventListener("keydown",function(e){
  if(e.code==="KeyM")toggleMute();
  if(e.code==="KeyC")toggleCamAuto();
  if(e.code==="KeyB")setBloom(!bloomPipeline);
+ if(e.code==="KeyT"&&window.__corridorAudit)window.__corridorAudit();
  if(e.code==="KeyV"&&state==="menu")menuT0=elapsed-11; /* jump menu pan to Eye hold (test hook) */
  if(e.code==="KeyG"){
    if(state==="menu"){AUTO=true;gameEvents.length=0;
@@ -7701,7 +7740,7 @@ function switchLevel(id){
    ld.style.display="flex";ld.style.opacity=1;
    if(def.id==="beijing")ld.style.background="linear-gradient(180deg,#2e6fc4,#bcd9ea)";
    if(def.id==="shanghai")ld.style.background="linear-gradient(180deg,#1d2c5e,#7a4a72 62%,#e88a5a)";
-   if(def.id==="chongqing")ld.style.background="linear-gradient(180deg,#0b1026,#1d2c52 58%,#7a3a1e)";
+   if(def.id==="chongqing")ld.style.background="linear-gradient(180deg,#232a5e,#6d3a63 55%,#e0703e)";
    var lt=$("loadTitle");if(lt)lt.textContent=T("titleL1");
    var lsub=$("loadSub");if(lsub)lsub.textContent=T("levelName_"+def.id);
    var fill=$("loadBarFill");if(fill)fill.style.width="18%";
@@ -9291,6 +9330,87 @@ window.addEventListener("resize",function(){
  renderer.setSize(innerWidth,innerHeight);
  resizeBloom();
 });
+
+/* Corridor audit (test hook, press T): sample every tagged landmark /
+   bridge group's triangles and measure against the centreline --
+   min horizontal distance of low structure (roadY-2..roadY+7, i.e.
+   anything that could hit a car or the chase camera), min overhead
+   clearance inside the corridor, and intrusion count. Results go to
+   the autoLog line and window.__corridorReport. */
+window.__corridorAudit=function(){
+ var cell=30,grid={};
+ for(var i=0;i<samples.length;i+=2){
+   var sm=samples[i],k=Math.floor(sm.pos.x/cell)+","+Math.floor(sm.pos.z/cell);
+   (grid[k]=grid[k]||[]).push(sm);
+ }
+ function nearest(x,z){
+   var cx=Math.floor(x/cell),cz=Math.floor(z/cell),best=null,bd=1e12;
+   for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){
+     var list=grid[(cx+a)+","+(cz+b)];if(!list)continue;
+     for(var j=0;j<list.length;j++){
+       var dx=list[j].pos.x-x,dz=list[j].pos.z-z,d=dx*dx+dz*dz;
+       if(d<bd){bd=d;best=list[j];}
+     }
+   }
+   return best?{sm:best,d:Math.sqrt(bd)}:null;
+ }
+ var groups=[];
+ scene.traverse(function(o){
+   if(o.name&&(o.name.indexOf("lm:")===0||o.name==="gatehouse"||o.name==="spiralPortal"))
+     groups.push(o);
+ });
+ var report=groups.map(function(g){
+   var low=1e9,lowS=0,over=1e9,intr=0,pts=0,lowPt=null,lowMesh=null;
+   g.updateWorldMatrix(true,true);
+   g.traverse(function(mesh){
+     if(!mesh.isMesh||!mesh.geometry||!mesh.geometry.attributes.position)return;
+     var pos=mesh.geometry.attributes.position;
+     var idx=mesh.geometry.index;
+     var mats=[mesh.matrixWorld];
+     if(mesh.isInstancedMesh){
+       mats=[];var im=new THREE.Matrix4();
+       for(var ii=0;ii<mesh.count;ii++){mesh.getMatrixAt(ii,im);
+         mats.push(new THREE.Matrix4().multiplyMatrices(mesh.matrixWorld,im));}
+     }
+     var triCount=idx?idx.count/3:pos.count/3;
+     var va=new THREE.Vector3(),vb=new THREE.Vector3(),vc=new THREE.Vector3(),vp=new THREE.Vector3();
+     mats.forEach(function(mw){
+       for(var t=0;t<triCount;t++){
+         var ia=idx?idx.getX(t*3):t*3,ib=idx?idx.getX(t*3+1):t*3+1,ic=idx?idx.getX(t*3+2):t*3+2;
+         va.fromBufferAttribute(pos,ia).applyMatrix4(mw);
+         vb.fromBufferAttribute(pos,ib).applyMatrix4(mw);
+         vc.fromBufferAttribute(pos,ic).applyMatrix4(mw);
+         var maxE=Math.max(va.distanceTo(vb),vb.distanceTo(vc),vc.distanceTo(va));
+         var n=Math.min(6,Math.max(1,Math.ceil(maxE/5)));
+         for(var u=0;u<=n;u++)for(var v=0;v<=n-u;v++){
+           var w=n-u-v;
+           vp.set((va.x*u+vb.x*v+vc.x*w)/n,(va.y*u+vb.y*v+vc.y*w)/n,
+                  (va.z*u+vb.z*v+vc.z*w)/n);
+           pts++;
+           var nr=nearest(vp.x,vp.z);if(!nr)continue;
+           var dy=vp.y-nr.sm.pos.y,half=nr.sm.width/2;
+           if(dy>=-2&&dy<=7&&nr.d<low){low=nr.d;lowS=Math.round(nr.sm.s);
+             lowPt=[Math.round(vp.x),Math.round(vp.y),Math.round(vp.z)];
+             var mp=new THREE.Vector3();mesh.getWorldPosition(mp);
+             lowMesh=mesh.geometry.type+"@"+Math.round(mp.x)+","+Math.round(mp.y)+","+Math.round(mp.z);}
+           if(nr.d<half+1&&dy>0&&dy<over)over=dy;
+           if(nr.d<half+0.5&&dy>=-1&&dy<=7)intr++;
+         }
+       }
+     });
+   });
+   return {name:g.name,low:low>900?null:+low.toFixed(2),lowS:lowS,lowPt:lowPt,lowMesh:lowMesh,
+     over:over>900?null:+over.toFixed(2),intr:intr,pts:pts};
+ });
+ window.__corridorReport=report;
+ var el=document.getElementById("autoLog");
+ if(el){el.style.display="block";
+   el.textContent="CORRIDOR "+LEVEL.id+"\n"+report.map(function(r){
+     return r.name+" low="+(r.low==null?">30":r.low+"@s"+r.lowS+
+       (r.lowPt?"("+r.lowPt.join(",")+")":"")+(r.lowMesh?"{"+r.lowMesh+"}":""))+
+       " over="+(r.over==null?"-":r.over)+" intr="+r.intr;}).join("\n");}
+ return report;
+};
 /* test hooks (not visible UI) */
 window.__cooperGame={
  get state(){return state;},
@@ -9313,6 +9433,9 @@ window.__cooperGame={
      ws:Math.round(ws(r.s)),x:+r.x.toFixed(1),v:Math.round(r.v),lap:r.lap||playerLap,
      finished:!!r.finished,finishTime:r.finishTime?+r.finishTime.toFixed(2):null,coins:r.coins};})};},
  get camAuto(){return camAuto;},
+ get scene(){return scene;},
+ corridorAudit:function(){return window.__corridorAudit();},
+ get samples(){return samples;},
  get menuPan(){return +menuPan.toFixed(3);},
  get landmarks(){return window.__landmarks||[];},
  labels:function(){return (window.__lmLabels||[]).map(function(L){
