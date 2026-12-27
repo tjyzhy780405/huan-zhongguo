@@ -1025,7 +1025,7 @@ var LEVEL_DEFS=[
   water:{deep:[0.02,0.10,0.16],mid:[0.05,0.22,0.30],shallow:[0.16,0.42,0.44],glitter:0.7,foam:0.04},
   curb:["#c8372d","#e8dcc4"],edgeBeam:0xffb52e,edgeBeamEm:0x7a4a00,vegetation:"xian",
   road:{tint:0x9a8f84,emissive:0x181008,edge:0xffc21f,edgeEm:0x8a5c00,
-   railStripe:"#e8262d",vergeTint:0x7a8a52},
+   railStripe:"#e8262d",vergeTint:0x9a958a,vergeEmissive:0x2c2a26},
   tunnel:{bore:0x7a6a58,boreEm:0x2c1c10,ridge:0x6d5a48,cap:0x4c4a44,ridgeScale:0.5,arch:0xffb52e,arch2:0xe8262d,
    ceil:0xffe9b8,wall:0xff9d2e,guide:0xffe45e,apron:0x3a3230,rib:0xffb52e,ribEm:0x8a5c00}},
  music:{stepMs:225,
@@ -1063,13 +1063,13 @@ var LEVEL_DEFS=[
   [2215,"东北角楼直角弯 · 前方长乐门城门洞","NE corner turn · Changlemen gate tunnel ahead"],
   [2372,"长乐门东城墙 · 前方穿城门洞","Changlemen east wall · gate tunnel ahead"],
   [2544,"华清池骊山段 · 右侧温泉宫殿与骊山","Huaqing Pool and Mt Li on the right"],
-  [2702,"兵马俑军阵在右 · 陶俑列阵","Terracotta Army ranks on the right"],
+  [2702,"兵马俑军阵在右 · 俑坑列阵大将军俑","Terracotta pit ranks and the great general on the right"],
   [2869,"曲江池大唐芙蓉园 · 湖面灯会 · 前方立式螺旋","Qujiang lake and Tang Paradise lights · upright spring loop ahead"],
   [3075,"分段计时 02 · 曲江立式螺旋环道 · 全速翻滚过环！","SPLIT 02 · QUJIANG SPRING LOOP · full speed, roll through the ring!"],
   [3264,"大雁塔喷泉广场U形弯 · 玄奘像与音乐喷泉","Giant Wild Goose Pagoda U-bend · Xuanzang statue and musical fountain"],
   [3645,"东南角楼直角弯 · 碑林书院门在左","SE corner turn · Beilin and Shuyuanmen left"],
   [3814,"南墙回程 · 跳台穿环 · 永宁门冲线","South-wall return · ramp through the ring · Yongningmen sprint"]],
- autoStops:[150,330,600,760,1100,1420,1640,1840,2260,2440,2620,2800,2980,3170,3400,3900,4200],
+ autoStops:[150,330,600,760,1100,1420,1640,1840,2260,2440,2620,2730,2980,3170,3400,3900,4200],
  landmarks:[
   {key:"yongning",name:"永宁门",cn:"永宁门",en:"YONGNINGMEN",form:"platform",s:190,side:-1,dist:66,faceS:0,blend:0.6,hl:46,hd:18,zone:96},
   {key:"anding",name:"安定门",cn:"安定门",en:"ANDINGMEN",form:"platform",s:950,side:-1,dist:64,faceS:720,blend:0.6,hl:44,hd:18,zone:94},
@@ -1078,7 +1078,7 @@ var LEVEL_DEFS=[
   {key:"zhonglou",name:"钟楼",cn:"钟楼",en:"BELL TOWER",form:"platform",s:1835,side:1,dist:84,faceS:1765,blend:0.3,hl:38,hd:38,zone:110},
   {key:"changle",name:"长乐门",cn:"长乐门",en:"CHANGLEMEN",form:"gateTunnel",s:2460,side:-1,dist:64,faceS:2240,blend:0.6,hl:44,hd:18,zone:94},
   {key:"huaqing",name:"华清池",cn:"华清池 · 骊山",en:"HUAQING POOL · MT LI",form:"platform",s:2620,side:-1,dist:58,faceS:2480,blend:0.5,hl:48,hd:30,zone:100},
-  {key:"terracotta",name:"兵马俑",cn:"兵马俑",en:"TERRACOTTA ARMY",form:"platform",s:2790,side:-1,dist:68,faceS:2640,blend:0.5,hl:56,hd:34,zone:104},
+  {key:"terracotta",name:"兵马俑",cn:"兵马俑",en:"TERRACOTTA ARMY",form:"platform",s:2790,side:-1,dist:84,faceS:2620,blend:0.55,hl:60,hd:36,zone:110,scale:1.08},
   {key:"furong",name:"大唐芙蓉园",cn:"大唐芙蓉园 · 曲江池",en:"TANG PARADISE · QUJIANG",form:"platform",s:2970,side:-1,dist:76,faceS:2840,blend:0.5,hl:52,hd:32,zone:104},
   {key:"qujiangLoop",name:"曲江螺旋环道",cn:"曲江螺旋环道",en:"QUJIANG SPRING LOOP",form:"loopCenter",s:3170,side:-1,dist:60,faceS:3020,blend:0.3,hl:60,hd:60,zone:120},
   {key:"dayanta",name:"大雁塔",cn:"大雁塔",en:"GIANT WILD GOOSE PAGODA",form:"platform",s:3380,side:-1,dist:91,faceS:3264,blend:0.3,hl:34,hd:34,zone:105},
@@ -1088,13 +1088,13 @@ var LEVEL_DEFS=[
    subtitle:function(a,b){return "☾ 西安拉力 | 单圈"+a+"公里 ×2圈="+b+"公里 · 8车竞速";},
    subtitleTT:function(a,b){return "☾ 西安拉力 · 计时赛 | 单圈"+a+"公里 ×2圈="+b+"公里 · 挑战最佳成绩";},
    menuFoot:"西安城市拉力 · 黄昏金红天 · 封闭环线跑 2 圈（永宁门南城墙 → 安定门西城墙 → 安远门北城墙 → 回民街 → 钟楼环岛 → 长乐门城门洞 → 华清池骊山 → 兵马俑 → 曲江池大唐芙蓉园 → 立式螺旋环道翻滚过环 → 大雁塔喷泉广场 → 碑林南墙回程）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
-   creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：永宁门城墙 Fyw321 CC BY-SA 3.0 · 钟楼 Windmemories CC BY-SA 4.0 · 鼓楼 xiquinhosilva CC BY 2.0 · 回民街 H2v5o68z CC0、别管我是谁 CC BY-SA 4.0 · 华清池 Larry Koester CC BY 2.0 · 兵马俑 kevinmcgill CC BY-SA 2.0 · 大唐芙蓉园 Shirkarni CC BY-SA 4.0 · 曲江池 Charlie fong冯成 公有领域 · 大雁塔 Alex Kwok CC BY-SA 3.0 · 碑林 Gary Todd CC0。城墙垛口贴赛道外侧、护城河在墙外，钟楼在环岛弯内侧，螺旋环道是天津式立式弹簧悬在曲江池上空。",
+   creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：永宁门城墙 Fyw321 CC BY-SA 3.0 · 钟楼 Windmemories CC BY-SA 4.0 · 鼓楼 xiquinhosilva CC BY 2.0 · 回民街 H2v5o68z CC0、别管我是谁 CC BY-SA 4.0 · 华清池 Larry Koester CC BY 2.0 · 兵马俑 kevinmcgill CC BY-SA 2.0 · 大唐芙蓉园 Shirkarni CC BY-SA 4.0 · 曲江池 Charlie fong冯成 公有领域 · 大雁塔 Alex Kwok CC BY-SA 3.0 · 碑林 Gary Todd CC0。赛道两侧是青砖城墙垛口与马面墩台（回民街、城门洞、螺旋环道段让开），护城河在墙外，钟楼在环岛弯内侧，兵马俑是俑坑纵列军阵加大将军俑雕像贴赛道右侧，螺旋环道是天津式立式弹簧悬在曲江池上空。",
    tunnelMsg:"☾ 长乐门城门洞",gateMid:"碑林南墙",tunnelIn:"☾ 长乐门",tunnelOut:"华清池 ☾",rallyBanner:"西安拉力"},
   en:{docTitle:"SUPERDUPER COOPER · Xi'an Rally",
    subtitle:function(a,b){return "☾ XI'AN RALLY | "+a+" KM × 2 LAPS = "+b+" KM · 8 RACERS";},
    subtitleTT:function(a,b){return "☾ XI'AN RALLY · TIME TRIAL | "+a+" KM × 2 LAPS = "+b+" KM · BEAT YOUR BEST";},
    menuFoot:"Xi'an city rally · golden-red dusk · closed circuit, 2 laps (Yongningmen south wall → Andingmen west wall → Anyuanmen north wall → Huimin St → Bell Tower ring → Changlemen gate tunnel → Huaqing and Mt Li → Terracotta Army → Qujiang lake and Tang Paradise → upright spring loop, roll through the ring → Giant Wild Goose Pagoda fountain plaza → Beilin south-wall return) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
-   creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Yongningmen city wall Fyw321 CC BY-SA 3.0 · Bell Tower Windmemories CC BY-SA 4.0 · Drum Tower xiquinhosilva CC BY 2.0 · Huimin St H2v5o68z CC0, 别管我是谁 CC BY-SA 4.0 · Huaqing Pool Larry Koester CC BY 2.0 · Terracotta Army kevinmcgill CC BY-SA 2.0 · Tang Paradise Shirkarni CC BY-SA 4.0 · Qujiang lake Charlie fong, public domain · Giant Wild Goose Pagoda Alex Kwok CC BY-SA 3.0 · Beilin Gary Todd CC0. The crenellated wall hugs the outside of the ring with the moat beyond it, the Bell Tower sits inside its ring bend, and the spring loop hangs over Qujiang lake.",
+   creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Yongningmen city wall Fyw321 CC BY-SA 3.0 · Bell Tower Windmemories CC BY-SA 4.0 · Drum Tower xiquinhosilva CC BY 2.0 · Huimin St H2v5o68z CC0, 别管我是谁 CC BY-SA 4.0 · Huaqing Pool Larry Koester CC BY 2.0 · Terracotta Army kevinmcgill CC BY-SA 2.0 · Tang Paradise Shirkarni CC BY-SA 4.0 · Qujiang lake Charlie fong, public domain · Giant Wild Goose Pagoda Alex Kwok CC BY-SA 3.0 · Beilin Gary Todd CC0. Blue-brick city walls with crenellations and horse-face buttresses line both sides of the course (opening up at Huimin St, the gate tunnel and the spring loop), the moat lies beyond, the Bell Tower sits inside its ring bend, the Terracotta Army is a pit of ranked warrior columns with a great general statue at the trackside, and the spring loop hangs over Qujiang lake.",
    tunnelMsg:"☾ CHANGLEMEN GATE",gateMid:"BEILIN SOUTH WALL",tunnelIn:"☾ CHANGLEMEN",tunnelOut:"HUAQING ☾",rallyBanner:"XI'AN RALLY"}}
 },
 {
@@ -5542,6 +5542,7 @@ function xianWorld(){
   gulouBase:toon("gulou-base-toon",greyBrickTex,{rough:1.0,bump:1.0}),
   dayanta:toon("dayanta-toon",null,{rough:0.95,bump:1.0,color:0xc9a06a}),
   terracotta:toon("terracotta-toon",null,{rough:1.0,bump:1.2,color:0xa87a5c}),
+  terracottaWall:toon("terracotta-toon",null,{rough:1.0,bump:1.2,color:0xa87a5c,repeat:[3,1]}),
   beilin:toon("beilin-toon",greyBrickTex,{rough:1.0,bump:1.1}),
   huaqing:toon("huaqing-toon",redWallTex,{rough:0.95,bump:1.0}),
   furong:toon("furong-toon",redWallTex,{rough:0.8,bump:1.0,emissive:0x8a4a00,emissiveI:0.85}),
@@ -5782,9 +5783,9 @@ function xianWorld(){
   },
   huaqing:function(g){
     /* Lishan backdrop cone behind the palace */
-    var hill=new THREE.Mesh(new THREE.ConeGeometry(52,58,9),
+    var hill=new THREE.Mesh(new THREE.ConeGeometry(28,36,9),
       lmStd(0x5d6b58,1,0,{emissive:0x24301e,emissiveIntensity:0.55}));
-    hill.position.set(-6,29,-34);g.add(hill);
+    hill.position.set(-18,18,-60);g.add(hill);
     lmBox(g,78,3,46,0,1.5,4,M.stone);
     var pool2=lmCyl(g,26,28,2.2,0,4,16,lmStd(0x2e6b7a,0.25,0.2,{emissive:0x14404e,emissiveIntensity:0.7}),26);
     pool2.scale.z=0.62;
@@ -5830,49 +5831,118 @@ function xianWorld(){
     return 38;
   },
   terracotta:function(g){
-    /* display pit: earth rim walls, warrior ranks on the pit floor,
-       photo-textured back wall of the army */
-    lmBox(g,104,3,62,0,1.5,0,M.stone);
-    lmBox(g,96,2,54,0,4,0,lmStd(0x9a7a5c,1));      /* pit floor */
-    lmBox(g,96,13,3,0,10.5,-26,M.terracotta);      /* back wall photo ranks */
-    lmBox(g,3,10,54,-47,9,0,M.terraDark);
-    lmBox(g,3,10,54,47,9,0,M.terraDark);
-    lmBox(g,96,5,3,0,6.5,26,M.terraDark);          /* low front rim */
+    /* Terracotta pit at the trackside (Mike 2026-12-27: the old pit
+       topped out only ~7m above the road and read as brown lumps).
+       Stepped pit terraces rising away from the road, longitudinal
+       partition walls between warrior columns, photo-textured back
+       wall of ranks, and one great general statue on the front
+       terrace so the army reads from the chase camera. No museum
+       building -- pit + statue only. */
+    var earth=lmStd(0x9a7a5c,1),earthDark=lmStd(0x7d6248,1);
+    lmBox(g,124,3,74,0,1.5,2,M.stone);              /* display terrace */
+    /* stepped pit floor: four tiers climbing to the back wall */
+    var tierZ=[16,5,-6,-17],tierY=[5,8.5,12,15.5];
+    for(var ti=0;ti<4;ti++)
+      lmBox(g,112,tierY[ti],12.5,0,tierY[ti]/2+1.5,tierZ[ti],
+        ti%2?earthDark:earth);
+    /* photo back wall of the army + earth rim walls */
+    lmBox(g,116,24,3.5,0,20,-25,M.terracottaWall);
+    lmBox(g,118,2.2,5,0,33,-25,M.terraDark);        /* rim cap */
+    lmBox(g,3.5,17,56,-57,11.5,-2,M.terraDark);
+    lmBox(g,3.5,17,56,57,11.5,-2,M.terraDark);
+    lmBox(g,116,4.5,3,0,5.2,23.5,M.terraDark);      /* low front rim */
+    /* longitudinal partition walls between the warrior columns */
     for(var lane=-3;lane<=3;lane++)
-      lmBox(g,2.2,3.4,48,lane*13,6.4,0,M.terraDark); /* pit partition walls */
-    /* warrior ranks: instanced bodies + heads */
+      lmBox(g,2.6,6.5,46,lane*15.5,10.5,-1,M.terraDark);
+    /* warrior ranks: bigger instanced figures with armour shoulders,
+       belts, heads and topknots, facing the road (+z) */
     var spots=[];
-    for(var row=0;row<5;row++)for(var col=0;col<15;col++){
-      if((row+col)%7===3)continue;                 /* a few missing/broken */
-      spots.push({x:-42+col*6+rr(-0.7,0.7),z:-19+row*9.5,ry:rr(-0.06,0.06),
-        s:rr(0.92,1.05)});
+    for(var row=0;row<4;row++)for(var col=0;col<14;col++){
+      if((row*3+col)%11===5)continue;               /* a few missing */
+      spots.push({x:-50+col*7.7+rr(-0.6,0.6),z:tierZ[row]+rr(-1,1),
+        y:tierY[row]+1.5,ry:rr(-0.05,0.05),s:rr(0.94,1.06)});
     }
-    var bodyGeo=new THREE.CylinderGeometry(1.05,1.45,5.6,9);bodyGeo.translate(0,2.8,0);
+    var bodyGeo=new THREE.CylinderGeometry(1.35,1.95,7.6,9);
+    bodyGeo.translate(0,3.8,0);
     var bodies=new THREE.InstancedMesh(bodyGeo,M.terra,spots.length);
-    var headGeo=new THREE.SphereGeometry(0.95,10,8);headGeo.translate(0,6.6,0);
+    var chestGeo=new THREE.BoxGeometry(3.5,3.4,2.3);
+    chestGeo.translate(0,6.4,0.25);
+    var chests=new THREE.InstancedMesh(chestGeo,M.terracotta,spots.length);
+    var headGeo=new THREE.SphereGeometry(1.3,10,8);
+    headGeo.translate(0,9.4,0);
     var heads=new THREE.InstancedMesh(headGeo,M.terraDark,spots.length);
-    var beltGeo=new THREE.CylinderGeometry(1.28,1.38,1.1,9);beltGeo.translate(0,3.6,0);
+    var knotGeo=new THREE.SphereGeometry(0.55,8,6);
+    knotGeo.translate(0.75,10.6,-0.2);
+    var knots=new THREE.InstancedMesh(knotGeo,M.dark,spots.length);
+    var beltGeo=new THREE.CylinderGeometry(1.72,1.85,1.3,9);
+    beltGeo.translate(0,4.4,0);
     var belts=new THREE.InstancedMesh(beltGeo,M.dark,spots.length);
     var m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler();
     spots.forEach(function(sp,i){
       e4.set(0,sp.ry,0);q4.setFromEuler(e4);
-      m4.compose(new V3(sp.x,5,sp.z),q4,new V3(sp.s,sp.s,sp.s));
-      bodies.setMatrixAt(i,m4);heads.setMatrixAt(i,m4);belts.setMatrixAt(i,m4);
+      m4.compose(new V3(sp.x,sp.y,sp.z),q4,new V3(sp.s,sp.s,sp.s));
+      bodies.setMatrixAt(i,m4);chests.setMatrixAt(i,m4);
+      heads.setMatrixAt(i,m4);knots.setMatrixAt(i,m4);
+      belts.setMatrixAt(i,m4);
     });
-    [bodies,heads,belts].forEach(function(x){x.frustumCulled=false;g.add(x);});
-    /* horses + chariot at the front rank */
-    [-24,24].forEach(function(dx){
-      var horse=new THREE.Group();horse.position.set(dx,5,19);g.add(horse);
-      lmBox(horse,2.2,3.2,6.5,0,3.6,0,M.terra);
-      lmBox(horse,1.5,3.4,1.8,0,6.2,3.4,M.terra);
-      [[-0.8,2.4],[0.8,2.4],[-0.8,-2.4],[0.8,-2.4]].forEach(function(lp){
-        lmCyl(horse,0.34,0.4,3.4,lp[0],1.7,lp[1],M.terraDark,7);});
-      lmBox(horse,5.5,2.6,4.5,0,3.4,-7,M.terraDark);
-      [-3.4,3.4].forEach(function(wx){
-        lmCyl(horse,1.9,1.9,0.5,wx,1.9,-7,M.dark,14,0,Math.PI/2);});
+    [bodies,chests,heads,knots,belts].forEach(function(x){
+      x.frustumCulled=false;g.add(x);});
+    /* great general statue on the front terrace, sword point-down */
+    var gen=new THREE.Group();gen.position.set(0,3,31);
+    gen.scale.setScalar(1.28);g.add(gen);
+    lmBox(gen,15,3,15,0,1.5,0,M.stone);
+    lmBox(gen,11.5,4.5,11.5,0,5.2,0,M.terraDark);
+    lmBox(gen,12.5,1.6,12.5,0,8.2,0,M.stone);
+    [-2.6,2.6].forEach(function(dx){                /* legs + boots */
+      lmCyl(gen,1.9,2.3,7.5,dx,12.7,0,M.terra,10);
+      lmBox(gen,3.4,1.8,5.6,dx,9.6,1.2,M.dark);
     });
-    lanternRow(g,9,-44,44,15.5,27.5,0.8);
-    return 19;
+    lmBox(gen,10.5,4.2,6.4,0,17.6,0,M.terraDark);   /* armour skirt */
+    lmBox(gen,11,8.5,6.8,0,23.6,0,M.terracotta);    /* photo armour torso */
+    lmBox(gen,12.6,2.6,7.6,0,28.6,0,M.terraDark);   /* shoulder guards */
+    [-6.8,6.8].forEach(function(dx){                /* arms to the sword */
+      var arm=lmCyl(gen,1.7,2.0,10.5,dx,23.5,1.6,M.terra,10);
+      arm.rotation.z=(dx<0?1:-1)*0.42;arm.rotation.x=-0.35;
+      var hand=new THREE.Mesh(new THREE.SphereGeometry(1.5,10,8),M.terra);
+      hand.position.set(dx*0.52,18.6,4.4);gen.add(hand);
+    });
+    lmBox(gen,0.9,11,2.2,0,12.8,4.6,M.steel);       /* sword blade */
+    lmBox(gen,4.6,0.9,1.4,0,18.2,4.6,M.gold);       /* crossguard */
+    lmCyl(gen,0.55,0.55,2.6,0,19.6,4.6,M.dark,8);   /* grip */
+    var gHead=new THREE.Mesh(new THREE.SphereGeometry(3.1,14,12),M.terra);
+    gHead.position.set(0,33.2,0);gen.add(gHead);
+    lmBox(gen,3.6,3.4,1.4,0,30.6,2.6,M.dark);       /* beard */
+    var gKnot=new THREE.Mesh(new THREE.SphereGeometry(1.25,10,8),M.dark);
+    gKnot.position.set(1.9,36.1,-0.4);gen.add(gKnot);
+    lmCyl(gen,3.3,3.6,1.7,0,35.4,0,M.terraDark,14); /* cap band */
+    /* horses + chariot flanking the general */
+    [-34,34].forEach(function(dx){
+      var horse=new THREE.Group();horse.position.set(dx,3,29);g.add(horse);
+      lmBox(horse,4.6,2.4,13,0,1.2,0,M.stone);
+      lmBox(horse,3.4,4.6,9.5,0,6.4,-0.6,M.terra);
+      var neck=lmBox(horse,2.4,5.6,2.8,0,10,4.2,M.terra);
+      neck.rotation.x=-0.4;
+      lmBox(horse,2.0,2.4,4.6,0,12.6,6.2,M.terraDark); /* head */
+      lmBox(horse,0.8,4.6,3.4,0,10.6,2.4,M.dark);      /* mane */
+      [[-1.25,3.2],[1.25,3.2],[-1.25,-4.2],[1.25,-4.2]].forEach(function(lp){
+        lmCyl(horse,0.55,0.65,5.2,lp[0],3.4,lp[1],M.terraDark,7);});
+      lmBox(horse,8.5,3.8,6.5,0,5.6,-10.5,M.terraDark); /* chariot cab */
+      [-5.2,5.2].forEach(function(wx){
+        lmCyl(horse,3.0,3.0,0.7,wx,3.0,-10.5,M.dark,16,0,Math.PI/2);});
+      lmCyl(horse,0.22,0.22,13,3.4,9.5,-10.5,M.dark,7); /* parasol pole */
+      var canopy=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.2,12),M.red);
+      canopy.position.set(3.4,16.4,-10.5);horse.add(canopy);
+    });
+    /* Qin banners at the pit corners */
+    [-52,52].forEach(function(dx){
+      lmCyl(g,0.42,0.55,34,dx,20,20,M.dark,8);
+      lmBox(g,7.5,13,0.5,dx+(dx<0?3.9:-3.9),26.5,20,M.dark);
+      lmBox(g,7.5,1.6,0.6,dx+(dx<0?3.9:-3.9),32.6,20,M.gold);
+      var finial=new THREE.Mesh(new THREE.SphereGeometry(1.0,10,8),M.gold);
+      finial.position.set(dx,37.6,20);g.add(finial);
+    });
+    lanternRow(g,11,-50,50,9.6,24.5,0.95);
+    return 50;
   },
   furong:function(g){
     /* Tang Paradise: golden-roofed palace over the Qujiang lake */
@@ -6096,6 +6166,101 @@ function xianWorld(){
      lanternRow(g,3,-5,5,f.pos.y+9.2,7.4,0.8);
    });
  })();
+ /* ---- city walls lining BOTH verges (Mike 2026-12-27: replace the
+    roadside flowers/grass with city wall). Blue-brick body with a
+    walkway slab, crenellations on the outer edge and horse-face
+    buttresses (ma mian) with pavilion caps at intervals, following
+    the course on both sides. Gaps only where the course itself
+    opens up: Huimin St shop fronts, the Changlemen gate tunnel and
+    the Qujiang spring loop. Inner faces stay >=2.6m clear of the
+    road edge; segments that would crowd another leg of the closed
+    circuit are skipped. Named lm:xianWall so the corridor audit
+    measures it like a landmark. ---- */
+ (function vergeWall(){
+   var grp=new THREE.Group();grp.name="lm:xianWall";scene.add(grp);
+   var lists={body:[],slab:[],walk:[],merlon:[],butt:[],cap:[],roof:[]};
+   function gap(s,side){
+     if(s>1552&&s<1790)return true;              /* Huimin St shops */
+     if(s>TUN0-40&&s<TUN1+40)return true;        /* gate tunnel */
+     if(s>LOOP_START-76&&s<LOOP_END+86)return true; /* spring loop */
+     if(side<0&&s>2652&&s<2904)return true;      /* terracotta pit display opening */
+     return false;
+   }
+   function otherClear(x,z,s){
+     var best=1e12;
+     for(var i=0;i<samples.length;i+=4){
+       var sm=samples[i];
+       if(Math.abs(wrapDiff(sm.s-s))<95)continue;
+       var dx=sm.pos.x-x,dz=sm.pos.z-z,d=dx*dx+dz*dz;
+       if(d<best)best=d;
+     }
+     return Math.sqrt(best);
+   }
+   function put(list,s,side,off,y,sx,sy,sz){
+     var f=frameAt(s),rh=Math.hypot(f.R.x,f.R.z)||1;
+     var x=f.pos.x+f.R.x/rh*side*off,z=f.pos.z+f.R.z/rh*side*off;
+     lists[list].push({x:x,y:y,z:z,sx:sx,sy:sy,sz:sz,
+       ry:Math.atan2(f.F.x,f.F.z),s:s,side:side,off:off});
+     return {x:x,z:z};
+   }
+   for(var s=8;s<TRACK_LEN-4;s+=13){
+     if(gap(s,1)&&gap(s,-1))continue;
+     var f=frameAt(s),half=f.width/2;
+     [1,-1].forEach(function(side){
+       if(gap(s,side))return;
+       var rh=Math.hypot(f.R.x,f.R.z)||1;
+       var cx=f.pos.x+f.R.x/rh*side*(half+5.0);
+       var cz=f.pos.z+f.R.z/rh*side*(half+5.0);
+       if(otherClear(cx,cz,s)<10.5)return;
+       put("slab",s,side,half+3.9,f.pos.y-0.28,5.0,0.55,13.7);
+       put("body",s,side,half+5.0,f.pos.y+0.85,2.2,4.3,13.7);
+       put("walk",s,side,half+5.0,f.pos.y+3.25,2.9,0.5,13.7);
+     });
+   }
+   for(var ms=10;ms<TRACK_LEN-4;ms+=6.5){
+     if(gap(ms,1)&&gap(ms,-1))continue;
+     var mf=frameAt(ms),mhalf=mf.width/2;
+     [1,-1].forEach(function(side){
+       if(gap(ms,side))return;
+       var rh=Math.hypot(mf.R.x,mf.R.z)||1;
+       var cx=mf.pos.x+mf.R.x/rh*side*(mhalf+5.85);
+       var cz=mf.pos.z+mf.R.z/rh*side*(mhalf+5.85);
+       if(otherClear(cx,cz,ms)<10.5)return;
+       put("merlon",ms,side,mhalf+5.85,mf.pos.y+4.1,1.1,1.25,2.7);
+     });
+   }
+   [1,-1].forEach(function(side){
+     for(var bs=(side>0?34:60);bs<TRACK_LEN-10;bs+=52){
+       if(gap(bs-8,side)||gap(bs,side)||gap(bs+8,side))continue;
+       var bf=frameAt(bs),bhalf=bf.width/2;
+       var rh=Math.hypot(bf.R.x,bf.R.z)||1;
+       var cx=bf.pos.x+bf.R.x/rh*side*(bhalf+4.35);
+       var cz=bf.pos.z+bf.R.z/rh*side*(bhalf+4.35);
+       if(otherClear(cx,cz,bs)<12)continue;
+       put("butt",bs,side,bhalf+4.35,bf.pos.y+1.9,3.5,6.4,9.5);
+       put("cap",bs,side,bhalf+4.35,bf.pos.y+5.4,4.3,0.6,10.8);
+       put("roof",bs,side,bhalf+4.35,bf.pos.y+5.7,5.2,2.6,11.6);
+       var lx=bf.pos.x+bf.R.x/rh*side*(bhalf+2.15);
+       var lz=bf.pos.z+bf.R.z/rh*side*(bhalf+2.15);
+       pool("sphere",lx,bf.pos.y+4.7,lz,0.72,0.65,0.72,0,0xe8262d);
+     }
+   });
+   var mats={body:M.wallBrick,slab:M.stone,walk:M.greyBrick,
+     merlon:M.greyBrick,butt:M.wallBrick,cap:M.stone,roof:M.greyRoof};
+   Object.keys(lists).forEach(function(kind){
+     var list=lists[kind];if(!list.length)return;
+     var inst=new THREE.InstancedMesh(
+       kind==="roof"?_prismGeo:_unitBox,mats[kind],list.length);
+     var m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),
+         e4=new THREE.Euler();
+     list.forEach(function(it,i){
+       e4.set(0,it.ry,0);q4.setFromEuler(e4);
+       m4.compose(new V3(it.x,it.y,it.z),q4,new V3(it.sx,it.sy,it.sz));
+       inst.setMatrixAt(i,m4);
+     });
+     inst.frustumCulled=false;grp.add(inst);
+   });
+ })();
  /* ---- banks by zone ---- */
  function zoneAt(s){
    if(s<1574)return "wall";
@@ -6197,7 +6362,8 @@ function xianWorld(){
        (Math.floor(ls/17)%4===3)?0xe8b13a:0xe8262d);
    });
  }
- /* street trees: pine/ginkgo on the wall ring, willow at Qujiang */
+ /* street trees behind the verge walls: sparse pine/ginkgo accents
+    on the wall ring, willow at Qujiang / the pagoda park */
  for(var ts2=40;ts2<TRACK_LEN-20;ts2+=34){
    if(ts2>TUN0-60&&ts2<TUN1+60)continue;
    if(ts2>LOOP_START-60&&ts2<LOOP_END+60)continue;
@@ -6205,7 +6371,7 @@ function xianWorld(){
    var ttype=tz2==="excursion"||tz2==="park"?"willow":
      (tz2==="old"?"locust":(Math.floor(ts2/34)%3?"pine":"ginkgo"));
    [1,-1].forEach(function(sd){
-     if(rnd()<0.22)return;
+     if(rnd()<(tz2==="excursion"||tz2==="park"?0.3:0.68))return;
      var tdist=sd<0&&tz2==="wall"?24:20.5; /* outside the wall line */
      var tx2=tf2.pos.x+tf2.R.x*sd*tdist,tz3=tf2.pos.z+tf2.R.z*sd*tdist;
      if(trackClearance(tx2,tz3)<15||lmZoneBlocked(tx2,tz3,2))return;
@@ -8869,11 +9035,19 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
 /* trees + palms (instanced) */
 (function vegetation(){
  function nearLoop(s){return (s>LOOP_START-26&&s<LOOP_END+26)||(s>SPIRAL0-10&&s<SPIRAL1+10)||(s>TUN0-20&&s<TUN1+20);}
+ /* Xi'an: the verge flowers/grass are replaced by city walls on
+    both sides (xianWorld vergeWall); only sparse greenery survives
+    in the open stretches -- Bell Tower ring, Qujiang lake shore and
+    the Giant Wild Goose Pagoda plaza */
+ var xaVeg=LEVEL.theme.vegetation==="xian";
+ function xaOpen(s){return (s>1700&&s<2100)||(s>2840&&s<3060)||(s>3280&&s<3660);}
+ function xaS(){var r=[[1765,2041],[2869,3040],[3300,3645]][(Math.random()*3)|0];
+   return rand(r[0],r[1]);}
  for(var s=14;s<TRACK_LEN-10;s+=9){
    if(nearLoop(s))continue;
    var f=frameAt(s);
    [1,-1].forEach(function(side){
-     if(Math.random()<0.62*DENS){
+     if(Math.random()<0.62*DENS&&(!xaVeg||(xaOpen(s)&&Math.random()<0.35))){
        var p=f.pos.clone().addScaledVector(f.R,side*(f.width/2+rand(2.2,3.2))).addScaledVector(f.U,0.05);
        treeSpots.push({x:p.x,y:p.y,z:p.z,s:rand(0.55,1.05),track:true});
      }
@@ -8978,7 +9152,7 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
  /* flower beds in clusters + low grass tufts (never inside the loop) */
  var flowerGeo=new THREE.IcosahedronGeometry(0.23,0);
  var flowerMat=new THREE.MeshStandardMaterial({roughness:0.65,flatShading:true,color:0xffffff,emissive:0x2a0d0d,emissiveIntensity:0.5});
- var NF=Math.round((isTouch?1700:2600)*Math.max(DENS,0.45));
+ var NF=Math.round((isTouch?1700:2600)*Math.max(DENS,0.45)*(xaVeg?0.26:1));
  var flowers=new THREE.InstancedMesh(flowerGeo,flowerMat,NF);
  var flowerCols=LEVEL.theme.vegetation==="beijing"
    ?[0xe8262d,0xe8262d,0xe8b13a,0xff8ac2,0xffd23e,0xc8372d,0xffffff,0xffb52e]
@@ -8997,6 +9171,7 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
    if(i%10<6&&beds.length){s=pick(beds)+rand(-9,9);side=(Math.floor(s/37)%2)?1:-1;}
    else{s=rand(6,TRACK_LEN-6);side=Math.random()<0.5?1:-1;}
    if(nearLoop(s))s=LOOP_START-60-rand(0,120);
+   if(xaVeg)s=xaS();
    var f=frameAt(s);
    var p=f.pos.clone().addScaledVector(f.R,side*(f.width/2+rand(1.05,3.85))).addScaledVector(f.U,rand(0.28,0.58));
    var sc=rand(0.9,1.9);
@@ -9011,9 +9186,9 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
      pa.setXYZ(i,v.x*n*1.25,Math.max(v.y*n*0.62,-0.05),v.z*n*1.25);}
    tuftGeo.computeVertexNormals();})();
  var tuftMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true});
- var tufts=new THREE.InstancedMesh(tuftGeo,tuftMat,Math.round((isTouch?1400:2200)*Math.max(DENS,0.45)));
+ var tufts=new THREE.InstancedMesh(tuftGeo,tuftMat,Math.round((isTouch?1400:2200)*Math.max(DENS,0.45)*(xaVeg?0.26:1)));
  for(var j=0;j<tufts.count;j++){
-   var s2=rand(6,TRACK_LEN-6);if(nearLoop(s2))s2=LOOP_END+50+rand(0,140);
+   var s2=xaVeg?xaS():rand(6,TRACK_LEN-6);if(nearLoop(s2))s2=LOOP_END+50+rand(0,140);
    var f2=frameAt(s2);
    var side2=Math.random()<0.5?1:-1;
    var p2=f2.pos.clone().addScaledVector(f2.R,side2*(f2.width/2+rand(1.0,3.9))).addScaledVector(f2.U,0.16);
@@ -9027,10 +9202,10 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
  var bladeMat=new THREE.MeshStandardMaterial({roughness:1,flatShading:true,color:0xffffff,emissive:0x0d3d12,emissiveIntensity:0.5});
  var bladeSpots=[];
  for(var bs3=8;bs3<TRACK_LEN-6;bs3+=2.4){
-   if(nearLoop(bs3))continue;
+   if(nearLoop(bs3)||(xaVeg&&!xaOpen(bs3)))continue;
    var bf=frameAt(bs3);
    [1,-1].forEach(function(sd){
-     if(Math.random()<1-0.72*DENS)return;
+     if(Math.random()<1-(xaVeg?0.3:0.72)*DENS)return;
      var bp=bf.pos.clone().addScaledVector(bf.R,sd*(bf.width/2+rand(0.95,3.7))).addScaledVector(bf.U,0.02);
      bladeSpots.push({p:bp,q:new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(bf.R,bf.U,bf.F))});
    });
@@ -9049,10 +9224,10 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
  var headMat=new THREE.MeshStandardMaterial({roughness:0.6,flatShading:true,color:0xffffff,emissive:0x330d0d,emissiveIntensity:0.7});
  var headSpots=[];
  for(var hs=10;hs<TRACK_LEN-8;hs+=5.5){
-   if(nearLoop(hs))continue;
+   if(nearLoop(hs)||(xaVeg&&!xaOpen(hs)))continue;
    var hf=frameAt(hs);
    [1,-1].forEach(function(sd){
-     if(Math.random()<1-0.65*DENS)return;
+     if(Math.random()<1-(xaVeg?0.28:0.65)*DENS)return;
      headSpots.push(hf.pos.clone().addScaledVector(hf.R,sd*(hf.width/2+rand(1.0,1.9))).addScaledVector(hf.U,rand(0.45,0.8)));
    });
  }
@@ -10231,7 +10406,11 @@ function directorDesired(dt){
  if((P.airborne&&P.h>1.8)||rampNear)
    return camShot("jump",2,{tau:0.30,pri:85});
  if(pw>TUN0-70&&pw<TUN1)return camShot("tunnel",0,{tau:0.30,pri:80});
- if(pw>=TUN1&&pw<TUN1+180)
+ /* Xi'an: end the gate-tunnel exit reveal early so the landmark
+    glance can pick up Huaqing / the Terracotta Army on approach
+    (the full +180 window swallowed the whole terracotta approach) */
+ var tunExitEnd=(LEVEL.id==="xian")?Math.min(TUN1+180,2620):TUN1+180;
+ if(pw>=TUN1&&pw<tunExitEnd)
    return camShot("tunnelExit",2,{tau:0.34,pri:78});
  if(camFinalHold>0)return camShot("finalLap",2,{tau:0.32,pri:70});
  if(raceT<1.8)return camShot("go",1,{pri:65,tau:0.3,posRate:6.5,lookRate:7,lookAhead:12,heightAdd:1.8});
@@ -10270,11 +10449,12 @@ function landmarkGlance(){
  if(fade<0.08)return null;
  /* dead-ahead landmark: still hold the far shot (yaw 0) so the
     boost near-cam cannot crop it out (Bird's Nest check) */
- var weak=["tianta","baita","shuili","pearl","shtower","nanpu","nanjing","theatre","cableway","raffles","jiefangbei","yuyuan"].indexOf(best.key)>=0;
+ var weak=["tianta","baita","shuili","pearl","shtower","nanpu","nanjing","theatre","cableway","raffles","jiefangbei","yuyuan","terracotta"].indexOf(best.key)>=0;
  var yaw=Math.min(Math.max(bearing-0.10,0),weak?0.54:0.40)*fade;
  var lookSide=Math.tan(yaw)*44*(sinB>=0?1:-1);
  return camShot("lm:"+best.key,2,{side:(sinB>=0?-2.4:2.4),tau:0.38,pri:62,
-   lookSide:lookSide,lookUpAdd:(((best.height||0)>80?3.2:1.8)+(weak?1.2:0))*fade});
+   lookSide:lookSide,lookUpAdd:(((best.height||0)>80?3.2:1.8)+(weak?1.2:0)
+     +(best.key==="terracotta"?2.2:0))*fade});
 }
 function directorUpdate(dt){
  var desired=directorDesired(dt);
