@@ -12847,6 +12847,7 @@ CAM_KEYS.forEach(function(k){
  if(camCur[k]===undefined)camCur[k]=CAM_MODES[1][k];});
 var camEffBack=camCur.back,camEffHeight=camCur.height,camToastTimer=null;
 var camShotCur={id:"standard",mode:1,side:0,tau:0.3,pri:10,special:null};
+var camShortcutBlend=0,camShortcutLatch=false,camEffLat=0;
 var camShotAge=99,camPackHold=0,camBoostHold=0,camCrashHold=0,
     camFinalHold=0,camPrevLap=1,camNearCount=0,camAheadGap=999,
     camOverride=null;
@@ -12859,7 +12860,7 @@ function camShot(id,mode,opts){
 function directorReset(){
  camShotCur=camShot("standard",1);camShotAge=99;
  camPackHold=camBoostHold=camCrashHold=camFinalHold=0;
- camPrevLap=1;camOverride=null;
+ camPrevLap=1;camOverride=null;camShortcutBlend=0;camShortcutLatch=false;
  CAM_KEYS.forEach(function(k){
    camCur[k]=(CAM_MODES[1][k]===undefined)?0:CAM_MODES[1][k];});
 }
@@ -14549,17 +14550,64 @@ function updateCamera(dt,time){
        if(bd<30)height=Math.min(height,8.2);
      });
      camEffBack=back;camEffHeight=height;
+     /* Hangzhou underpass shortcut: the branch is a real forked road
+        (entry s3380, exit s3740, centre eases 15m left of the main
+        centreline, deck s3320-3780), but the chase anchor below used
+        to sit at -P.x*lat -- on the shortcut (P.x~15) that put the
+        camera back over the MAIN line, ~19m to the side of the car,
+        so the branch never got its own viewpoint (Mike 2026-12-28).
+        Blend the anchor + look point onto the branch path itself:
+        camera behind the car on its own offset path at its own s,
+        look point ahead on the branch, so the view direction follows
+        the branch tangent through the diverge/merge easing and every
+        director shot (near tunnel / far exit / pack / boost / locked)
+        stays on the branch. The latch holds through the merge until
+        the camera itself is past the exit, then releases where the
+        branch offset is already 0, so rejoining never snaps back. */
+     var scDef=LEVEL.gameplay&&LEVEL.gameplay.shortcut;
+     var scTarget=0;
+     if(scDef){
+       if(P.onShortcut)camShortcutLatch=true;
+       if(camShortcutLatch&&(pw>scDef.exit+90||pw<scDef.entry-260))
+         camShortcutLatch=false;
+       if(camShortcutLatch||P.onShortcut)scTarget=1;
+       else if(pw>scDef.entry-170&&pw<scDef.entry&&P.x>2.2)
+         scTarget=clamp((P.x-2.2)/2.4,0,1)
+           *clamp((pw-(scDef.entry-170))/90,0,1);
+     }else camShortcutLatch=false;
+     camShortcutBlend+=(scTarget-camShortcutBlend)
+       *(1-Math.exp(-dt*(scTarget>camShortcutBlend?3.0:1.6)));
+     if(camShortcutBlend<0.001)camShortcutBlend=0;
      /* chase on the track spline behind the car, lifted along the road
         normal: through the loop it stays inside the ring following the
         curve; airborne the height term lifts with the car and the look
         point rides on the car, so jumps/rail never lose the player */
      var camF=frameAt(P.s-back); /* wraps across the start/finish seam */
-     var desired2=camF.pos.clone().addScaledVector(camF.U,height)
-       .addScaledVector(camF.R,camCur.side-P.x*camCur.lat);
-     camPos.lerp(desired2,1-Math.exp(-dt*shot.posRate));
+     var camLat=camCur.side-P.x*camCur.lat;
      var look2=playerPos.clone().addScaledVector(f.F,camCur.lookAhead)
        .addScaledVector(f.R,camCur.lookSide)
        .addScaledVector(f.U,camCur.lookUp+camCur.lookUpAdd);
+     if(camShortcutBlend>0&&scDef){
+       /* full relX, not a fraction: the player rides the branch's
+          inner edge while the centre eases out (relX ~-5.7 at the
+          diverge), so anchoring on the centre alone left the car
+          ~15deg off-axis in portrait (ndc x 0.66). Camera and look
+          point ride the player's own offset path along the branch,
+          which centres the car and follows the branch tangent. */
+       var relX=P.x-shortcutOffAt(pw);
+       var branchLat=shortcutOffAt(ws(P.s-back))+relX+camCur.side;
+       camLat=lerp(camLat,branchLat,camShortcutBlend);
+       var lookS=P.s+camCur.lookAhead,lookF=frameAt(lookS);
+       var branchLook=lookF.pos.clone()
+         .addScaledVector(lookF.R,shortcutOffAt(ws(lookS))+relX
+           +camCur.lookSide)
+         .addScaledVector(lookF.U,P.h+camCur.lookUp+camCur.lookUpAdd);
+       look2.lerp(branchLook,camShortcutBlend);
+     }
+     camEffLat=camLat;
+     var desired2=camF.pos.clone().addScaledVector(camF.U,height)
+       .addScaledVector(camF.R,camLat);
+     camPos.lerp(desired2,1-Math.exp(-dt*shot.posRate));
      camLook.lerp(look2,1-Math.exp(-dt*shot.lookRate));
      camUp.lerp(camF.U,1-Math.exp(-dt*7.5)).normalize();
    }
@@ -15026,7 +15074,9 @@ window.__cooperGame={
    side:+camCur.side.toFixed(2),lookAhead:+camCur.lookAhead.toFixed(2),
    fov:+camera.fov.toFixed(1),nearCount:camNearCount,
    aheadGap:camAheadGap>900?null:Math.round(camAheadGap),
-   packHold:+camPackHold.toFixed(2)};},
+   packHold:+camPackHold.toFixed(2),
+   shortcutBlend:+camShortcutBlend.toFixed(3),
+   camLat:+camEffLat.toFixed(2)};},
  setCamAuto:function(v){if(!!v!==camAuto)toggleCamAuto();return camAuto;},
  setBloom:setBloom,get bloomState(){return bloomState;},
  setQuality:function(l){applyQuality(l);return qualityLevel;},get quality(){return qualityLevel;},
@@ -15092,6 +15142,11 @@ window.__cooperGame={
    camPos:{x:+camPos.x.toFixed(1),y:+camPos.y.toFixed(1),z:+camPos.z.toFixed(1)},
    camLook:{x:+camLook.x.toFixed(1),y:+camLook.y.toFixed(1),z:+camLook.z.toFixed(1)},
    camHeight:+camEffHeight.toFixed(2),camFov:+camera.fov.toFixed(1),
+   camShortcutBlend:+camShortcutBlend.toFixed(3),
+   camLat:+camEffLat.toFixed(2),
+   playerNdc:(function(){var pp=f.pos.clone().addScaledVector(f.R,P.x)
+     .addScaledVector(f.U,P.h+1.1).project(camera);
+     return {x:+pp.x.toFixed(3),y:+pp.y.toFixed(3),z:+pp.z.toFixed(3)};})(),
    fps:Math.round(displayFps),fpsRaw:lastFps,
    frameMs:+(displayFps>0?1000/displayFps:frameMsEMA).toFixed(1),
    quality:qualityLevel,bloom:bloomPipeline?bloomScale:0,bloomState:bloomState,
