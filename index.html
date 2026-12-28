@@ -1457,7 +1457,7 @@ var LEVEL_DEFS=[
  lapKm:4.39,openTunnel:true,
  tunnel:[2634,2985],
  card:{accent:"#3a7ac8",accent2:"#e8382a",
-   desc:{zh:"布达拉宫 · 盘山发卡 · 经幡加速门",en:"Potala Palace · mountain hairpins · prayer-flag gates"}},
+   desc:{zh:"布达拉宫 · 桥下穿行 · 雪山盘山",en:"Potala Palace · under the river bridge · snow peaks"}},
  /* Lhasa centreline is Liam's standalone v2 course integrated with
     one deliberate change (Mike 2026-12-27: Lhasa must undulate
     much more, a real mountain switchback road): control-point
@@ -1542,7 +1542,7 @@ var LEVEL_DEFS=[
   [1010,"大昭寺金顶八廓街 · 左侧金色滑轨","Jokhang golden roofs and Barkhor Street · gold rail on the left"],
   [1493,"罗布林卡下坡 · 注意路障","Norbulingka descent · watch the barrier"],
   [1660,"下坡发卡漂移弯","Downhill hairpin drift"],
-  [1975,"分段计时 01 · 拉萨河桥 · 前方下坡滑道","SPLIT 01 · Lhasa River Bridge · downhill slide ahead"],
+  [1975,"分段计时 01 · 拉萨河桥横跨赛道 · 从桥下穿过","SPLIT 01 · Lhasa River Bridge overhead · drive under it"],
   [2107,"雪山下坡滑道 · 滑行加速","Downhill snow slide · spray boost"],
   [2195,"下坡跳台飞跃 · 穿环超载","Downhill jump · through the ring for overdrive"],
   [2414,"雪山段爬坡 · 经幡加速门连穿","Snow Mountain climb · chain the prayer-flag gates"],
@@ -1554,28 +1554,28 @@ var LEVEL_DEFS=[
   [3820,"纳木错下坡跳台 · 落点发卡弯","Namtso downhill jump · hairpin landing"],
   [3890,"最紧发卡弯漂移 · 布达拉宫回程","Tightest hairpin drift · Potala return"],
   [4127,"布达拉宫广场回程 · 冲线","Potala Palace Square return · sprint home"]],
- autoStops:[120,600,1080,1580,2050,2580,3180,3720],
+ autoStops:[200,600,1080,1580,1840,2580,3180,3720],
  landmarks:[
-  {key:"potala",name:"布达拉宫",cn:"布达拉宫",en:"POTALA PALACE",form:"platform",s:260,side:1,dist:165,wx:-19,wz:-787,faceS:4250,blend:0.35,hl:95,hd:52,zone:150,scale:1.18},
+  {key:"potala",name:"布达拉宫",cn:"布达拉宫",en:"POTALA PALACE",form:"platform",s:260,side:1,dist:165,wx:-19,wz:-787,faceS:0,blend:0.85,hl:86,hd:46,zone:150,scale:1.12},
   {key:"yaowang",name:"药王山观景台",cn:"药王山观景台",en:"YAOWANG MOUNTAIN",form:"platform",s:836,side:1,dist:82,wx:574,wz:-505,faceS:520,blend:0.45,hl:52,hd:36,zone:105,scale:1.15},
   {key:"jokhang",name:"大昭寺·八廓街",cn:"大昭寺·八廓街",en:"JOKHANG & BARKHOR",form:"platform",s:1326,side:1,dist:84,wx:697,wz:-30,faceS:1010,blend:0.45,hl:56,hd:38,zone:108,scale:1.08},
   {key:"norbu",name:"罗布林卡",cn:"罗布林卡",en:"NORBULINGKA",form:"platform",s:1826,side:1,dist:80,wx:649,wz:504,faceS:1500,blend:0.45,hl:54,hd:38,zone:106,scale:1.2},
-  {key:"river",name:"拉萨河桥",cn:"拉萨河桥",en:"LHASA RIVER BRIDGE",form:"platform",s:2272,side:1,dist:84,wx:205,wz:698,faceS:1975,blend:0.45,hl:58,hd:40,zone:110,scale:1.12},
-  {key:"snow",name:"雪山段",cn:"雪山段",en:"SNOW MOUNTAIN PASS",form:"platform",s:2868,side:1,dist:88,wx:-431,wz:616,faceS:2550,blend:0.45,hl:58,hd:42,zone:112,scale:1.15},
+  {key:"river",name:"拉萨河桥",cn:"拉萨河桥",en:"LHASA RIVER BRIDGE",form:"bridgeCross",s:2020,side:1,dist:0,faceS:1750,blend:0,hl:88,hd:14,zone:120},
+  {key:"snow",name:"雪山段",cn:"雪山段",en:"SNOW MOUNTAIN PASS",form:"platform",s:2868,side:1,dist:88,wx:-431,wz:616,faceS:2550,blend:0.45,hl:58,hd:42,zone:112,scale:1},
   {key:"drepung",name:"哲蚌寺·色拉寺",cn:"哲蚌寺·色拉寺",en:"DREPUNG & SERA",form:"platform",s:3466,side:1,dist:76,wx:-653,wz:101,faceS:3150,blend:0.45,hl:46,hd:38,zone:102,scale:1.15},
-  {key:"namtso",name:"纳木错",cn:"纳木错",en:"NAMTSO LAKE",form:"platform",s:3978,side:1,dist:84,wx:-720,wz:-446,faceS:3650,blend:0.45,hl:58,hd:44,zone:112,scale:1.15}],
+  {key:"namtso",name:"纳木错",cn:"纳木错",en:"NAMTSO LAKE",form:"platform",s:3978,side:1,dist:84,wx:-720,wz:-446,faceS:3650,blend:0.45,hl:58,hd:44,zone:112,scale:1}],
  strings:{
   zh:{docTitle:"超级库珀 · 拉萨拉力",
    subtitle:function(a,b){return "🏔 拉萨拉力 | 单圈"+a+"公里 ×2圈="+b+"公里 · 8车竞速";},
    subtitleTT:function(a,b){return "🏔 拉萨拉力 · 计时赛 | 单圈"+a+"公里 ×2圈="+b+"公里 · 挑战最佳成绩";},
-   menuFoot:"拉萨城市拉力 · 雪域高原蓝天 · 封闭环线跑 2 圈盘山路（布达拉宫广场爬坡 → 药王山发卡漂移 → 大昭寺金顶八廓街金色滑轨 → 罗布林卡下坡 → 拉萨河桥下坡滑道跳台 → 雪山段经幡加速门 → 哲蚌寺色拉寺转经筒道具点 → 纳木错长下坡跳台发卡）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
-   creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：布达拉宫 Windmemories CC BY-SA 4.0 · 大昭寺 Windmemories CC BY-SA 4.0、金顶转经筒 Jan Kranendonk CC BY-SA 4.0 · 八廓街 钉钉 CC BY-SA 4.0 · 罗布林卡 Nabin K. Sapkota CC BY-SA 4.0、花园 Hiroki Ogawa CC BY 3.0 · 拉萨河 oemaix CC BY-SA 2.0 · 哲蚌寺 Stephen Anthony Rohan CC BY-SA 4.0、彩绘门 Catherine Poh Huay Tan CC BY 4.0 · 色拉寺 Andrew and Annemarie CC BY-SA 2.0 · 纳木错 Chen Zhi CC BY 3.0、经幡 preston.rhea CC BY-SA 2.0 · 玛尼石 Neek-Theri CC BY-SA 4.0、彩绘玛尼 Jean-Marie Hullot CC BY-SA 4.0 · 雪山岩峰 Andreas Gruschke CC BY-SA 4.0。赛道骨架由 Liam 的拉萨关第二版初始化整合：盘山发卡路无竖直大圆环，高程起伏加强至路面17-107米，布达拉宫山体后移至165米外走廊清零。",
+   menuFoot:"拉萨城市拉力 · 雪域高原蓝天 · 封闭环线跑 2 圈盘山路（布达拉宫广场爬坡 → 药王山发卡漂移 → 大昭寺金顶八廓街金色滑轨 → 罗布林卡下坡 → 拉萨河桥下穿过下坡滑道跳台 → 念青唐古拉雪山段经幡加速门 → 哲蚌寺色拉寺转经筒道具点 → 纳木错长下坡跳台发卡）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
+   creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：布达拉宫红宫 Coolmanjackey CC BY-SA 3.0、白宫红山 Xiquinho CC BY-SA 3.0 · 大昭寺 Windmemories CC BY-SA 4.0、金顶转经筒 Jan Kranendonk CC BY-SA 4.0 · 八廓街 钉钉 CC BY-SA 4.0 · 罗布林卡 Nabin K. Sapkota CC BY-SA 4.0、花园 Hiroki Ogawa CC BY 3.0 · 拉萨河 oemaix CC BY-SA 2.0 · 哲蚌寺 Stephen Anthony Rohan CC BY-SA 4.0、彩绘门 Catherine Poh Huay Tan CC BY 4.0 · 色拉寺 Andrew and Annemarie CC BY-SA 2.0 · 纳木错 Chen Zhi CC BY 3.0、经幡 preston.rhea CC BY-SA 2.0 · 玛尼石 Neek-Theri CC BY-SA 4.0、彩绘玛尼 Jean-Marie Hullot CC BY-SA 4.0 · 雪山岩峰 Andreas Gruschke CC BY-SA 4.0 · 念青唐古拉与纳木错雪山全景 McKay Savage CC BY 2.0。赛道骨架由 Liam 的拉萨关第二版初始化整合：盘山发卡路无竖直大圆环，高程起伏加强至路面17-107米，布达拉宫山体后移至165米外走廊清零。",
    tunnelMsg:"🏔 经幡加速门",gateMid:"布达拉宫",tunnelIn:"🏔 经幡加速门",tunnelOut:"哲蚌寺 🏔",rallyBanner:"拉萨拉力"},
   en:{docTitle:"SUPERDUPER COOPER · Lhasa Rally",
    subtitle:function(a,b){return "🏔 LHASA RALLY | "+a+" KM × 2 LAPS = "+b+" KM · 8 RACERS";},
    subtitleTT:function(a,b){return "🏔 LHASA RALLY · TIME TRIAL | "+a+" KM × 2 LAPS = "+b+" KM · BEAT YOUR BEST";},
-   menuFoot:"Lhasa city rally · snowy plateau blue sky · closed mountain circuit, 2 laps (Potala Palace climb → Yaowang hairpin drift → Jokhang golden roofs, Barkhor gold rail → Norbulingka descent → Lhasa River downhill slide and jump → Snow Mountain prayer-flag gates → Drepung & Sera prayer-wheel items → Namtso long descent jump and hairpin) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
-   creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Potala Palace Windmemories CC BY-SA 4.0 · Jokhang Windmemories CC BY-SA 4.0, golden roof prayer wheel Jan Kranendonk CC BY-SA 4.0 · Barkhor Street 钉钉 CC BY-SA 4.0 · Norbulingka Nabin K. Sapkota CC BY-SA 4.0, garden Hiroki Ogawa CC BY 3.0 · Lhasa River oemaix CC BY-SA 2.0 · Drepung Stephen Anthony Rohan CC BY-SA 4.0, painted door Catherine Poh Huay Tan CC BY 4.0 · Sera Andrew and Annemarie CC BY-SA 2.0 · Namtso Chen Zhi CC BY 3.0, prayer flags preston.rhea CC BY-SA 2.0 · mani stones Neek-Theri CC BY-SA 4.0, painted mani Jean-Marie Hullot CC BY-SA 4.0 · snow rock peak Andreas Gruschke CC BY-SA 4.0. Course skeleton initialised by Liam's Lhasa level v2: mountain hairpin road with no upright spring loop, elevation amplified to road y17-107m, Potala hill set back 165m so the corridor is clear.",
+   menuFoot:"Lhasa city rally · snowy plateau blue sky · closed mountain circuit, 2 laps (Potala Palace climb → Yaowang hairpin drift → Jokhang golden roofs, Barkhor gold rail → Norbulingka descent → under the Lhasa River Bridge, downhill slide and jump → Nyenchen Tanglha snow-peak prayer-flag gates → Drepung & Sera prayer-wheel items → Namtso long descent jump and hairpin) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
+   creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Potala Red Palace Coolmanjackey CC BY-SA 3.0, White Palace & Red Hill Xiquinho CC BY-SA 3.0 · Jokhang Windmemories CC BY-SA 4.0, golden roof prayer wheel Jan Kranendonk CC BY-SA 4.0 · Barkhor Street 钉钉 CC BY-SA 4.0 · Norbulingka Nabin K. Sapkota CC BY-SA 4.0, garden Hiroki Ogawa CC BY 3.0 · Lhasa River oemaix CC BY-SA 2.0 · Drepung Stephen Anthony Rohan CC BY-SA 4.0, painted door Catherine Poh Huay Tan CC BY 4.0 · Sera Andrew and Annemarie CC BY-SA 2.0 · Namtso Chen Zhi CC BY 3.0, prayer flags preston.rhea CC BY-SA 2.0 · mani stones Neek-Theri CC BY-SA 4.0, painted mani Jean-Marie Hullot CC BY-SA 4.0 · snow rock peak Andreas Gruschke CC BY-SA 4.0 · Nyenchen Tanglha & Namtso snow-range panoramas McKay Savage CC BY 2.0. Course skeleton initialised by Liam's Lhasa level v2: mountain hairpin road with no upright spring loop, elevation amplified to road y17-107m, Potala hill set back 165m so the corridor is clear.",
    tunnelMsg:"🏔 PRAYER-FLAG GATES",gateMid:"POTALA PALACE",tunnelIn:"🏔 PRAYER-FLAG GATES",tunnelOut:"DREPUNG 🏔",rallyBanner:"LHASA RALLY"}}
 }
 
@@ -9265,8 +9265,9 @@ function lhasaWorld(){
   rockBlue:lmStd(0x66788c,0.98,0,{emissive:0x222c38,emissiveIntensity:0.4,flatShading:true}),
   monkRed:lmStd(0xa82a2a,0.9,0,{emissive:0x3c0d0d,emissiveIntensity:0.5}),
   lampGlow:lmStd(0xffd98a,0.4,0,{emissive:0xffa812,emissiveIntensity:1.5}),
-  potalawhite:toon("potalawhite",{rough:0.9,bump:0.95}),
-  potalared:toon("potalared",{rough:0.88,bump:0.95}),
+  potalawhite:toon("potalawhite2",{rough:0.9,bump:0.95}),
+  potalared:toon("potalared2",{rough:0.88,bump:0.95,color:0xb08272,emissiveI:0.34}),
+  redhill:toon("redhill",{rough:0.97,bump:1.0,repeat:[2,1],color:0xa08a76,emissiveI:0.32}),
   jokhang:toon("jokhang",{rough:0.88,bump:0.9}),
   goldwheel:toon("goldwheel",{rough:0.38,metal:0.55,bump:0.7,emissiveI:0.55}),
   barkhor:toon("barkhor",{rough:0.9,bump:0.9}),
@@ -9304,26 +9305,36 @@ function lhasaWorld(){
    pools[kind].push({x:x,y:y,z:z,sx:sx,sy:sy,sz:sz,ry:ry||0,rz:rz||0,color:color});
  }
  var flagCols=[0x3a7ac8,0xf4f4f4,0xe8382a,0x3aa85c,0xffd93a];
- /* Jagged peak geometry: a cone whose ring vertices are pushed in
-    and out and whose apex leans, flat-shaded -- no two silhouettes
-    alike once scaled/rotated per instance. Replaces the identical
-    smooth cones Mike called out. */
+ /* Jagged peak geometry (Mike 2026-12-28: "雪山看上去像白的
+    金字塔" -- no smooth cones/pyramids): a many-segment cone whose
+    radius is modulated by angular harmonics that twist with height,
+    with gully channels carved down the faces and an asymmetric
+    leaning crest, flat-shaded. Used for the distant ring and as the
+    photo-backdrop fallback; near peaks use ridgeMesh below. */
  function jaggedPeakGeo(seed,seg){
-   var g=new THREE.ConeGeometry(1,1,seg||9,3);
-   var pos=g.attributes.position,s=seed;
-   function sr(){s=(s*16807)%2147483647;return (s-1)/2147483646;}
-   var lean=(sr()-0.5)*0.34,ringJ=[];
-   for(var i=0;i<(seg||9);i++)ringJ.push(0.60+sr()*0.78);
+   seg=seg||22;
+   var g=new THREE.ConeGeometry(1,1,seg,6);
+   var pos=g.attributes.position,s2=seed;
+   function sr(){s2=(s2*16807)%2147483647;return (s2-1)/2147483646;}
+   var lean=(sr()-0.5)*0.42,ph1=sr()*6.28,ph2=sr()*6.28,ph3=sr()*6.28;
+   var a1=0.22+sr()*0.20,a2=0.14+sr()*0.16,a3=0.07+sr()*0.10;
    for(var v=0;v<pos.count;v++){
      var x=pos.getX(v),y=pos.getY(v),z=pos.getZ(v);
+     var t=y+0.5; /* 0 base .. 1 apex */
      var ang=Math.atan2(z,x);
-     var idx=((Math.round((ang+Math.PI)/(2*Math.PI)*(seg||9)))%(seg||9)+(seg||9))%(seg||9);
      var rad=Math.hypot(x,z);
      if(rad>0.01){
-       var k=ringJ[idx]*(1-Math.abs(y)*0.10);
-       x*=k;z*=k;
+       var k=1+a1*Math.sin(ang*3+ph1+t*2.6)
+              +a2*Math.sin(ang*5+ph2-t*4.2)
+              +a3*Math.sin(ang*9+ph3+t*7.0);
+       /* gully channels: narrow angular grooves running downhill */
+       var gully=Math.pow(Math.abs(Math.sin(ang*6+ph2+t*1.8)),6);
+       k*=0.82+0.18*gully;
+       /* shoulder bulge low on one side, cliff steep on the other */
+       k*=1+0.30*(1-t)*Math.max(0,Math.sin(ang+ph1));
+       x*=k;z*=k*(0.78+0.22*Math.sin(ang*2+ph3));
      }
-     x+=lean*(y+0.5);
+     x+=lean*t*t;
      pos.setXYZ(v,x,y,z);
    }
    g.computeVertexNormals();
@@ -9334,23 +9345,21 @@ function lhasaWorld(){
     snowlines at different heights, some peaks bare rock */
  var peakN=SW?16:30;
  for(var hi=0;hi<peakN;hi++){
-   var ha=hi/peakN*Math.PI*2+rr(-0.06,0.06),hd=rr(2250,3150);
-   var hh=rr(150,370),hw=rr(280,560);
+   var ha=hi/peakN*Math.PI*2+rr(-0.06,0.06),hd=rr(2100,3000);
+   var hh=rr(210,430),hw=rr(320,620);
    var px=TRACK_CX+Math.sin(ha)*hd,pz=TRACK_CZ+Math.cos(ha)*hd;
-   var bare=(hi%5===3);
-   pool("peak",px,hh/2-12,pz,hw,hh,hw*rr(0.55,1.05),rr(0,6.28),
-     bare?0x8a7a66:(hi%3?0x8298b4:0x6e86a4),rr(-0.03,0.03));
+   var bare=(hi%5===3),pry=rr(0,6.28),psz=hw*rr(0.55,0.95);
+   pool("peak",px,hh/2-12,pz,hw,hh,psz,pry,
+     bare?0x7d6c56:(hi%3?0x5f748e:0x4e647e),rr(-0.03,0.03));
    if(!bare){
-     var capF=rr(0.30,0.52);
-     pool("peak",px+rr(-70,70),hh*(1-capF/2)-12,pz+rr(-70,70),
-       hw*capF*rr(0.9,1.15),hh*capF,hw*capF*rr(0.6,1.0),rr(0,6.28),0xf4f8fc);
+     var capF=rr(0.34,0.55);
+     pool("peak",px,hh*(1-capF/2)-12,pz,
+       hw*(1-capF)*1.04,hh*capF,psz*(1-capF)*1.04,pry,0xffffff);
    }
-   if(hi%2===0){ /* shoulder peak, different height again */
-     var sh=hh*rr(0.45,0.7);
-     pool("peak",px+rr(-260,260),sh/2-12,pz+rr(-200,200),
-       hw*0.62,sh,hw*0.5,rr(0,6.28),0x93a8c0);
-     pool("peak",px+rr(-260,260),sh*0.84-12,pz+rr(-200,200),
-       hw*0.24,sh*0.34,hw*0.2,rr(0,6.28),0xeef4fa);
+   if(hi%2===0){ /* shoulder peak, cap matched the same way */
+     var sh=hh*rr(0.45,0.7),sx2=px+rr(-300,300),sz2=pz+rr(-220,220),sry=rr(0,6.28);
+     pool("peak",sx2,sh/2-12,sz2,hw*0.62,sh,hw*0.46,sry,0x6e8298);
+     pool("peak",sx2,sh*0.83-12,sz2,hw*0.62*0.66,sh*0.34,hw*0.46*0.66,sry,0xf6fafc);
    }
  }
  /* mid-distance bare hills: dry ellipses, no snow, no cones */
@@ -9509,20 +9518,132 @@ function lhasaWorld(){
    lsWheels.push(drum);
    return g;
  }
- /* one jagged snow peak: rock body + irregular snow cap whose
-    snowline height is a parameter, so neighbours never match */
- function snowPeak(parent,x,z,h,r,snowF,rockMat,seed){
-   var g=new THREE.Group();
-   var body=new THREE.Mesh(jaggedPeakGeo(seed||777,9),rockMat||M.rockpeak);
-   body.scale.set(r,h,r*0.82);body.position.y=h/2;g.add(body);
-   var capH=h*(snowF||0.4);
-   var cap=new THREE.Mesh(jaggedPeakGeo((seed||777)+31,9),M.snowrange);
-   cap.scale.set(r*(snowF||0.4)*1.06,capH,r*(snowF||0.4)*0.9);
-   cap.position.y=h-capH/2+0.4;cap.rotation.y=0.5;g.add(cap);
-   var tip=new THREE.Mesh(jaggedPeakGeo((seed||777)+57,8),M.snow);
-   tip.scale.set(r*0.17,h*0.18,r*0.15);tip.position.y=h*0.915;g.add(tip);
-   g.position.set(x,0,z);parent.add(g);
-   return g;
+ /* ---- snow ridge mesh (Mike 2026-12-28: snow peaks must not read
+    as white pyramids -- serrated crest, rock ribs and gullies, grey-
+    brown bare rock interleaved with snow patches and snow-filled
+    gullies, irregular snowline, asymmetric sharp summits, side
+    peaks running on). A heightfield ridge: several Gaussian summits
+    along a wandering crest, gully channels carved down both faces,
+    vertex colours painting snow / rock / scree by height, channel
+    and noise. No cone anywhere. ---- */
+ var ridgeBump=canvasTex(256,256,function(c,w,h){
+   c.fillStyle="#808080";c.fillRect(0,0,w,h);
+   grain(c,w,h,"rgba(0,0,0,0)",["#a8a8a8","#585858","#c8c8c8","#404040"],5200,0.65);
+   for(var i=0;i<70;i++){c.strokeStyle=i%2?"rgba(30,30,30,.55)":"rgba(220,220,220,.5)";
+     c.lineWidth=1+Math.random()*2.4;c.beginPath();
+     var gx=Math.random()*w;c.moveTo(gx,0);
+     c.lineTo(gx+(Math.random()-0.5)*46,h);c.stroke();}
+ });
+ var ridgeMat=new THREE.MeshStandardMaterial({vertexColors:true,
+   roughness:0.96,metalness:0,flatShading:true,
+   bumpMap:ridgeBump,bumpScale:0.32,
+   emissive:0x10141a,emissiveIntensity:0.42});
+ function ridgeMesh(parent,x,z,w,h,d,seed,snowLine,ry){
+   var s3=seed||12345;
+   function sr(){s3=(s3*16807)%2147483647;return (s3-1)/2147483646;}
+   var peaks=[],np=4+(sr()*3|0),pi;
+   for(pi=0;pi<np;pi++)
+     peaks.push({u:-0.44+0.88*(pi/(np-1))+(sr()-0.5)*0.09,
+       h:0.58+sr()*0.42,wd:0.17+sr()*0.14});
+   peaks[1+(sr()*(np-2)|0)].h=1.0; /* one dominant summit */
+   var ph1=sr()*6.28,ph2=sr()*6.28,ph3=sr()*6.28;
+   function profile(u){
+     var m=0.34*(1-Math.abs(u)*1.2);
+     for(var i=0;i<peaks.length;i++){
+       var du=(u-peaks[i].u)/peaks[i].wd;
+       m=Math.max(m,peaks[i].h*Math.exp(-du*du));
+     }
+     var edge=clamp((0.52-Math.abs(u))/0.10,0,1);
+     return m*edge*edge*(3-2*edge);
+   }
+   function noise2(a,b){
+     return Math.sin(a*3.1+ph1)*Math.sin(b*2.7+ph2)*0.55
+          + Math.sin(a*7.3+ph2)*Math.sin(b*6.1+ph3)*0.30
+          + Math.sin(a*15.7+ph3)*Math.sin(b*13.9+ph1)*0.15;
+   }
+   var nx=SW?40:56,nz=SW?18:30;
+   var pos=[],col=[],uv=[],idx=[];
+   var cSnow=new THREE.Color(0xf8fcff),cSnowSh=new THREE.Color(0xd6e6f4),
+       cRockA=new THREE.Color(0x77675a),cRockB=new THREE.Color(0x4a5866),
+       cRockC=new THREE.Color(0x8a6e52),cScree=new THREE.Color(0xa89478),
+       tmpC=new THREE.Color(),tmpC2=new THREE.Color();
+   for(var iz=0;iz<=nz;iz++)for(var ix=0;ix<=nx;ix++){
+     var u=ix/nx-0.5,v=iz/nz-0.5;
+     var crest=Math.sin(u*9.0+ph1)*0.13+Math.sin(u*23.0+ph2)*0.045;
+     var dz=(v-crest)*2; /* -1..1 across the ridge */
+     var fall=1-Math.pow(Math.abs(clamp(dz,-1,1)),1.6);
+     var prof=profile(u);
+     var n=noise2(u*6,v*6);
+     /* gully channels running down the faces */
+     var chan=Math.pow(Math.abs(Math.sin(u*27+ph2+Math.sin(u*9+ph1)*2.0)),4);
+     var y=h*prof*fall*(0.92+0.15*n)-h*0.05*(1-chan)*fall*prof;
+     y=Math.max(y,-2.5);
+     pos.push(u*w,y,v*d);
+     uv.push(ix/nx*9,iz/nz*3.4);
+     /* ---- colour: snow above an irregular snowline, snow streaks
+        down the gullies, bare rock ribs between them ---- */
+     var t=clamp(y/h,0,1);
+     var snowT=snowLine+0.085*Math.sin(u*27+ph3)+0.055*n;
+     var gullySnow=(1-chan)>0.82&&t>snowT-0.08;
+     tmpC.copy(cRockA).lerp(cRockB,clamp(0.5+n*0.9,0,1));
+     if(n>0.28)tmpC.lerp(cRockC,clamp((n-0.28)*1.4,0,0.65));
+     if(t<0.16)tmpC.lerp(cScree,clamp((0.16-t)*3.4,0,0.75));
+     tmpC.multiplyScalar(0.82+0.30*chan); /* gullies darker rock */
+     if(t>snowT||gullySnow){
+       tmpC2.copy(cSnow).lerp(cSnowSh,clamp(0.5-n*0.8+(v>0?0.12:-0.05),0,1));
+       var mixAmt=gullySnow&&t<=snowT?0.5:1;
+       tmpC.lerp(tmpC2,mixAmt);
+     }
+     col.push(tmpC.r,tmpC.g,tmpC.b);
+   }
+   for(var jz=0;jz<nz;jz++)for(var jx=0;jx<nx;jx++){
+     var a=jz*(nx+1)+jx,b=a+1,c2=a+nx+1,d2=c2+1;
+     idx.push(a,c2,b,b,c2,d2);
+   }
+   var g=new THREE.BufferGeometry();
+   g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+   g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+   g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+   g.setIndex(idx);g.computeVertexNormals();
+   var mesh=new THREE.Mesh(g,ridgeMat);
+   mesh.position.set(x,0,z);if(ry)mesh.rotation.y=ry;
+   parent.add(mesh);return mesh;
+ }
+ /* ---- distant snow-range photo backdrop (Mike 2026-12-28: "远处
+    可以用雪山贴图"): a real panorama photograph (sky cut away,
+    edges feathered to transparent in the PNG) on a wide arc behind
+    the near ridge geometry. Invisible until the photo loads, so a
+    failed load simply leaves the geometry peaks as the backdrop. ---- */
+ function backdropMat(file){
+   var m=new THREE.MeshBasicMaterial({transparent:true,opacity:0,
+     depthWrite:false,side:THREE.DoubleSide,fog:false});
+   var st=window.__texStatus;st.total++;
+   if(/[?&]notex=1/.test(location.search)){st.failed++;return m;}
+   texLoader.load(D+file,function(t){
+     st.loaded++;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;
+     m.map=t;m.opacity=0.97;m.needsUpdate=true;
+   },undefined,function(){st.failed++;});
+   return m;
+ }
+ function backdropArc(name,cx,cz,fromS,radius,angHalf,y0,y1,mat){
+   var fp=frameAt(fromS);
+   var dx=cx-fp.pos.x,dz=cz-fp.pos.z,dl=Math.hypot(dx,dz)||1;
+   var baseAng=Math.atan2(dx/dl,dz/dl);
+   var seg=44,pos=[],uv=[],idx=[];
+   for(var i=0;i<=seg;i++){
+     var a=baseAng-angHalf+2*angHalf*i/seg;
+     var px=cx+Math.sin(a)*radius,pz=cz+Math.cos(a)*radius;
+     pos.push(px,y0,pz,px,y1,pz);
+     uv.push(i/seg,0,i/seg,1);
+     if(i>0){var a0=(i-1)*2;idx.push(a0,a0+2,a0+1,a0+1,a0+2,a0+3);}
+   }
+   var g=new THREE.BufferGeometry();
+   g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+   g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+   g.setIndex(idx);g.computeVertexNormals();
+   var mesh=new THREE.Mesh(g,mat);
+   mesh.name="lm:"+name;mesh.frustumCulled=false;mesh.renderOrder=1;
+   scene.add(mesh);return mesh;
  }
  /* prayer-flag mast: tall pole with radial strings of coloured
     flaglets down to ground anchors (Yaowang / Namtso signature) */
@@ -9561,51 +9682,87 @@ function lhasaWorld(){
    return g;
  }
  var builders={
-  /* ---- 布达拉宫: Red Hill, sloping white palace wings either
-     side of the central red palace, gold roof cluster, zigzag
-     stair up the hill face. Narrower than before (104 wide) so
-     the whole palace fits the portrait frame on approach. ---- */
+  /* ---- 布达拉宫 (Mike 2026-12-28, third pass: still "不像").
+    Diagnosis of the previous build: red palace nearly as wide as
+    the white palace, both near-vertical boxes of similar height on
+    a flat brown trapezoid, zoomed-in facade crops stretched over
+    the walls, and the whole mass cropped by the portrait frame on
+    approach. Real proportions (front photograph): a huge sloping
+    white palace mass -- walls battered inward, blank lower two
+    thirds, rows of small black trapezoid windows under a dark-red
+    边玛草 band -- with the narrower red palace rising well above
+    it at the centre, gold hip roofs on top, white zigzag stair
+    walls descending the Red Hill face, rocky hill below.
+    This build: width ~172, height ~134 (was 120x132), front turned
+    to the s4250-0 approach so the whole silhouette fits the frame,
+    real-photo facade crops (white wall / red palace) on the
+    trapezoid front faces with bump+roughness. ---- */
   potala:function(g){
-    trapBox(g,102,80,26,66,50,0,13,-4,M.rockBrown,M.rockBrown);
-    trapBox(g,70,58,10,44,38,-26,29,-6,M.rockBrown,M.rockBrown);
-    /* white palace wings (photo facade, walls slope inward) */
-    trapBox(g,40,32,46,38,32,-29,53,-6,M.potalawhite,M.white);
-    trapBox(g,38,31,40,38,32,30,50,-6,M.potalawhite,M.white);
-    lmBox(g,36,3.2,35,-29,77.6,-6,M.darkRed);
-    lmBox(g,35,3.2,35,30,71.6,-6,M.darkRed);
-    /* central white base + red palace above it */
-    trapBox(g,44,38,26,40,34,0,43,-4,M.potalawhite,M.white);
-    trapBox(g,46,42,34,38,34,0,73,-6,M.potalared,M.darkRed);
-    lmBox(g,48,4.2,38,0,92,-6,M.darkRed);
-    /* gold roof cluster on the red palace */
-    [-16,0,16].forEach(function(gx,i){
-      lmHip(g,i===1?20:15,i===1?10:8,18,gx,94.2,-6,M.gold);
-      var fin=new THREE.Mesh(new THREE.ConeGeometry(1.7,6,8),M.gold);
-      fin.position.set(gx,(i===1?107:103),-6);g.add(fin);
+    /* Red Hill: two battered rock terraces + rocky outcrops */
+    trapBox(g,178,152,30,94,76,0,15,-8,M.redhill,M.redhill);
+    trapBox(g,152,130,24,78,64,-4,40,-12,M.redhill,M.redhill);
+    ridgeMesh(g,-64,30,86,27,44,424243,1.15,0.35);
+    ridgeMesh(g,66,26,78,22,40,515151,1.15,-0.3);
+    /* white retaining terraces stepping down the hill face */
+    [[96,30,31],[74,20,39],[52,11,46]].forEach(function(tr){
+      lmBox(g,tr[0],4.2,4.5,10,tr[1],tr[2],M.white);
+      lmBox(g,tr[0]+2,1.3,5.6,10,tr[1]+2.7,tr[2],M.darkRed);
     });
-    [-26,26].forEach(function(gx){
-      var fin=new THREE.Mesh(new THREE.ConeGeometry(1.5,5.4,8),M.gold);
-      fin.position.set(gx,96.5,-6);g.add(fin);
+    /* white palace: main sloping mass + descending side wings */
+    trapBox(g,128,104,46,64,52,0,69,-14,M.potalawhite,M.whiteWall);
+    trapBox(g,58,48,36,56,47,-62,58,-12,M.potalawhite,M.whiteWall);
+    trapBox(g,56,46,30,54,45,62,55,-10,M.potalawhite,M.whiteWall);
+    /* dark-red 边玛草 bands capping every white roofline */
+    lmBox(g,108,3.6,56,0,93.6,-14,M.darkRed);
+    lmBox(g,52,3.2,51,-62,77.4,-12,M.darkRed);
+    lmBox(g,50,3.2,49,62,71.4,-10,M.darkRed);
+    /* relief window rows on the sloping front (black trapezoid
+       windows with red lintels, tilted with the battered wall) */
+    var wins=[],lints=[];
+    [[84,12.6],[76,14.2]].forEach(function(row){
+      for(var wx=-46;wx<=46;wx+=8.4){
+        wins.push({x:wx,y:row[0],z:row[1],sx:3.1,sy:5.2,sz:0.9,rx:-0.14});
+        lints.push({x:wx,y:row[0]+3.1,z:row[1]+0.2,sx:4.2,sy:1.0,sz:1.1,rx:-0.14});
+      }
     });
-    /* zigzag stair: pale switchback path up the hill front */
-    var stair=[];
-    for(var i=0;i<7;i++){
-      var t=i/6;
-      stair.push({x:(i%2?10.5:-10.5)*(1-t*0.55),y:3.2+t*25,z:30.5-t*7.5,
-        sx:19,sy:1.7,sz:5.2,ry:(i%2?-1:1)*0.42});
+    inst(g,_unitBox,M.dark,wins);
+    inst(g,_unitBox,M.redTrim,lints);
+    /* red palace: narrower, clearly higher than the white palace,
+       flanked by lower red side blocks */
+    trapBox(g,60,51,36,50,43,-4,110,-16,M.potalared,M.darkRed);
+    trapBox(g,27,23,25,44,38,-40,103,-15,M.potalared,M.darkRed);
+    trapBox(g,27,23,23,44,38,32,102,-15,M.potalared,M.darkRed);
+    lmBox(g,55,3.8,47,-4,129.6,-16,M.darkRed);
+    lmBox(g,26,3.0,41,-40,116.8,-15,M.darkRed);
+    lmBox(g,26,3.0,41,32,114.8,-15,M.darkRed);
+    /* gold hip-roof cluster crowning the red palace */
+    [[-4,131.4,21,9.5],[-21,131.4,15,7.5],[13,131.4,15,7.5],
+     [-40,118.2,14,7],[32,116.2,14,7],[-34,95.4,14,6.5]].forEach(function(gr){
+      lmHip(g,gr[2],gr[3],gr[2]*0.86,gr[0],gr[1],-16,M.gold);
+      var fin=new THREE.Mesh(new THREE.ConeGeometry(1.6,6.4,8),M.gold);
+      fin.position.set(gr[0],gr[1]+gr[3]+2.6,-16);g.add(fin);
+    });
+    /* palace gate + white zigzag stair walls down the hill face */
+    lmBox(g,11,15,4.5,0,52,20,M.darkRed);
+    lmHip(g,15,5,8,0,59.5,20,M.gold);
+    var stair=[],stairCap=[];
+    for(var i=0;i<9;i++){
+      var t=i/8;
+      stair.push({x:(i%2?15:-15)*(1-t*0.35)+4,y:45-t*38,z:24+t*24,
+        sx:30,sy:3.4,sz:7.0,ry:(i%2?-1:1)*0.46});
+      stairCap.push({x:(i%2?15:-15)*(1-t*0.35)+4,y:46.6-t*38,z:24+t*24,
+        sx:27,sy:1.1,sz:1.2,ry:(i%2?-1:1)*0.46});
     }
-    inst(g,_unitBox,M.darkRed,stair.map(function(st){
-      return {x:st.x,y:st.y-1.1,z:st.z-0.4,sx:st.sx+2.2,sy:1.2,sz:st.sz+1.6,ry:st.ry};}));
     inst(g,_unitBox,M.white,stair);
-    lmBox(g,9,13,3,0,33,15.5,M.darkRed); /* palace gate */
-    var gateRoof=lmHip(g,13,4.6,7,0,39.6,15.5,M.gold);
-    maniPile(g,-46,26,1.0);
-    return 112;
+    inst(g,_unitBox,M.darkRed,stairCap);
+    /* white chorten at the hill foot (foreground of the real view) */
+    chorten(g,-82,38,0.95);
+    maniPile(g,80,40,1.05);
+    return 146;
   },
   /* ---- 药王山: bare rock hill, viewing deck, flag mast ---- */
   yaowang:function(g){
-    var hill=new THREE.Mesh(jaggedPeakGeo(4242,10),M.rockpeak);
-    hill.scale.set(43,50,38);hill.position.set(-8,23,-16);g.add(hill);
+    ridgeMesh(g,-8,-16,92,54,66,424242,0.92,0.3);
     var deck=lmCyl(g,27,30,6,10,3,16,M.stone,18);
     lmCyl(g,27.6,27.6,1.4,10,6.6,16,M.stoneDark,18);
     var posts=[];
@@ -9723,66 +9880,23 @@ function lhasaWorld(){
     roundTree(g,-26,-36,1.1);
     return 50;
   },
-  /* ---- 拉萨河桥: cable-stayed bridge over a wide river ---- */
-  river:function(g){
-    var water=lmCyl(g,56,58,2.6,0,1.3,4,M.river,30);
-    water.scale.set(1.32,1,0.86);water.rotation.x=0.06;
-    var sheen=lmCyl(g,44,46,1.0,0,2.9,8,
-      lmStd(0x4a9ac8,0.22,0.2,{emissive:0x1c4a66,emissiveIntensity:0.6}),28);
-    sheen.scale.set(1.35,1,0.8);sheen.rotation.x=0.08;
-    [-1,1].forEach(function(sd){
-      var bank=lmBox(g,18,5,58,sd*50,2.5,2,M.lawn);
-      roundTree(g,sd*50,-16,0.95);roundTree(g,sd*50,18,0.85,M.leaf2);
-    });
-    /* deck */
-    lmBox(g,120,3.6,17,0,25,4,M.stone);
-    lmBox(g,120,1.4,19,0,27.4,4,M.dark);
-    [-8.6,8.6].forEach(function(rz3){
-      lmBox(g,120,1.6,0.9,0,29.2,4+rz3,M.monkRed);
-    });
-    /* two pylons with fan cables */
-    [-34,34].forEach(function(px){
-      trapBox(g,9,5.5,58,11,8,px,29,4,M.white,M.white);
-      lmBox(g,10.5,3.4,12.5,px,59.5,4,M.monkRed);
-      var porb=new THREE.Mesh(new THREE.SphereGeometry(2.0,10,8),M.gold);
-      porb.position.set(px,63.5,4);g.add(porb);
-      [-1,1].forEach(function(dir){
-        for(var ci=1;ci<=5;ci++){
-          var anchorX=px+dir*(8+ci*7.5);
-          if(Math.abs(anchorX)>57)continue;
-          lmStrut(g,new V3(px,34+ci*4.6,4),new V3(anchorX,27.6,4),0.34,M.white);
-          lmStrut(g,new V3(px,34+ci*4.6,4),new V3(anchorX,27.6,11.5),0.22,M.stone);
-          lmStrut(g,new V3(px,34+ci*4.6,4),new V3(anchorX,27.6,-3.5),0.22,M.stone);
-        }
-      });
-    });
-    /* little cars crossing */
-    [[-44,0.5,0xe8382a],[-12,-3.5,0x3a7ac8],[18,0.5,0xf4f4f4],[46,-3.5,0xffd93a]]
-    .forEach(function(car){
-      lmBox(g,8.5,2.6,4.2,car[0],29.6,4+car[1],
-        lmStd(car[2],0.5,0.3,{emissive:car[2],emissiveIntensity:0.25}));
-      lmBox(g,4.6,2.0,3.8,car[0],31.8,4+car[1],M.dark);
-    });
-    maniPile(g,-46,32,1.0);
-    return 66;
-  },
-  /* ---- 雪山段: five jagged peaks, every snowline different,
-     rock cliff in front, frozen tarn ---- */
+  /* ---- 雪山段 (Mike 2026-12-28: snow mountains not obvious and
+    read as white pyramids): three serrated ridge layers -- snow
+    wall behind, mid ridge, bare rock ribs in front -- plus a real
+    Nyenchen Tanglha panorama photo arc behind them (added in the
+    landmark loop). Peaks tower ~135m over the approach road and
+    fill the upper frame dead ahead. ---- */
   snow:function(g){
-    snowPeak(g,-34,-26,86,38,0.34,M.rockBlue,101);
-    snowPeak(g,-6,-36,134,44,0.46,M.rockpeak,202);
-    snowPeak(g,24,-30,108,40,0.28,M.rockGrey,303);
-    snowPeak(g,46,-16,64,30,0.52,M.rockBrown,404);
-    snowPeak(g,-50,-8,56,28,0.22,M.rockBrown,505);
-    var cliff=new THREE.Mesh(jaggedPeakGeo(606,8),M.rockpeak);
-    cliff.scale.set(48,28,26);cliff.position.set(-16,12,12);g.add(cliff);
-    var tarn=lmCyl(g,26,28,2.2,30,1.4,30,M.namtso,24);
-    tarn.scale.set(1.25,1,0.7);tarn.rotation.x=0.12;
-    var ice=lmCyl(g,15,16,1.2,20,2.6,28,M.snow,20);
-    ice.scale.set(1.3,1,0.65);
-    flagMast(g,-40,34,30,20);
-    maniPile(g,52,38,1.15);
-    return 140;
+    ridgeMesh(g,0,-64,246,168,140,110011,0.62,0.06);
+    ridgeMesh(g,-20,-32,206,118,116,220022,0.68,-0.10);
+    ridgeMesh(g,26,2,164,58,84,330033,0.92,0.14);
+    var tarn=lmCyl(g,27,29,2.4,-38,2.2,44,M.namtso,26);
+    tarn.scale.set(1.3,1,0.68);tarn.rotation.x=0.14;
+    var ice=lmCyl(g,16,17,1.3,-28,3.6,47,M.snow,20);
+    ice.scale.set(1.35,1,0.62);
+    flagMast(g,-52,52,32,21);
+    maniPile(g,58,54,1.2);
+    return 172;
   },
   /* ---- 哲蚌寺: white houses terraced up a hillside slope,
      yellow main hall on top ---- */
@@ -9814,28 +9928,121 @@ function lhasaWorld(){
     maniPile(g,18,40,1.1);
     return 76;
   },
-  /* ---- 纳木错: big tilted lake face, Nyenchen Tanglha snow
-     range behind, cairns + flag mast on the shore ---- */
+  /* ---- 纳木错: blue lake in front, serrated snow ridges behind
+    it (taller and closer than before so the peaks clear the road
+    by ~95m), real Namtso range panorama arc behind the ridges,
+    cairns + flag mast on the shore ---- */
   namtso:function(g){
-    snowPeak(g,-38,-34,82,40,0.5,M.rockBlue,707);
-    snowPeak(g,-4,-42,114,46,0.42,M.rockpeak,808);
-    snowPeak(g,34,-36,74,38,0.56,M.rockGrey,909);
-    snowPeak(g,56,-22,52,28,0.38,M.rockBlue,111);
-    var shore=lmCyl(g,58,60,2.0,0,1.0,12,M.sand,30);
-    shore.scale.set(1.22,1,0.66);
-    var lake=lmCyl(g,54,56,3.0,0,5.0,14,M.namtso,32);
-    lake.scale.set(1.22,1,0.66);lake.rotation.x=0.24;
-    var sparkle=lmCyl(g,34,36,1.0,-12,5.2,24,
+    ridgeMesh(g,0,-74,254,174,144,440044,0.60,-0.05);
+    ridgeMesh(g,18,-42,212,120,118,550055,0.66,0.10);
+    var shore=lmCyl(g,56,58,2.2,0,1.1,26,M.sand,30);
+    shore.scale.set(1.3,1,0.64);
+    var lake=lmCyl(g,52,54,3.2,0,4.6,28,M.namtso,32);
+    lake.scale.set(1.3,1,0.62);lake.rotation.x=0.22;
+    var sparkle=lmCyl(g,33,35,1.1,-14,7.4,36,
       lmStd(0x9fd4ec,0.25,0.2,{emissive:0x3a6a8a,emissiveIntensity:0.6}),26);
-    sparkle.scale.set(1.35,1,0.6);sparkle.rotation.x=0.24;sparkle.position.y=7.2;
-    flagMast(g,-42,32,34,20);
-    maniPile(g,38,36,1.3);
-    maniPile(g,48,26,1.0);
-    chorten(g,24,38,0.8);
-    return 108;
+    sparkle.scale.set(1.35,1,0.58);sparkle.rotation.x=0.22;
+    flagMast(g,-50,50,36,21);
+    maniPile(g,46,52,1.3);
+    maniPile(g,60,40,1.0);
+    chorten(g,30,56,0.85);
+    return 178;
   }
  };
+ /* ---- 拉萨河桥 (Mike 2026-12-28: "有个桥景点可以从赛道上方
+    穿过去"): the bridge deck now spans ACROSS the course at s2020
+    and the car drives under it. Twin white pylons with fan cables,
+    Tibetan red/gold railings strung with prayer flags, piers and
+    abutments outside the corridor, 12.2m clear under the deck
+    (chase camera passes without clipping), river running beneath
+    along the course. Local X = across the course (R), local +Z =
+    direction of travel, approach faces local -Z. ---- */
+ function riverBridge(plan){
+   var f=frameAt(plan.s);
+   var outer=new THREE.Group();outer.name="lm:river";
+   outer.position.set(f.pos.x,0,f.pos.z);
+   outer.rotation.y=Math.atan2(-f.R.z,f.R.x);
+   scene.add(outer);
+   var roadY=f.pos.y,deckY=roadY+13.5,len=176;
+   var waterY=roadY-17;
+   /* river beneath, banks sloping up to the abutments */
+   lmBox(outer,196,1.4,158,0,waterY,0,M.river);
+   var sheen=lmBox(outer,150,0.8,120,0,waterY+0.9,0,
+     lmStd(0x4a9ac8,0.22,0.2,{emissive:0x1c4a66,emissiveIntensity:0.6}));
+   [-1,1].forEach(function(sd){
+     var bank=lmBox(outer,64,3.2,158,sd*82,waterY+7,0,M.dryGrass,sd*0.30);
+     trapBox(outer,24,17,deckY,32,25,sd*84,deckY/2,0,M.stone,M.stoneDark);
+     lmBox(outer,20,2.2,28,sd*84,deckY+1.2,0,M.darkRed);
+     var ramp=lmBox(outer,52,2.4,13,sd*112,deckY-5.5,0,M.stone,sd*0.20);
+     var bt1=roundTree(outer,sd*74,-34,1.0);bt1.position.y=waterY+11;
+     var bt2=roundTree(outer,sd*88,30,0.9,M.leaf2);bt2.position.y=waterY+14;
+     var bmp=maniPile(outer,sd*66,46,1.0);bmp.position.y=waterY+8;
+   });
+   /* deck + road surface + red edge beams */
+   lmBox(outer,len,2.6,15.5,0,deckY,0,M.stone);
+   lmBox(outer,len,0.8,12.6,0,deckY+1.7,0,M.dark);
+   [-7.5,7.5].forEach(function(rz){
+     lmBox(outer,len,1.7,1.0,0,deckY+1.6,rz,M.monkRed);
+     lmBox(outer,len,0.7,0.7,0,deckY+4.9,rz,M.gold);
+   });
+   /* railing posts + prayer flags strung along both rails */
+   var posts=[],flaglets=[];
+   for(var bx=-84;bx<=84;bx+=8){
+     [-7.5,7.5].forEach(function(rz){
+       posts.push({x:bx,y:deckY+3.4,z:rz,sx:0.65,sy:3.4,sz:0.65});
+     });
+   }
+   for(var fx=-80;fx<=80;fx+=6.4){
+     [-7.5,7.5].forEach(function(rz,ri){
+       flaglets.push({x:fx,y:deckY+4.1,z:rz,sx:3.4,sy:2.2,sz:0.28,
+         ry:(fx*0.37+ri)%1.2-0.6,
+         color:flagCols[((fx/6.4|0)+ri*2)%5<0?0:((fx/6.4|0)+ri*2)%5]});
+     });
+   }
+   inst(outer,_unitBox,M.white,posts);
+   inst(outer,_unitBox,lmStd(0xffffff,0.85,0,
+     {emissive:0x555555,emissiveIntensity:0.35}),flaglets);
+   /* twin pylons, piers in the river clear of the corridor */
+   [-36,36].forEach(function(px){
+     lmBox(outer,7.5,deckY-waterY,9.5,px,(deckY+waterY)/2,0,M.stoneDark);
+     trapBox(outer,8.5,5.2,54,10.5,7.5,px,deckY+20,0,M.whiteWall,M.white);
+     [deckY+9,deckY+26,deckY+41].forEach(function(by){
+       lmBox(outer,9.2,2.6,11.2,px,by,0,M.darkRed);
+     });
+     lmHip(outer,11,5,12,px,deckY+47,0,M.gold);
+     var orb=new THREE.Mesh(new THREE.SphereGeometry(1.9,10,8),M.gold);
+     orb.position.set(px,deckY+54,0);outer.add(orb);
+     /* fan cables to deck anchors, both directions, both faces */
+     [-6.9,6.9].forEach(function(cz){
+       [-1,1].forEach(function(dir){
+         for(var ci=0;ci<4;ci++){
+           var anchorX=px+dir*(12+ci*11);
+           if(Math.abs(anchorX)>84)continue;
+           lmStrut(outer,new V3(px,deckY+30+ci*4.6,cz*0.55),
+             new V3(anchorX,deckY+2.6,cz),0.34,M.white);
+         }
+       });
+     });
+   });
+   /* static cars crossing the deck */
+   [[-58,-3,0xe8382a],[-14,3,0x3a7ac8],[24,-3,0xf4f4f4],[62,3,0xffd93a]]
+   .forEach(function(car){
+     lmBox(outer,8.5,2.6,4.2,car[0],deckY+3.4,car[1],
+       lmStd(car[2],0.5,0.3,{emissive:car[2],emissiveIntensity:0.25}));
+     lmBox(outer,4.6,2.0,3.8,car[0],deckY+5.6,car[1],M.dark);
+   });
+   /* name plaque facing the approach */
+   var sign=new THREE.Mesh(new THREE.BoxGeometry(25,4.6,0.6),lmPlaque(plan));
+   sign.position.set(0,deckY+7.4,-8.2);sign.rotation.y=Math.PI;
+   outer.add(sign);
+   plan.x=f.pos.x;plan.z=f.pos.z;plan.deckY=deckY;plan.bridgeLen=len;
+   plan.clearance=+(deckY-1.3-roadY).toFixed(1);
+   plan.height=deckY+56;
+   outer.updateMatrixWorld(true);
+   plan.labelPos=outer.localToWorld(new V3(0,plan.height+6,0));
+ }
  LM_PLAN.forEach(function(plan){
+   if(plan.form==="bridgeCross"){riverBridge(plan);return;}
    var outer=new THREE.Group();outer.name="lm:"+plan.key;
    outer.position.set(plan.x,0,plan.z);
    var f=frameAt(plan.s),fp=frameAt(plan.faceS);
@@ -9843,15 +10050,30 @@ function lhasaWorld(){
    var tz=f.pos.z+(fp.pos.z-f.pos.z)*plan.blend;
    outer.rotation.y=Math.atan2(tx-plan.x,tz-plan.z);
    scene.add(outer);
+   /* Potala / snow / Namtso stand on their own hill and ridges at
+      ground level -- no elliptical terrace island under them */
+   var noPlat=(plan.key==="potala"||plan.key==="snow"||plan.key==="namtso");
    var topY=clamp(plan.trackY-14,8,92);
-   var baseY=platform(outer,plan,topY);
+   var baseY=noPlat?(plan.key==="potala"?0:(plan.key==="snow"?6:4))
+                  :platform(outer,plan,topY);
+   if(noPlat){
+     var sign2=new THREE.Mesh(new THREE.BoxGeometry(16,3.4,0.5),lmPlaque(plan));
+     sign2.position.set(0,baseY+5,plan.hd+24);outer.add(sign2);
+     lmCyl(outer,0.22,0.22,5,-6.6,baseY+2.5,plan.hd+24,M.dark,6);
+     lmCyl(outer,0.22,0.22,5,6.6,baseY+2.5,plan.hd+24,M.dark,6);
+   }
    var inner=new THREE.Group();inner.position.y=baseY;outer.add(inner);
    if(plan.scale)inner.scale.setScalar(plan.scale);
    var h=(builders[plan.key]?builders[plan.key](inner):30)*(plan.scale||1);
-   plan.islandTop=topY;plan.height=baseY+h;
+   plan.islandTop=noPlat?baseY:topY;plan.height=baseY+h;
    outer.updateMatrixWorld(true);
    plan.labelPos=outer.localToWorld(new V3(0,baseY+h+8,0));
  });
+ /* real snow-range panorama arcs behind the near ridges */
+ backdropArc("snowBackdrop",LM_BY_KEY.snow.x,LM_BY_KEY.snow.z,2520,
+   440,0.74,-12,345,backdropMat("snowrange2.png"));
+ backdropArc("namtsoBackdrop",LM_BY_KEY.namtso.x,LM_BY_KEY.namtso.z,3620,
+   460,0.72,-12,355,backdropMat("namtsorange.png"));
  /* ---- 色拉寺: its own body -- walled debating courtyard,
      black-banner hall, red monk rows under trees. Deliberately
      flat and enclosed, the opposite of Drepung's hillside. ---- */
@@ -9990,12 +10212,17 @@ function lhasaWorld(){
     walls / Harbin's ice walls, but Tibetan), mani stone piles
     and prayer-flag strings across the road. All audited as
     lm:lhasaVerge; wall centre |x|=10.9 clears the corridor.
-    Corridor re-audit 2026-12-28 after the landmark identity
-    redo (full __corridorAudit, software rendering): all 12
-    Lhasa groups intr=0, tightest lows verge 9.25@s922 /
-    wheels 9.79@s3294 / snow 10.32@s2874 (intrusion threshold
-    half+0.5=8.0); nine levels intr=0, console errors 0,
-    Lhasa autodrive 2 laps finished (prog 8788m). */
+    Corridor re-audit 2026-12-28 after the Potala / bridge-over-
+    track / snow-ridge+photo-backdrop redo (full __corridorAudit,
+    software rendering, portrait): all 14 Lhasa groups intr=0
+    (river bridge low 31.75, overhead clearance 11.78m; snow low
+    30.06, Namtso low 35.17, backdrops clear), tightest verge
+    9.25 / wheels 9.79; all nine levels intr=0, console errors 0,
+    Lhasa autodrive 2 laps finished (prog 8786m, P2). Label-hidden
+    portrait approach shots judged: Potala silhouette complete
+    and recognisable, bridge spans the course with the car passing
+    under, snow photo ranges fill the upper frame over serrated
+    rock/snow ridges (no pyramids). */
  (function verge(){
    var grp=new THREE.Group();grp.name="lm:lhasaVerge";scene.add(grp);
    var wallBody=[],wallCap=[],maniSpots=[],poleSpots=[];
@@ -10044,14 +10271,16 @@ function lhasaWorld(){
        lmCyl(holder,0.55,0.8,15,off,7.5,0,M.wood,7);
        lmBox(holder,3.6,2.6,3.6,off,1.3,0,M.mani);
      });
-     for(var fi=0;fi<11;fi++){
-       var ft=fi/10;
-       var flag=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.3,0.26),
+     for(var fi=0;fi<13;fi++){
+       var ft=fi/12;
+       var flag=new THREE.Mesh(new THREE.BoxGeometry(1.35,1.95,0.22),
          lmStd(flagCols[fi%5],0.85,0,{emissive:flagCols[fi%5],emissiveIntensity:0.32}));
        flag.position.set(lerp(-14.5,14.5,ft),
-         14.4-Math.sin(ft*Math.PI)*1.6-1.15,0);
-       flag.rotation.y=fi*0.35;holder.add(flag);
+         14.4-Math.sin(ft*Math.PI)*1.6-1.0,0);
+       flag.rotation.y=(fi%2?0.16:-0.16);holder.add(flag);
      }
+     lmStrut(holder,new V3(-15.5,14.6,0),new V3(0,13.0,0),0.09,M.dark);
+     lmStrut(holder,new V3(0,13.0,0),new V3(15.5,14.6,0),0.09,M.dark);
      grp.add(holder);
    }
  })();
@@ -10107,7 +10336,7 @@ function lhasaWorld(){
    box:_unitBox,prism:_prismGeo,
    cyl:new THREE.CylinderGeometry(1,1,1,12),
    cone:new THREE.ConeGeometry(1,1,10),
-   peak:jaggedPeakGeo(13579,9),
+   peak:jaggedPeakGeo(13579,22),
    sphere:new THREE.SphereGeometry(1,10,8)};
  var poolMats={
    box:new THREE.MeshStandardMaterial({map:wallTex,roughness:0.92,
@@ -12749,7 +12978,7 @@ function landmarkGlance(){
  var best=null,bestDs=1e9;
  for(var i=0;i<LM_PLAN.length;i++){
    var plan=LM_PLAN[i];
-   if(plan.form==="bridgeCross"&&plan.key!=="nanpu")continue;
+   if(plan.form==="bridgeCross"&&plan.key!=="nanpu"&&plan.key!=="river")continue;
    var ds=wrapDiff(plan.s-P.s);
    if(ds>30&&ds<440&&ds<bestDs){best=plan;bestDs=ds;}
  }
@@ -12770,7 +12999,9 @@ function landmarkGlance(){
  var lookSide=Math.tan(yaw)*44*(sinB>=0?1:-1);
  return camShot("lm:"+best.key,2,{side:(sinB>=0?-2.4:2.4),tau:0.38,pri:62,
    lookSide:lookSide,lookUpAdd:(((best.height||0)>80?3.2:1.8)+(weak?1.2:0)
-     +(best.key==="terracotta"?2.2:0))*fade});
+     +(best.key==="terracotta"?2.2:0)
+     +((best.key==="potala"||best.key==="snow"||best.key==="namtso")?2.6:0)
+     +(best.key==="river"?1.8:0))*fade});
 }
 function directorUpdate(dt){
  var desired=directorDesired(dt);
