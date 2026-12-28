@@ -1338,8 +1338,10 @@ var LEVEL_DEFS=[
     (one full 360deg turn around the pagoda, R~82m skeleton /
     ~70m scaled, climb 38m, s1651-2259, road top y54.3) ->
     Jingci Temple descent -> Three Pools island half-ring (U-turn)
-    -> bridge-underpass shortcut fork (player-only branch, AI
-    stays on the main line) -> Yue Fei Temple -> Quyuan lotus
+    -> LOTUS-POND FORK (player-only branch to the RIGHT, s3160-3990,
+    830m, centre 31-41m inside the lake, own dips/crests, arch
+    bridges + willow tunnel, jump-lip merge; AI stays main line)
+    -> Yue Fei Temple -> Quyuan lotus
     S-bends -> home. Measured: lap 4344.5m (menu 4.34km), segment
     bounds u [0,.09,.27,.38,.52,.60,.75,.88,.94] =
     s [0,391,1173,1651,2259,2607,3258,3823,4084], landmark
@@ -1381,14 +1383,15 @@ var LEVEL_DEFS=[
   melody:[659,784,880,784,659,587,659,784,880,1046,880,784,659,587,523,587,659,784,880,784,659,587,659,0,523,587,659,0,0,0,0,0],
   bass:[165,0,220,0,196,0,165,0,147,0,196,0,165,0,131,0]},
  gameplay:{waterSlide:[1220,1600],drift:[1680,2240],
-  shortcut:{entry:3380,exit:3740,off:15},
+  shortcut:{entry:3160,exit:3990,off:-36},
   itemOrder:["magnet","banana","mushroom","shield","banana","magnet",
    "shield","mushroom","magnet","shield","banana","mushroom"]},
  features:{
   boost:[[180,0],[430,-2],[560,2],[700,0],[880,-2],[970,2],[1050,0],
-   [1240,0],[2280,0],[3120,-2],[3980,2],[4250,0]],
+   [1240,0],[2280,0],[3120,-2],[3980,2],[4250,0],
+   [3380,0,"branch"],[3620,0,"branch"],[3840,0,"branch"]],
   barriers:[[1450,2.6,5.0],[2480,-2.6,5.0],[3180,2.6,5.0],
-   [3920,-2.6,5.0],[4020,2.6,5.0]],
+   [3920,-2.6,5.0],[4020,2.6,5.0],[3680,2.6,4.6,"branch"]],
   ramps:[[300,0,366],[1090,0,1156]],rail:[3860,3980,2.2],
   gates:[{s:60,checker:true},{s:1651,split:"01"},{s:3258,split:"02"},
    {s:4084,labelKey:"gateMid"}],
@@ -1401,8 +1404,9 @@ var LEVEL_DEFS=[
    ["line",1220,1580,0],["weave",1600,1760,2.8],
    ["line",1780,2220,0,1.05,9],["weave",2280,2560,3.0],
    ["line",2600,2720,-2.5],["weave",2760,3060,3.2],
-   ["line",3100,3260,2.5],["line",3300,3450,-2],
-   ["line",3520,3640,13.5,1.05,12],["line",3680,3800,-2.5],
+   ["line",2980,3140,-3.5],["line",3100,3260,2.5],
+   ["line",3300,3920,-2.5],["branch",3270,3910,0],
+   ["line",3950,4060,2.5],
    ["line",3875,3970,2.2,1.7,7],["weave",4000,4180,3.0],
    ["line",4210,4320,0,1.05,7]]},
  sections:[[0,"断桥残雪·白堤","BROKEN BRIDGE & BAI CAUSEWAY"],
@@ -1410,7 +1414,8 @@ var LEVEL_DEFS=[
   [1651,"雷峰塔环塔盘旋","LEIFENG PAGODA SPIRAL"],
   [2259,"南屏晚钟·净慈寺","JINGCI TEMPLE"],
   [2607,"柳浪闻莺·三潭印月","THREE POOLS"],
-  [3258,"桥洞下穿·岳王庙","BRIDGE UNDERPASS & YUE FEI TEMPLE"],
+  [3160,"荷塘岔路分叉","LOTUS FORK"],
+  [3258,"荷塘岔路／桥洞主线·岳王庙","LOTUS BRANCH / UNDERPASS MAIN"],
   [3823,"曲院风荷","BREEZE-RUFFLED LOTUS"],
   [4084,"断桥残雪·白堤","BROKEN BRIDGE & BAI CAUSEWAY"]],
  hints:[
@@ -1423,12 +1428,16 @@ var LEVEL_DEFS=[
   [1651,"分段计时 01 · 雷峰塔环塔盘旋 · 转向漂移攒氮气","SPLIT 01 · pagoda spiral · steer to drift-charge boost"],
   [2259,"南屏晚钟 · 净慈寺下坡 · 注意路障","Jingci Temple descent · watch the barrier"],
   [2607,"三潭印月绕岛U形弯 · 道具盒成排成环","Three Pools U-turn · item boxes in ring rows"],
-  [3180,"出绕岛弯 · 前方桥洞下穿岔路","Out of the island bend · underpass fork ahead"],
-  [3258,"分段计时 02 · 靠左走桥洞近道，靠右走主线","SPLIT 02 · keep LEFT for the underpass shortcut, right for the main line"],
-  [3480,"桥洞下穿 · 岳王庙在侧","Bridge underpass · Yue Fei Temple beside the course"],
+  [2960,"出绕岛弯 · 前方大岔路：靠右荷塘岔路，靠左主线","Island bend exit · big fork ahead: RIGHT lotus branch, LEFT main line"],
+  [3160,"荷塘岔路分叉口 · 跟地面箭头靠右进岔路","LOTUS FORK · follow the ground arrows RIGHT into the branch"],
+  [3258,"分段计时 02 · 岔路荷塘低桥／主线桥洞下穿","SPLIT 02 · lotus low bridge on the branch, underpass on the main line"],
+  [3400,"荷塘岔路 · 连续拱桥洞＋柳枝隧道，踩粉色加速带","Lotus branch · arch bridges and willow tunnel, hit the pink boost pads"],
+  [3680,"岔路上有路障 · 平移躲开，金币线在中间","Barrier on the branch · slide aside, coins weave down the middle"],
+  [3880,"岔路出口跳台 · 飞跃汇合回主线","Branch exit jump lip · fly back onto the main line"],
+  [3990,"岔路汇合口 · 跟箭头并回主线","MERGE · follow the arrows back onto the main line"],
   [3823,"曲院风荷连续S弯 · 金色滑轨在左","Quyuan S-bends · gold rail on the left"],
   [4084,"断桥残雪回程 · 冲线","Broken Bridge return · sprint home"]],
- autoStops:[120,600,1240,1780,2320,2720,3450,4030],
+ autoStops:[120,600,1240,1780,2320,2920,3080,3240,3560,4005],
  landmarks:[
   {key:"duanqiao",name:"断桥残雪",cn:"断桥残雪",en:"BROKEN BRIDGE",form:"platform",s:62,side:1,dist:66,wx:-3,wz:-600,faceS:4200,blend:0.5,hl:52,hd:30,zone:104,scale:1.1},
   {key:"sudi",name:"苏堤春晓",cn:"苏堤春晓",en:"SU CAUSEWAY",form:"platform",s:704,side:1,dist:65,wx:586,wz:-284,faceS:460,blend:0.45,hl:50,hd:28,zone:100,scale:0.95},
@@ -1442,15 +1451,15 @@ var LEVEL_DEFS=[
   zh:{docTitle:"超级库珀 · 杭州拉力",
    subtitle:function(a,b){return "🪷 杭州拉力 | 单圈"+a+"公里 ×2圈="+b+"公里 · 8车竞速";},
    subtitleTT:function(a,b){return "🪷 杭州拉力 · 计时赛 | 单圈"+a+"公里 ×2圈="+b+"公里 · 挑战最佳成绩";},
-   menuFoot:"杭州城市拉力 · 江南烟雨青绿 · 封闭环线跑 2 圈（断桥残雪·白堤桥面跳台 → 苏堤六桥加速带 → 花港荷塘水滑道 → 雷峰塔环塔盘旋漂移 → 净慈寺 → 三潭印月绕岛道具环 → 桥洞下穿近道·岳王庙 → 曲院风荷S弯）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
-   creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：断桥 Suicasmo CC0 · 苏堤 DXR CC BY-SA 4.0、跨虹桥石栏 Farm CC BY 3.0 · 花港观鱼 钉钉 CC BY-SA 4.0、锦鲤 Mywood 公有领域 · 雷峰塔 xiquinhosilva CC BY 2.0 · 净慈寺 Yumeto CC BY-SA 4.0 · 三潭印月 Hermann Luyken CC0、猫猫的日记本 CC BY-SA 4.0 · 岳王庙 钉钉 CC BY-SA 4.0 · 曲院风荷 钉钉 CC BY-SA 4.0、石碑 Mywood 公有领域、荷叶 JesseW900 CC BY-SA 4.0。赛道骨架由 Liam 的杭州关第二版初始化整合：无竖直大圆环，断桥苏堤拱桥桥面起伏、雷峰塔环塔盘旋爬升38米、三潭绕岛、桥洞下穿近道岔路。",
-   tunnelMsg:"🪷 桥洞下穿",gateMid:"断桥残雪",tunnelIn:"🪷 桥洞下穿",tunnelOut:"岳王庙 🪷",rallyBanner:"杭州拉力"},
+   menuFoot:"杭州城市拉力 · 江南烟雨青绿 · 封闭环线跑 2 圈（断桥残雪·白堤桥面跳台 → 苏堤六桥加速带 → 花港荷塘水滑道 → 雷峰塔环塔盘旋漂移 → 净慈寺 → 三潭印月绕岛道具环 → 荷塘大岔路830米（靠右分叉·拱桥柳隧·跳台汇合）／桥洞主线·岳王庙 → 曲院风荷S弯）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换 · C 锁定标准镜头",
+   creditsBody:"（Wikimedia Commons 真实照片卡通化立面纹理+凹凸/粗糙度贴图，裁去天空背景后贴满按实物比例重做的三维模型墙体）：断桥 Suicasmo CC0 · 苏堤 DXR CC BY-SA 4.0、跨虹桥石栏 Farm CC BY 3.0 · 花港观鱼 钉钉 CC BY-SA 4.0、锦鲤 Mywood 公有领域 · 雷峰塔 xiquinhosilva CC BY 2.0 · 净慈寺 Yumeto CC BY-SA 4.0 · 三潭印月 Hermann Luyken CC0、猫猫的日记本 CC BY-SA 4.0 · 岳王庙 钉钉 CC BY-SA 4.0 · 曲院风荷 钉钉 CC BY-SA 4.0、石碑 Mywood 公有领域、荷叶 JesseW900 CC BY-SA 4.0。赛道骨架由 Liam 的杭州关第二版初始化整合：无竖直大圆环，断桥苏堤拱桥桥面起伏、雷峰塔环塔盘旋爬升38米、三潭绕岛、荷塘大岔路（830米独立分叉汇合，护栏断口＋地面箭头）。",
+   tunnelMsg:"🪷 桥洞下穿·主线",gateMid:"断桥残雪",tunnelIn:"🪷 桥洞下穿·主线",tunnelOut:"岳王庙 🪷",rallyBanner:"杭州拉力"},
   en:{docTitle:"SUPERDUPER COOPER · Hangzhou Rally",
    subtitle:function(a,b){return "🪷 HANGZHOU RALLY | "+a+" KM × 2 LAPS = "+b+" KM · 8 RACERS";},
    subtitleTT:function(a,b){return "🪷 HANGZHOU RALLY · TIME TRIAL | "+a+" KM × 2 LAPS = "+b+" KM · BEAT YOUR BEST";},
-   menuFoot:"Hangzhou city rally · misty Jiangnan green · closed circuit, 2 laps (Broken Bridge jump → Su Causeway boost pads → Flower Harbor water slide → Leifeng Pagoda spiral drift → Jingci Temple → Three Pools item ring → underpass shortcut & Yue Fei Temple → Quyuan S-bends) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
-   creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Broken Bridge Suicasmo CC0 · Su Causeway DXR CC BY-SA 4.0, Kuahong Bridge rail Farm CC BY 3.0 · Flower Harbor 钉钉 CC BY-SA 4.0, koi Mywood public domain · Leifeng Pagoda xiquinhosilva CC BY 2.0 · Jingci Temple Yumeto CC BY-SA 4.0 · Three Pools Hermann Luyken CC0, 猫猫的日记本 CC BY-SA 4.0 · Yue Fei Temple 钉钉 CC BY-SA 4.0 · Quyuan lotus 钉钉 CC BY-SA 4.0, stele Mywood public domain, lotus leaves JesseW900 CC BY-SA 4.0. Course skeleton initialised by Liam's Hangzhou level v2: no upright spring loop, arch-bridge deck undulation, pagoda spiral climb 38m, island half-ring and an underpass shortcut fork.",
-   tunnelMsg:"🪷 BRIDGE UNDERPASS",gateMid:"BROKEN BRIDGE",tunnelIn:"🪷 BRIDGE UNDERPASS",tunnelOut:"YUE FEI TEMPLE 🪷",rallyBanner:"HANGZHOU RALLY"}}
+   menuFoot:"Hangzhou city rally · misty Jiangnan green · closed circuit, 2 laps (Broken Bridge jump → Su Causeway boost pads → Flower Harbor water slide → Leifeng Pagoda spiral drift → Jingci Temple → Three Pools item ring → 830m lotus fork (keep right, arch bridges, jump merge) / underpass main line & Yue Fei Temple → Quyuan S-bends) · W accelerate · A/D slide · Shift boost · Space jump · auto camera · C locks standard camera",
+   creditsBody:" (Wikimedia Commons photos, cartoonised facade textures with bump/roughness maps, sky and background cropped away, covering true-proportion 3D models): Broken Bridge Suicasmo CC0 · Su Causeway DXR CC BY-SA 4.0, Kuahong Bridge rail Farm CC BY 3.0 · Flower Harbor 钉钉 CC BY-SA 4.0, koi Mywood public domain · Leifeng Pagoda xiquinhosilva CC BY 2.0 · Jingci Temple Yumeto CC BY-SA 4.0 · Three Pools Hermann Luyken CC0, 猫猫的日记本 CC BY-SA 4.0 · Yue Fei Temple 钉钉 CC BY-SA 4.0 · Quyuan lotus 钉钉 CC BY-SA 4.0, stele Mywood public domain, lotus leaves JesseW900 CC BY-SA 4.0. Course skeleton initialised by Liam's Hangzhou level v2: no upright spring loop, arch-bridge deck undulation, pagoda spiral climb 38m, island half-ring and an 830m lotus-pond fork with real diverge/merge openings.",
+   tunnelMsg:"🪷 UNDERPASS · MAIN LINE",gateMid:"BROKEN BRIDGE",tunnelIn:"🪷 UNDERPASS · MAIN LINE",tunnelOut:"YUE FEI TEMPLE 🪷",rallyBanner:"HANGZHOU RALLY"}}
 }
 ,{
  id:"lhasa",scenery:"lhasa",laps:2,startY:20,hasLoop:false,loopOffset:14,loopSeg:0,
@@ -2441,16 +2450,57 @@ function orientOnTrack(obj,s,x,h,yawExtra){
  if(yawExtra)obj.rotateY(yawExtra);
  return f;
 }
-/* Hangzhou bridge-underpass shortcut branch centre offset (metres
-   to the player's left of the main centreline): eases out before
-   the fork, runs parallel under the arch bridge, merges back.
-   Shared by the branch-road ribbon and the player physics. */
+/* Hangzhou LOTUS FORK branch centre offset (metres from the main
+   centreline, negative = player's RIGHT, into the lake): a real
+   diverge/merge road, not a parallel strip. The deck ribbon starts
+   coincident with the main right lane 140m before the fork nose
+   (entry), eases out to 31-41m away with its own S-bends, and
+   merges back through the exit nose to fully merged at exit+120.
+   Shared by the branch ribbon, physics, camera, coins and pads. */
 function shortcutOffAt(sv){
  var sc=LEVEL.gameplay&&LEVEL.gameplay.shortcut;
  if(!sc)return 0;
  function ss(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
- return sc.off*ss(sc.entry-40,sc.entry+100,sv)
-   *(1-ss(sc.exit-140,sc.exit,sv));
+ var base=sc.off*ss(sc.entry-140,sc.entry+180,sv)
+   *(1-ss(sc.exit-240,sc.exit+120,sv));
+ var env=ss(sc.entry+180,sc.entry+340,sv)
+   *(1-ss(sc.exit-360,sc.exit-240,sv));
+ var wig=5*Math.sin((sv-sc.entry)/(sc.exit-sc.entry)*Math.PI*3)*env;
+ return base+(sc.off<0?wig:-wig);
+}
+/* Branch deck height relative to the main road: dives to a low
+   lotus-pond bridge (-6m), crests between arch bridges, dips
+   again, then a jump lip (+1.5m) just before the merge nose. */
+function shortcutHAt(sv){
+ var sc=LEVEL.gameplay&&LEVEL.gameplay.shortcut;
+ if(!sc)return 0;
+ function ss(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
+ return -6*ss(sc.entry+30,sc.entry+300,sv)
+   +3.5*ss(sc.entry+380,sc.entry+560,sv)
+   -2.5*ss(sc.entry+620,sc.entry+730,sv)
+   +6.5*ss(sc.exit-110,sc.exit-55,sv)
+   -1.5*ss(sc.exit-20,sc.exit+40,sv);
+}
+/* Real openings in the main-line right curb/verge/skirt/guardrail
+   where the branch pavement crosses them at the fork and merge.
+   Mike 2026-12-28: the old branch had no visible way in or out
+   because the continuous rail ran straight across it. */
+var FORK_GAPS=(LEVEL.gameplay&&LEVEL.gameplay.shortcut)?{
+ side:-1,ranges:[[LEVEL.gameplay.shortcut.entry-130,
+   LEVEL.gameplay.shortcut.entry+100],
+  [LEVEL.gameplay.shortcut.exit-100,
+   LEVEL.gameplay.shortcut.exit+95]]}:null;
+/* branch deck height under the player right now (0 on main line;
+   during the merge jump P.h already carries the lip height) */
+function playerDeckH(){
+ return (typeof P!=="undefined"&&P&&P.onShortcut&&!P.branchAir)
+   ?shortcutHAt(ws(P.s)):0;
+}
+function inForkGap(sv,side){
+ if(!FORK_GAPS||side!==FORK_GAPS.side)return false;
+ for(var i=0;i<FORK_GAPS.ranges.length;i++)
+   if(sv>=FORK_GAPS.ranges[i][0]&&sv<=FORK_GAPS.ranges[i][1])return true;
+ return false;
 }
 
 /* circuit centroid (for sea/clouds/distant ring) + clearance check so
@@ -2471,7 +2521,7 @@ function trackClearance(x,z){
 /* Ribbon strip following the spline. profile: [[xFn(width,sm),y|yFn(sm),u],...]
    normalMode: "up" (road/verge), "down" (deck underside), "out" (side skirt).
    Rows are densified to 1m through the loop so chords never cut the ring. */
-function buildStrip(profile,mat,vScale,side,step,normalMode){
+function buildStrip(profile,mat,vScale,side,step,normalMode,gapFlag){
  step=(step||2)*(softwareGL?2:1);
  var cols=profile.length,rows=[];
  for(var i=0;i<samples.length;i++){
@@ -2492,7 +2542,13 @@ function buildStrip(profile,mat,vScale,side,step,normalMode){
      posArr.push(pt.x,pt.y,pt.z);normArr.push(nrm.x,nrm.y,nrm.z);uvArr.push(p[2],sm.s/vScale);
    });
    if(r>0){var a=(r-1)*cols,b=r*cols;
-     for(var c=0;c<cols-1;c++){idxArr.push(a+c,b+c,a+c+1,b+c,b+c+1,a+c+1);}}
+     var inGap=false;
+     if(gapFlag&&FORK_GAPS&&side===FORK_GAPS.side){
+       for(var gi=0;gi<FORK_GAPS.ranges.length;gi++)
+         if(rows[r].s>=FORK_GAPS.ranges[gi][0]
+           &&rows[r-1].s<=FORK_GAPS.ranges[gi][1])inGap=true;
+     }
+     if(!inGap)for(var c=0;c<cols-1;c++){idxArr.push(a+c,b+c,a+c+1,b+c,b+c+1,a+c+1);}}
  });
  var g=new THREE.BufferGeometry();
  g.setAttribute("position",new THREE.Float32BufferAttribute(posArr,3));
@@ -2510,16 +2566,16 @@ buildStrip([[X(-0.5),0,0],[X(-0.25),0.015,1.09],[X(0),0.02,2.18],[X(0.25),0.015,
 /* bevelled red/white curb blocks, 0.8m each */
 var curbMat=new THREE.MeshStandardMaterial({map:curbTex,roughness:0.62,side:THREE.DoubleSide});
 [1,-1].forEach(function(sd){
- buildStrip([[X(0.5),0.0,0],[X(0.5,0.20),0.13,0.3],[X(0.5,0.62),0.15,0.75],[X(0.5,0.80),0.02,1]],curbMat,1.6,sd,2,"up");
+ buildStrip([[X(0.5),0.0,0],[X(0.5,0.20),0.13,0.3],[X(0.5,0.62),0.15,0.75],[X(0.5,0.80),0.02,1]],curbMat,1.6,sd,2,"up",true);
  /* grass verge narrows to a lip through the loop */
  buildStrip([[X(0.5,0.80),function(sm){return 0.02*sm.tun-1.5*(1-sm.tun);},0],
    [XV(0.80,1.7),function(sm){return 0.10*sm.tun-1.5*(1-sm.tun);},0.55],
-   [XV(0.80,3.3),function(sm){return -0.30*sm.tun-1.5*(1-sm.tun);},1.25]],grassMat,3,sd,2,"up");
+   [XV(0.80,3.3),function(sm){return -0.30*sm.tun-1.5*(1-sm.tun);},1.25]],grassMat,3,sd,2,"up",true);
 });
 /* side skirt + deck underside: thin band in the loop, deep viaduct elsewhere */
 var skirtMat=new THREE.MeshStandardMaterial({map:skirtTex,roughness:0.88,side:THREE.DoubleSide,color:0xf2f5f7,emissive:0x1c2a30,emissiveIntensity:0.5});
 [1,-1].forEach(function(sd){
- buildStrip([[XV(0.80,3.3),-0.30,0],[XV(0.55,3.0),function(sm){return -sm.skirt;},1]],skirtMat,4,sd,2,"out");
+ buildStrip([[XV(0.80,3.3),-0.30,0],[XV(0.55,3.0),function(sm){return -sm.skirt;},1]],skirtMat,4,sd,2,"out",true);
 });
 var underTex=canvasTex(256,256,function(c,w,h){
  if(LEVEL.scenery==="shanghai"){
@@ -2588,26 +2644,26 @@ var girderMat=new THREE.MeshStandardMaterial({color:0x6d94a4,roughness:0.55,meta
 var edgeBeamMat=new THREE.MeshStandardMaterial({color:LEVEL.theme.edgeBeam,roughness:0.42,metalness:0.45,emissive:LEVEL.theme.edgeBeamEm,emissiveIntensity:0.7,side:THREE.DoubleSide});
 [1,-1].forEach(function(sd){
  buildStrip([[XV(0.55,3.0),function(sm){return -sm.skirt+0.30;},0],
-             [XV(0.62,3.0),function(sm){return -sm.skirt-0.10;},1]],edgeBeamMat,6,sd,2,"out");
+             [XV(0.62,3.0),function(sm){return -sm.skirt-0.10;},1]],edgeBeamMat,6,sd,2,"out",true);
 });
 /* guardrail: two steel bands on posts; sinks away before the loop */
 var railBandMat=new THREE.MeshStandardMaterial({color:0xd7e6ec,roughness:0.32,metalness:0.72,side:THREE.DoubleSide});
 var railTopMat=new THREE.MeshStandardMaterial({map:railTex,roughness:0.4,metalness:0.45,side:THREE.DoubleSide});
 [1,-1].forEach(function(sd){
  buildStrip([[XV(0.80,2.92),function(sm){return (0.54*sm.vs-0.45*(1-sm.vs))*sm.tun-1.3*(1-sm.tun);},0],
-             [XV(0.80,2.92),function(sm){return (0.70*sm.vs-0.45*(1-sm.vs))*sm.tun-1.3*(1-sm.tun);},1]],railBandMat,6,sd,2,"out");
+             [XV(0.80,2.92),function(sm){return (0.70*sm.vs-0.45*(1-sm.vs))*sm.tun-1.3*(1-sm.tun);},1]],railBandMat,6,sd,2,"out",true);
  buildStrip([[XV(0.80,2.92),function(sm){return (0.94*sm.vs-0.45*(1-sm.vs))*sm.tun-1.3*(1-sm.tun);},0],
-             [XV(0.80,2.92),function(sm){return (1.10*sm.vs-0.45*(1-sm.vs))*sm.tun-1.3*(1-sm.tun);},1]],railTopMat,6,sd,2,"out");
+             [XV(0.80,2.92),function(sm){return (1.10*sm.vs-0.45*(1-sm.vs))*sm.tun-1.3*(1-sm.tun);},1]],railTopMat,6,sd,2,"out",true);
 });
 /* continuous orange edge stripes inside the curbs, as in the reference */
 var orangeLineMat=new THREE.MeshStandardMaterial({color:ROAD_THEME.edge==null?0xff6a1a:ROAD_THEME.edge,roughness:0.5,emissive:ROAD_THEME.edgeEm==null?0x8a2c00:ROAD_THEME.edgeEm,emissiveIntensity:1.15,polygonOffset:true,polygonOffsetFactor:-2});
 [1,-1].forEach(function(sd){
- buildStrip([[X(0.5,-0.86),0.030,0],[X(0.5,-0.60),0.030,1]],orangeLineMat,3,sd,3,"up");
+ buildStrip([[X(0.5,-0.86),0.030,0],[X(0.5,-0.60),0.030,1]],orangeLineMat,3,sd,3,"up",true);
 });
 /* worn edge lines at true scale */
 var lineMat=new THREE.MeshStandardMaterial({map:lineTex,roughness:0.55,polygonOffset:true,polygonOffsetFactor:-2});
 [1,-1].forEach(function(sd){
- buildStrip([[X(0.5,-0.42),0.032,0],[X(0.5,-0.29),0.032,1]],lineMat,3,sd,3,"up");
+ buildStrip([[X(0.5,-0.42),0.032,0],[X(0.5,-0.29),0.032,1]],lineMat,3,sd,3,"up",true);
 });
 (function dashes(){
  var geo=new THREE.PlaneGeometry(0.14,2.3);geo.rotateX(-Math.PI/2);
@@ -2772,6 +2828,9 @@ if(LEVEL.scenery==="harbin"){
  posts.forEach(function(s){var f=frameAt(s);
    q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
    [1,-1].forEach(function(side){
+     if(inForkGap(s,side)){ /* opening: park the post underground */
+       m.compose(new V3(0,-60,0),q,one);pinst.setMatrixAt(pi,m);
+       cinst.setMatrixAt(pi,m);pi++;return;}
      var pp=f.pos.clone().addScaledVector(f.R,side*(f.width/2+3.72)).addScaledVector(f.U,0.55);
      m.compose(pp,q,one);pinst.setMatrixAt(pi,m);
      var pc=f.pos.clone().addScaledVector(f.R,side*(f.width/2+3.72)).addScaledVector(f.U,1.14);
@@ -8654,7 +8713,10 @@ function hangzhouWorld(){
      c.fillStyle=bg||"#173a32";c.fillRect(0,0,cw,ch);
      c.strokeStyle="#35c4a0";c.lineWidth=6;c.strokeRect(8,8,cw-16,ch-16);
      c.textAlign="center";c.textBaseline="middle";c.fillStyle="#ffe9a8";
-     c.font="800 72px 'PingFang SC','Microsoft YaHei',sans-serif";
+     var fs=72;
+     c.font="800 "+fs+"px 'PingFang SC','Microsoft YaHei',sans-serif";
+     while(fs>20&&c.measureText(text).width>cw-36){fs-=4;
+       c.font="800 "+fs+"px 'PingFang SC','Microsoft YaHei',sans-serif";}
      c.fillText(text,cw/2,ch/2+4);
    }
    var tex=canvasTex(384,128,draw);
@@ -8939,104 +9001,397 @@ function hangzhouWorld(){
      polygonOffset:true,polygonOffsetFactor:-3}));
    mesh.renderOrder=2;mesh.name="hangzhouWaterSlide";scene.add(mesh);
  })();
- /* ---- bridge-underpass shortcut branch (player-only) ----
-    Branch deck is road surface (not a landmark group); the arch
-    bridge, piers and rails are audited as lm:hangzhouUnderpass. */
+ /* ---- LOTUS FORK branch (player-only, AI stays on main line) ----
+    A real diverge/merge road 830m long (entry s3160 fork nose,
+    exit s3990 merge nose), centre 31-41m to the RIGHT inside the
+    lake, with its own dips/crests (shortcutHAt), S-bends, low
+    lotus-pond bridge deck, four arch-bridge portals, a willow
+    tunnel, pink boost pads and a weaving coin line. The main-line
+    right curb/verge/skirt/guardrail have real gaps at both noses
+    (FORK_GAPS) and the branch pavement is continuous with the
+    main right lane through both openings, with ground arrows,
+    gore chevrons and gantry signs so the way in and out reads
+    at speed. Deck/arrows/gore are road surface (not landmark
+    groups); arches, piers, rails, willows and signs are audited
+    as lm:hangzhouUnderpass against the main corridor. */
  (function shortcutBranch(){
    var sc=LEVEL.gameplay.shortcut;
-   var rows=[];
-   for(var s=sc.entry-60;s<=sc.exit+40;s+=10)rows.push(s);
-   var posArr=[],uvArr=[],idxArr=[];
-   rows.forEach(function(sv,r){
-     var f=frameAt(sv),cx=shortcutOffAt(sv);
-     [-3.7,3.7].forEach(function(off,ci){
-       var pt=f.pos.clone().addScaledVector(f.R,cx+off)
-         .addScaledVector(f.U,0.03);
-       posArr.push(pt.x,pt.y,pt.z);uvArr.push(ci,sv/14);
-     });
-     if(r>0){var a=(r-1)*2;idxArr.push(a,a+2,a+1,a+1,a+2,a+3);}
-   });
-   var g=new THREE.BufferGeometry();
-   g.setAttribute("position",new THREE.Float32BufferAttribute(posArr,3));
-   g.setAttribute("uv",new THREE.Float32BufferAttribute(uvArr,2));
-   g.setIndex(idxArr);g.computeVertexNormals();
-   var deck=new THREE.Mesh(g,new THREE.MeshStandardMaterial({
-     map:wallTex,color:0x9ab8ac,roughness:0.85,
-     emissive:0x16281f,emissiveIntensity:0.55,side:THREE.DoubleSide}));
-   deck.name="hangzhouShortcutDeck";scene.add(deck);
    var grp=new THREE.Group();grp.name="lm:hangzhouUnderpass";scene.add(grp);
-   /* branch piers + low rails */
-   for(var ps=sc.entry+95;ps<sc.exit-150;ps+=42){
-     var pf=frameAt(ps),pcx=shortcutOffAt(ps);
+   function bPoint(sv,off,h){
+     var f=frameAt(sv);
+     return f.pos.clone().addScaledVector(f.R,shortcutOffAt(sv)+off)
+       .addScaledVector(f.U,shortcutHAt(sv)+(h||0));
+   }
+   function ribbon(s0,s1,step,profile,mat,vScale,name){
+     /* profile: [[offFromBranchCentre,hAboveDeck,u],...] */
+     var rows=[];for(var s=s0;s<=s1;s+=step)rows.push(s);
+     if(rows[rows.length-1]<s1)rows.push(s1);
+     var posArr=[],uvArr=[],idxArr=[];
+     rows.forEach(function(sv,r){
+       profile.forEach(function(p){
+         var pt=bPoint(sv,p[0],p[1]);
+         posArr.push(pt.x,pt.y,pt.z);uvArr.push(p[2],sv/vScale);
+       });
+       if(r>0){var a=(r-1)*profile.length,b=r*profile.length;
+         for(var c=0;c<profile.length-1;c++)
+           idxArr.push(a+c,b+c,a+c+1,b+c,b+c+1,a+c+1);}
+     });
+     var g=new THREE.BufferGeometry();
+     g.setAttribute("position",new THREE.Float32BufferAttribute(posArr,3));
+     g.setAttribute("uv",new THREE.Float32BufferAttribute(uvArr,2));
+     g.setIndex(idxArr);g.computeVertexNormals();
+     var mesh=new THREE.Mesh(g,mat);
+     mesh.receiveShadow=true;if(name)mesh.name=name;
+     scene.add(mesh);return mesh;
+   }
+   /* branch deck: deep-teal stone planks, pink edge bands, cream
+      centre dashes -- nothing like the grey main asphalt */
+   var deckTex=canvasTex(256,256,function(c,w,h){
+     c.fillStyle="#1d6e62";c.fillRect(0,0,w,h);
+     grain(c,w,h,"rgba(0,0,0,0)",["#25806e","#17594e","#2c8a76"],1100,0.4);
+     c.fillStyle="rgba(10,40,34,0.55)";
+     for(var y=0;y<h;y+=32)c.fillRect(0,y,w,3);
+     c.fillStyle="#ff8ac2";c.fillRect(0,0,14,h);c.fillRect(w-14,0,14,h);
+     c.fillStyle="#fff3d6";c.fillRect(18,0,5,h);c.fillRect(w-23,0,5,h);
+     c.fillStyle="rgba(255,243,214,0.92)";c.fillRect(w/2-5,18,10,96);
+   });
+   var deckMat=new THREE.MeshStandardMaterial({map:deckTex,roughness:0.72,
+     emissive:0x0d332a,emissiveIntensity:0.55,side:THREE.DoubleSide,
+     polygonOffset:true,polygonOffsetFactor:-1});
+   ribbon(sc.entry-150,sc.exit+130,SW?10:6,
+     [[-5,0.04,0],[-2.5,0.08,0.25],[0,0.10,0.5],[2.5,0.08,0.75],[5,0.04,1]],
+     deckMat,12,"hangzhouShortcutDeck");
+   /* glowing pink edge lines so the branch reads as its own road */
+   var edgeMat=new THREE.MeshBasicMaterial({
+     color:new THREE.Color(0xff8ac2).multiplyScalar(1.35),
+     side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3});
+   [-4.55,4.55].forEach(function(off){
+     ribbon(sc.entry-60,sc.exit+70,SW?12:8,
+       [[off-0.28,0.13,0],[off+0.28,0.13,1]],edgeMat,10);
+   });
+   /* deck underside skirt down toward the pond */
+   var skirtMatB=new THREE.MeshStandardMaterial({color:0x2e5c50,
+     roughness:0.9,emissive:0x12281f,emissiveIntensity:0.5,
+     side:THREE.DoubleSide});
+   [-5,5].forEach(function(off){
+     ribbon(sc.entry+150,sc.exit-170,12,
+       [[off,0.02,0],[off,-2.6,1]],skirtMatB,8);
+   });
+   /* gore islands between the two pavements at fork and merge:
+      chevron wedge filling the widening gap, so the split and
+      the rejoin read as one continuous paved opening */
+   var goreTex=canvasTex(128,128,function(c,w,h){
+     c.fillStyle="#e8e4da";c.fillRect(0,0,w,h);
+     c.fillStyle="#e8382a";
+     for(var i=-2;i<6;i++){c.save();c.translate(i*32,0);c.rotate(0.6);
+       c.fillRect(0,-40,16,220);c.restore();}
+   });
+   goreTex.wrapS=goreTex.wrapT=THREE.RepeatWrapping;
+   function gore(s0,s1){
+     var rows=[];for(var s=s0;s<=s1;s+=8)rows.push(s);
+     var posArr=[],uvArr=[],idxArr=[];
+     rows.forEach(function(sv,r){
+       var f=frameAt(sv),cx=shortcutOffAt(sv);
+       var mainEdge=f.pos.clone().addScaledVector(f.R,-7.6)
+         .addScaledVector(f.U,0.10);
+       var brEdge=bPoint(sv,5.1,0.10);
+       posArr.push(mainEdge.x,mainEdge.y,mainEdge.z,
+         brEdge.x,brEdge.y,brEdge.z);
+       uvArr.push(0,sv/9,1,sv/9);
+       if(r>0){var a=(r-1)*2;idxArr.push(a,a+2,a+1,a+1,a+2,a+3);}
+     });
+     var g=new THREE.BufferGeometry();
+     g.setAttribute("position",new THREE.Float32BufferAttribute(posArr,3));
+     g.setAttribute("uv",new THREE.Float32BufferAttribute(uvArr,2));
+     g.setIndex(idxArr);g.computeVertexNormals();
+     var mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({
+       map:goreTex,roughness:0.8,emissive:0x3a2018,emissiveIntensity:0.45,
+       side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));
+     mesh.name="hangzhouForkGore";scene.add(mesh);
+   }
+   gore(sc.entry+10,sc.entry+250);
+   gore(sc.exit-250,sc.exit-10);
+   /* ground arrows: fork approach bends right, branch arrows run
+      down the deck, merge arrows bend back left to the main line */
+   var arrowTex=canvasTex(128,192,function(c,w,h){
+     c.clearRect(0,0,w,h);
+     c.fillStyle="#ffe45e";c.strokeStyle="rgba(90,50,0,0.85)";c.lineWidth=5;
+     for(var i=0;i<3;i++){
+       var y=18+i*56;
+       c.beginPath();
+       c.moveTo(14,y+34);c.lineTo(w/2,y);c.lineTo(w-14,y+34);
+       c.lineTo(w-14,y+52);c.lineTo(w/2,y+18);c.lineTo(14,y+52);
+       c.closePath();c.fill();c.stroke();
+     }
+   });
+   var arrowMat=new THREE.MeshBasicMaterial({map:arrowTex,transparent:true,
+     depthWrite:false,side:THREE.DoubleSide,
+     polygonOffset:true,polygonOffsetFactor:-4});
+   function arrow(sv,x,h,yaw,sc2){
+     var geo=new THREE.PlaneGeometry(4.6*(sc2||1),7.2*(sc2||1));
+     geo.rotateX(-Math.PI/2);geo.rotateY(Math.PI);
+     var mesh=new THREE.Mesh(geo,arrowMat);
+     var f=frameAt(sv);
+     mesh.position.copy(f.pos).addScaledVector(f.R,x)
+       .addScaledVector(f.U,h);
+     mesh.quaternion.setFromRotationMatrix(
+       new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
+     mesh.rotateY(yaw||0);
+     mesh.renderOrder=3;mesh.name="hangzhouForkArrow";scene.add(mesh);
+   }
+   /* fork approach on the main right lane, bending right */
+   arrow(sc.entry-215,-3.6,0.14,-0.30,1.15);
+   arrow(sc.entry-150,-3.9,0.14,-0.42,1.25);
+   arrow(sc.entry-85,-4.4,0.14,-0.50,1.35);
+   arrow(sc.entry-25,-5.6,0.16,-0.45,1.3);
+   /* down the branch deck */
+   [sc.entry+90,sc.entry+210,sc.entry+430,sc.entry+650].forEach(function(sv){
+     arrow(sv,shortcutOffAt(sv),shortcutHAt(sv)+0.16,-0.06,1.1);
+   });
+   /* merge approach on the branch, bending back left */
+   arrow(sc.exit-215,shortcutOffAt(sc.exit-215),
+     shortcutHAt(sc.exit-215)+0.16,0.30,1.2);
+   arrow(sc.exit-140,shortcutOffAt(sc.exit-140),
+     shortcutHAt(sc.exit-140)+0.16,0.42,1.3);
+   arrow(sc.exit-70,shortcutOffAt(sc.exit-70),
+     shortcutHAt(sc.exit-70)+0.16,0.45,1.3);
+   arrow(sc.exit+5,shortcutOffAt(sc.exit+5),
+     shortcutHAt(sc.exit+5)+0.16,0.35,1.25);
+   arrow(sc.exit+150,-3.6,0.14,0,1.1);
+   /* chevron boards standing on both gore islands */
+   var chevTex=canvasTex(192,96,function(c,w,h){
+     c.fillStyle="#173a32";c.fillRect(0,0,w,h);
+     c.strokeStyle="#ffe45e";c.lineWidth=13;c.lineCap="round";
+     for(var i=0;i<3;i++){
+       var x=34+i*52;
+       c.beginPath();c.moveTo(x,18);c.lineTo(x+30,h/2);c.lineTo(x,h-18);
+       c.stroke();
+     }
+   });
+   function chevron(sv,flip){
+     var f=frameAt(sv),cx=shortcutOffAt(sv);
+     var gx=(-7.6+cx+5.1)/2;
+     var board=new THREE.Mesh(new THREE.BoxGeometry(5.2,2.2,0.35),
+       new THREE.MeshStandardMaterial({map:chevTex,roughness:0.5,
+         emissive:0xffffff,emissiveMap:chevTex,emissiveIntensity:0.75}));
+     board.position.copy(f.pos).addScaledVector(f.R,gx)
+       .addScaledVector(f.U,shortcutHAt(sv)*0.5+1.7);
+     board.quaternion.setFromRotationMatrix(
+       new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
+     board.rotateY(flip?Math.PI+0.5:Math.PI-0.5);
+     grp.add(board);
+     var post=new THREE.Mesh(_unitBox,M.wood);
+     post.scale.set(0.35,2.4,0.35);
+     post.position.copy(board.position);post.position.y-=1.6;
+     grp.add(post);
+   }
+   chevron(sc.entry+75,false);chevron(sc.entry+160,false);
+   chevron(sc.exit-160,true);chevron(sc.exit-75,true);
+   /* piers + crossbeams carrying the low bridge over the pond */
+   for(var ps=sc.entry+200;ps<sc.exit-260;ps+=46){
+     var pf=frameAt(ps),pc=bPoint(ps,0,0);
      var pier=new THREE.Mesh(_unitBox,M.stone);
-     pier.scale.set(3.2,pf.pos.y-1,4.2);
-     pier.position.copy(pf.pos).addScaledVector(pf.R,pcx);
-     pier.position.y=(pf.pos.y-1)/2;
+     pier.scale.set(3.4,Math.max(4,pc.y-1),4.4);
+     pier.position.set(pc.x,(pc.y-1)/2,pc.z);
      pier.rotation.y=Math.atan2(pf.F.x,pf.F.z);
      grp.add(pier);
+     var beam=new THREE.Mesh(_unitBox,M.stoneDark);
+     beam.scale.set(11.4,1.1,2.2);
+     beam.position.copy(pc);beam.position.y-=1.15;
+     beam.quaternion.setFromRotationMatrix(
+       new THREE.Matrix4().makeBasis(pf.R,pf.U,pf.F));
+     grp.add(beam);
    }
-   for(var rs=sc.entry+100;rs<sc.exit-155;rs+=9){
-     var rf=frameAt(rs),rcx=shortcutOffAt(rs);
+   /* low stone rails along both branch edges (open at the noses) */
+   for(var rs=sc.entry+130;rs<sc.exit-190;rs+=9){
+     var rf=frameAt(rs);
      [1,-1].forEach(function(sd){
        var rail=new THREE.Mesh(_unitBox,M.sudirail);
-       rail.scale.set(0.5,1.0,9.2);
-       rail.position.copy(rf.pos).addScaledVector(rf.R,rcx+sd*4.15)
-         .addScaledVector(rf.U,0.52);
+       rail.scale.set(0.5,0.95,9.2);
+       rail.position.copy(bPoint(rs,sd*5.2,0.52));
        rail.quaternion.setFromRotationMatrix(
          new THREE.Matrix4().makeBasis(rf.R,rf.U,rf.F));
        grp.add(rail);
      });
    }
-   /* arch bridge crossing over main line + branch at s3560 */
-   var bf=frameAt(3560);
-   var deckB=new THREE.Mesh(_unitBox,M.sudirail);
-   deckB.scale.set(52,2.6,15);
-   deckB.position.copy(bf.pos).addScaledVector(bf.R,5)
-     .addScaledVector(bf.U,12.6);
-   deckB.quaternion.setFromRotationMatrix(
-     new THREE.Matrix4().makeBasis(bf.R,bf.U,bf.F));
-   grp.add(deckB);
-   var roofB=new THREE.Mesh(_prismGeo,M.roof);
-   roofB.scale.set(54,4.5,17);
-   roofB.position.copy(bf.pos).addScaledVector(bf.R,5)
-     .addScaledVector(bf.U,13.9);
-   roofB.quaternion.copy(deckB.quaternion);grp.add(roofB);
-   [27,-17].forEach(function(off){
-     var pier2=new THREE.Mesh(_unitBox,M.stone);
-     pier2.scale.set(4.5,bf.pos.y+11,12);
-     pier2.position.copy(bf.pos).addScaledVector(bf.R,off);
-     pier2.position.y=(bf.pos.y+11)/2-1;
-     pier2.quaternion.copy(deckB.quaternion);
-     grp.add(pier2);
-   });
-   [[0,12.5,1.2],[15,5.5,1.1]].forEach(function(cfg){
-     var off=cfg[0];
-     var arch=new THREE.Mesh(new THREE.TorusGeometry(cfg[1],cfg[2],8,22,Math.PI),
-       M.duanqiao);
-     arch.position.copy(bf.pos).addScaledVector(bf.R,off);
-     arch.position.y=bf.pos.y+0.4;
-     arch.quaternion.setFromRotationMatrix(
-       new THREE.Matrix4().makeBasis(bf.R,bf.U,bf.F));
+   /* arch-bridge portals over the branch + one over the main line */
+   function archOver(sv,centreOff,deckH,signText,signBg){
+     var f=frameAt(sv);
+     var cx=(centreOff==null?shortcutOffAt(sv):centreOff);
+     var baseH=(centreOff==null?shortcutHAt(sv):0);
+     function at(off,h,along){
+       return f.pos.clone().addScaledVector(f.R,cx+off)
+         .addScaledVector(f.U,baseH+h)
+         .addScaledVector(f.F,along||0);
+     }
+     var quat=new THREE.Quaternion().setFromRotationMatrix(
+       new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
+     var deckB=new THREE.Mesh(_unitBox,M.sudirail);
+     deckB.scale.set(27,2.4,12);deckB.position.copy(at(0,deckH,0));
+     deckB.quaternion.copy(quat);grp.add(deckB);
+     var roofB=new THREE.Mesh(_prismGeo,M.roof);
+     roofB.scale.set(29,4.2,14);roofB.position.copy(at(0,deckH+1.2,0));
+     roofB.quaternion.copy(quat);grp.add(roofB);
+     [-11,11].forEach(function(off){
+       var pier2=new THREE.Mesh(_unitBox,M.stone);
+       var topY=at(off,deckH,0).y;
+       pier2.scale.set(4.2,topY,11);
+       pier2.position.copy(at(off,0,0));pier2.position.y=topY/2-0.5;
+       pier2.quaternion.copy(quat);grp.add(pier2);
+     });
+     var archR=(centreOff==null?8.6:12.2);
+     var arch=new THREE.Mesh(
+       new THREE.TorusGeometry(archR,1.15,8,24,Math.PI),M.duanqiao);
+     arch.position.copy(at(0,0.3,0));arch.quaternion.copy(quat);
      grp.add(arch);
-   });
-   var sign=nameSign(grp,LANG==="en"?"UNDERPASS SHORTCUT":"桥洞近道",
-     0,0,0,30);
-   sign.position.copy(bf.pos).addScaledVector(bf.R,5)
-     .addScaledVector(bf.U,13.4).addScaledVector(bf.F,-8.2);
-   sign.quaternion.copy(deckB.quaternion);
-   /* fork sign before the entry */
-   var ff=frameAt(sc.entry-46);
-   var post=new THREE.Mesh(_unitBox,M.wood);
-   post.scale.set(0.5,12,0.5);
-   post.position.copy(ff.pos).addScaledVector(ff.R,11.5);
-   post.position.y=ff.pos.y+6;grp.add(post);
-   var fork=nameSign(grp,LANG==="en"?"◀ SHORTCUT · MAIN ▶":"◀ 近道 · 主线 ▶",
-     0,0,0,26,"#4a2a08");
-   fork.position.copy(ff.pos).addScaledVector(ff.R,11.5)
-     .addScaledVector(ff.U,12.8);
-   fork.quaternion.setFromRotationMatrix(
-     new THREE.Matrix4().makeBasis(ff.R,ff.U,ff.F));
-   fork.rotateY(Math.PI);
+     if(signText){
+       var sign=nameSign(grp,signText,0,0,0,26,signBg);
+       sign.position.copy(at(0,deckH+0.2,-6.4));
+       sign.quaternion.copy(quat);sign.rotateY(Math.PI);
+     }
+   }
+   archOver(sc.entry+240,null,11,
+     LANG==="en"?"LOTUS BRANCH":"荷塘岔路","#4a2a08");
+   archOver(sc.entry+420,null,11,null);
+   archOver(sc.entry+600,null,11,null);
+   archOver(sc.exit-150,null,11.5,
+     LANG==="en"?"MERGE AHEAD":"前方汇合","#4a2a08");
+   archOver(3560,0,12.4,
+     LANG==="en"?"UNDERPASS · MAIN":"桥洞下穿·主线");
+   /* entry gantry over the main line: which way is which */
+   (function gantry(){
+     var sv=sc.entry-175,f=frameAt(sv);
+     var quat=new THREE.Quaternion().setFromRotationMatrix(
+       new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
+     [-12.4,12.4].forEach(function(off){
+       var post=new THREE.Mesh(_unitBox,M.roofRed);
+       post.scale.set(1.15,16.5,1.15);
+       post.position.copy(f.pos).addScaledVector(f.R,off);
+       post.position.y=f.pos.y+7.7;post.quaternion.copy(quat);
+       grp.add(post);
+       var orb=new THREE.Mesh(new THREE.SphereGeometry(0.95,10,8),
+         M.lantern);
+       orb.scale.y=0.86;
+       orb.position.copy(f.pos).addScaledVector(f.R,off)
+         .addScaledVector(f.U,16.4);
+       grp.add(orb);
+     });
+     var sign=nameSign(grp,
+       LANG==="en"?"◀ MAIN · LOTUS BRANCH ▶":"◀ 主线 · 荷塘岔路 ▶",
+       0,0,0,30,"#4a2a08");
+     sign.position.copy(f.pos).addScaledVector(f.U,13.4);
+     sign.quaternion.copy(quat);sign.rotateY(Math.PI);
+     var roofG=new THREE.Mesh(_prismGeo,M.roof);
+     roofG.scale.set(30,2.6,3.6);
+     roofG.position.copy(f.pos).addScaledVector(f.U,18.7);
+     roofG.quaternion.copy(quat);grp.add(roofG);
+   })();
+   /* willow tunnel: trunks in the pond, canopies drooping over
+      both deck edges, centre and camera path kept clear */
+   (function willowTunnel(){
+     var spots=[];
+     for(var s=sc.entry+170;s<sc.exit-150;s+=SW?52:34){
+       [1,-1].forEach(function(sd){
+         if(rnd()<0.18)return;
+         spots.push({s:s+rr(-6,6),sd:sd});
+       });
+     }
+     var trunkGeo=new THREE.CylinderGeometry(0.26,0.44,1,7);
+     trunkGeo.translate(0,0.5,0);
+     var trunks=new THREE.InstancedMesh(trunkGeo,
+       lmStd(0x5a4632,1),spots.length);
+     var canopyGeo=new THREE.SphereGeometry(1,11,8);
+     var canopies=new THREE.InstancedMesh(canopyGeo,
+       new THREE.MeshStandardMaterial({roughness:1,flatShading:true,
+         color:0xffffff,emissive:0x1c3a22,emissiveIntensity:0.5}),
+       spots.length*2);
+     var m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),
+         e4=new THREE.Euler(),col=new THREE.Color();
+     var greens=[0x4da653,0x57b84e,0x3d8a4e,0x7ab84e];
+     spots.forEach(function(sp,i){
+       var deckPt=bPoint(sp.s,sp.sd*8.8,0);
+       var trunkH=deckPt.y+5.2;
+       e4.set(rr(-0.05,0.05),rr(0,6.28),rr(-0.05,0.05));
+       q4.setFromEuler(e4);
+       m4.compose(new V3(deckPt.x,0.4,deckPt.z),q4,
+         new V3(1.5,trunkH,1.5));
+       trunks.setMatrixAt(i,m4);
+       var c1=bPoint(sp.s,sp.sd*8.4,9.9);
+       m4.compose(c1,q4,new V3(5.4,3.5,5.4));
+       canopies.setMatrixAt(i*2,m4);
+       canopies.setColorAt(i*2,col.setHex(greens[i%4]));
+       var c2=bPoint(sp.s,sp.sd*6.9,8.7);
+       m4.compose(c2,q4,new V3(3.7,2.7,3.7));
+       canopies.setMatrixAt(i*2+1,m4);
+       canopies.setColorAt(i*2+1,col.setHex(greens[(i+1)%4]));
+     });
+     trunks.frustumCulled=false;canopies.frustumCulled=false;
+     grp.add(trunks);grp.add(canopies);
+   })();
+   /* lotus pond water + leaves + buds under and beside the deck */
+   (function branchPond(){
+     var rows=[];
+     for(var s=sc.entry+110;s<=sc.exit-130;s+=12)rows.push(s);
+     var posArr=[],uvArr=[],idxArr=[];
+     rows.forEach(function(sv,r){
+       var f=frameAt(sv),cx=shortcutOffAt(sv);
+       [-25,25].forEach(function(off,ci){
+         var pt=f.pos.clone().addScaledVector(f.R,cx+off);
+         posArr.push(pt.x,1.15,pt.z);uvArr.push(ci,sv/18);
+       });
+       if(r>0){var a=(r-1)*2;idxArr.push(a,a+2,a+1,a+1,a+2,a+3);}
+     });
+     var g=new THREE.BufferGeometry();
+     g.setAttribute("position",new THREE.Float32BufferAttribute(posArr,3));
+     g.setAttribute("uv",new THREE.Float32BufferAttribute(uvArr,2));
+     g.setIndex(idxArr);g.computeVertexNormals();
+     var water=new THREE.Mesh(g,new THREE.MeshStandardMaterial({
+       color:0x2a8a7a,roughness:0.16,metalness:0.25,
+       emissive:0x0d3a34,emissiveIntensity:0.65,
+       transparent:true,opacity:0.95,side:THREE.DoubleSide}));
+     water.name="hangzhouBranchPond";scene.add(water);
+     var leaves=[],buds=[];
+     var nL=SW?70:150;
+     for(var i=0;i<nL;i++){
+       var sv=rr(sc.entry+130,sc.exit-150);
+       var sd=rnd()<0.5?1:-1;
+       var off=sd*rr(7.5,22);
+       var f2=frameAt(sv);
+       var pt2=f2.pos.clone()
+         .addScaledVector(f2.R,shortcutOffAt(sv)+off);
+       leaves.push({x:pt2.x,z:pt2.z,s:rr(1.6,3.1)});
+       if(rnd()<0.42)buds.push({x:pt2.x+rr(-2,2),z:pt2.z+rr(-2,2)});
+     }
+     var leafInst=new THREE.InstancedMesh(
+       new THREE.CylinderGeometry(1,1,0.22,10),M.lotusLeaf,leaves.length);
+     var m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler();
+     leaves.forEach(function(lf,i){
+       e4.set(rr(-0.08,0.08),rr(0,6.28),rr(-0.08,0.08));q4.setFromEuler(e4);
+       m4.compose(new V3(lf.x,1.35,lf.z),q4,new V3(lf.s,1,lf.s));
+       leafInst.setMatrixAt(i,m4);
+     });
+     leafInst.frustumCulled=false;grp.add(leafInst);
+     var budInst=new THREE.InstancedMesh(
+       new THREE.SphereGeometry(0.85,9,7),M.lotusPink,buds.length);
+     buds.forEach(function(bd,i){
+       m4.compose(new V3(bd.x,2.7,bd.z),new THREE.Quaternion(),
+         new V3(1,1.35,1));
+       budInst.setMatrixAt(i,m4);
+     });
+     budInst.frustumCulled=false;grp.add(budInst);
+   })();
+   /* pink/gold lanterns along the branch rails */
+   for(var ls=sc.entry+190;ls<sc.exit-200;ls+=56){
+     var sd2=(Math.floor(ls/56)%2)?1:-1;
+     var lp=bPoint(ls,sd2*5.7,0);
+     var post2=new THREE.Mesh(_unitBox,M.dark);
+     post2.scale.set(0.22,3.4,0.22);
+     post2.position.copy(lp);post2.position.y+=1.7;grp.add(post2);
+     var orb2=new THREE.Mesh(new THREE.SphereGeometry(0.72,10,8),
+       sd2>0?M.lotusPink:M.lampGlow);
+     orb2.scale.y=0.86;orb2.position.copy(lp);orb2.position.y+=3.7;
+     grp.add(orb2);
+   }
  })();
  /* ---- lotus ponds beside the slide / island / quyuan ---- */
  (function lotusPonds(){
@@ -9047,6 +9402,7 @@ function hangzhouWorld(){
        var f=frameAt(s);
        [1,-1].forEach(function(sd){
          if(rnd()<0.35)return;
+         if(inForkGap(s,sd))return; /* fork/merge opening stays clear */
          var dist=rr(15,30);
          var x=f.pos.x+f.R.x*sd*dist,z=f.pos.z+f.R.z*sd*dist;
          if(trackClearance(x,z)<13.5||lmZoneBlocked(x,z,-18))return;
@@ -9103,10 +9459,10 @@ function hangzhouWorld(){
  /* willow banks along the causeways (clear of the corridor) */
  for(var ws2=30;ws2<TRACK_LEN-16;ws2+=30){
    if(ws2>SPIRAL0-30&&ws2<SPIRAL1+30)continue;
-   if(ws2>3260&&ws2<3800)continue; /* shortcut fork stays open */
    var wf=frameAt(ws2);
    [1,-1].forEach(function(sd){
      if(rnd()<0.42)return;
+     if(sd===-1&&ws2>3050&&ws2<4120)return; /* lotus fork + openings */
      var dist=rr(16,24);
      var wx=wf.pos.x+wf.R.x*sd*dist,wz=wf.pos.z+wf.R.z*sd*dist;
      if(trackClearance(wx,wz)<14.5||lmZoneBlocked(wx,wz,-24))return;
@@ -9118,6 +9474,7 @@ function hangzhouWorld(){
    if(ls>SPIRAL0-30&&ls<SPIRAL1+30)continue;
    var lf=frameAt(ls);
    [1,-1].forEach(function(side){
+     if(inForkGap(ls,side))return;
      var lx=lf.pos.x+lf.R.x*side*(lf.width/2+3.6);
      var lz=lf.pos.z+lf.R.z*side*(lf.width/2+3.6);
      pool("cyl",lx,lf.pos.y+2.0,lz,0.14,4.0,0.14,0,0x3a4a44);
@@ -11577,6 +11934,7 @@ if(LEVEL.scenery==="tianjin")(function tianjinLandmarks(){
    if(nearLoop(s))continue;
    var f=frameAt(s);
    [1,-1].forEach(function(side){
+     if(inForkGap(s,side))return;
      if(Math.random()<(hzVeg?0.30:(lsVeg?0.16:0.62))*DENS&&!hbVeg&&(!xaVeg||(xaOpen(s)&&Math.random()<0.35))){
        var p=f.pos.clone().addScaledVector(f.R,side*(f.width/2+(hzVeg?rand(3.6,4.8):rand(2.2,3.2)))).addScaledVector(f.U,0.05);
        treeSpots.push({x:p.x,y:p.y,z:p.z,s:rand(0.55,1.05),track:true});
@@ -11793,8 +12151,12 @@ var birds=[];
 })();
 
 /* ================= course features ================= */
-var boostPads=LEVEL.features.boost.map(function(p){return {s:p[0],x:p[1]};});
-var barriers=LEVEL.features.barriers.map(function(b){return {s:b[0],x:b[1],w:b[2]};});
+var boostPads=LEVEL.features.boost.map(function(p){
+ return {s:p[0],branch:p[2]==="branch",
+   x:p[2]==="branch"?shortcutOffAt(p[0])+p[1]:p[1]};});
+var barriers=LEVEL.features.barriers.map(function(b){
+ return {s:b[0],w:b[2],branch:b[3]==="branch",
+   x:b[3]==="branch"?shortcutOffAt(b[0])+b[1]:b[1]};});
 var ramps=LEVEL.features.ramps.map(function(r){return {s:r[0],x:r[1],w:8.5,ringS:r[2],ringH:8.6};});
 var RAIL={s0:LEVEL.features.rail[0],s1:LEVEL.features.rail[1],x:LEVEL.features.rail[2]};
 var gates=LEVEL.features.gates.map(function(gt){
@@ -11805,9 +12167,12 @@ var gates=LEVEL.features.gates.map(function(gt){
 
 boostPads.forEach(function(p){
  var mesh=new THREE.Mesh(new THREE.PlaneGeometry(5.4,10),
-   new THREE.MeshBasicMaterial({map:boostTex,color:new THREE.Color(0xffffff).multiplyScalar(1.45),transparent:true,opacity:0.96,side:THREE.DoubleSide}));
+   new THREE.MeshBasicMaterial({map:boostTex,
+     color:new THREE.Color(p.branch?0xffb0d8:0xffffff).multiplyScalar(1.45),
+     transparent:true,opacity:0.96,side:THREE.DoubleSide}));
  mesh.geometry.rotateX(Math.PI/2);
- orientOnTrack(mesh,p.s,p.x,0.09);scene.add(mesh);p.mesh=mesh;
+ orientOnTrack(mesh,p.s,p.x,(p.branch?shortcutHAt(p.s):0)+0.14);
+ scene.add(mesh);p.mesh=mesh;
 });
 barriers.forEach(function(b){
  var g=new THREE.Group();
@@ -11820,7 +12185,8 @@ barriers.forEach(function(b){
  var lampMat=new THREE.MeshStandardMaterial({color:0xff2222,emissive:0xff2222,emissiveIntensity:1.7});
  [-1,0,1].forEach(function(sd){var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.15,8,8),lampMat);
    lamp.position.set(sd*b.w/3,1.68,0);g.add(lamp);});
- orientOnTrack(g,b.s,b.x,0);scene.add(g);b.hitCooldown=0;
+ orientOnTrack(g,b.s,b.x,b.branch?shortcutHAt(b.s)+0.1:0);
+ scene.add(g);b.hitCooldown=0;
 });
 ramps.forEach(function(r){
  var shape=new THREE.Shape();
@@ -12108,6 +12474,13 @@ var coins=[];
    else if(run[0]==="weave")weave(run[1],run[2],run[3]);
    else if(run[0]==="arc")arc(run[1],run[2],run[3],run[4]);
    else if(run[0]==="loop")line(LOOP_START+14,LOOP_END-14,0,1.25,8);
+   else if(run[0]==="branch"){
+     /* weaving coin line down the lotus branch deck */
+     for(var bs=run[1];bs<=run[2];bs+=7)
+       coins.push({s:bs,x:shortcutOffAt(bs)
+         +Math.sin((bs-run[1])/52)*2.0,
+         h:shortcutHAt(bs)+1.05,taken:false});
+   }
  });
 })();
 var coinInst;
@@ -12621,7 +12994,7 @@ function resetPlayer(){
    statMaxVx:0,statMaxYaw:0,statMinY:999,isPlayer:true,name:"1号 你",nameEn:"You",color:0xe8262d,
    finishTime:null,lap:1,steerVis:0,slot:PLAYER_SLOT,
    item:null,itemCd:0,shieldT:0,mushT:0,magnetT:0,spinT:0,spinA:0,crashT:0,
-   onShortcut:false,driftCharge:0};
+   onShortcut:false,branchAir:false,driftCharge:0};
  var g=GRID[PLAYER_SLOT];
  P.s=START_S+g.d;P.x=g.x;P.checkpoint=P.s;
 }
@@ -12663,6 +13036,15 @@ function logEvent(type){gameEvents.push({type:type,s:Math.round(P.s),t:+P.time.t
   v:Math.round(P.v),h:+P.h.toFixed(1),x:+P.x.toFixed(1)});renderAutoLog();}
 function autoTargetX(){
  var tx=0,ps=ws(P.s),prog=P.s-START_S,urgent=false;
+ if(P.onShortcut){
+   /* ride the branch centre, dodge the branch barrier */
+   tx=shortcutOffAt(ps);
+   barriers.forEach(function(b){
+     if(b.branch){var d=wrapDiff(b.s-ps);
+       if(d>4&&d<150)tx=shortcutOffAt(ps)-2.9;}
+   });
+   return tx;
+ }
  ramps.forEach(function(r){var d=wrapDiff(r.s-ps);if(d>-20&&d<140){tx=r.x;urgent=true;}});
  if(ps>RAIL.s0-180&&ps<RAIL.s1){tx=RAIL.x;urgent=true;}
  barriers.forEach(function(b,bi){
@@ -12670,12 +13052,18 @@ function autoTargetX(){
    if(d>4&&d<150){tx=(bi===0&&prog<LAP_LEN)?b.x:(b.x>=0?-3.7:3.7);urgent=true;}
  });
  if(ps>TUN0-160&&ps<TUN1)tx=Math.sin((ps-TUN0)/46)*2.6; /* tunnel guide coins */
- /* Hangzhou shortcut verification: ?shortcut=1 makes the autopilot
-    take the underpass branch (default autopilot stays main line) */
+ /* Hangzhou fork verification: ?shortcut=1 makes the autopilot
+    take the lotus branch to the RIGHT (default stays main line) */
  if(LEVEL.gameplay&&LEVEL.gameplay.shortcut
     &&(/[?&]shortcut=1/.test(location.search)||window.__shortcutAuto)
-    &&ps>LEVEL.gameplay.shortcut.entry-220
-    &&ps<LEVEL.gameplay.shortcut.entry+10){tx=4.2;urgent=true;}
+    &&ps>LEVEL.gameplay.shortcut.entry-280
+    &&ps<LEVEL.gameplay.shortcut.entry+40){tx=-4.4;urgent=true;}
+ /* default autopilot stays on the main line through the fork
+    (the right-lane coin guide would otherwise pull it in) */
+ if(LEVEL.gameplay&&LEVEL.gameplay.shortcut
+    &&!(/[?&]shortcut=1/.test(location.search)||window.__shortcutAuto)
+    &&ps>LEVEL.gameplay.shortcut.entry-320
+    &&ps<LEVEL.gameplay.shortcut.entry+90){tx=3.6;urgent=true;}
  if(!urgent&&MODE==="race"&&!P.item&&typeof itemBoxes!=="undefined"){
    for(var ib=0;ib<itemBoxes.length;ib++){var ibox=itemBoxes[ib];
      if(!ibox.active)continue;
@@ -12951,6 +13339,16 @@ function directorDesired(dt){
  });
  if((P.airborne&&P.h>1.8)||rampNear)
    return camShot("jump",2,{tau:0.30,pri:85});
+ /* Hangzhou lotus fork: hold the far shot through the diverge,
+    the whole branch and the merge so the opening, the separate
+    deck and the rejoin all read; boost/lm near shots cropped
+    the fork out (Mike 2026-12-28). */
+ var scD=LEVEL.gameplay&&LEVEL.gameplay.shortcut;
+ if(scD&&pw>scD.entry-280&&pw<scD.exit+180
+    &&(P.onShortcut||pw<scD.entry+180||pw>scD.exit-260))
+   return camShot("fork",2,{tau:0.34,pri:84,
+     side:P.onShortcut?0:2.2,
+     lookSide:P.onShortcut?0:(pw<scD.entry+180?-6:5)});
  if(pw>TUN0-70&&pw<TUN1)return camShot("tunnel",0,{tau:0.30,pri:80});
  /* Xi'an: end the gate-tunnel exit reveal early so the landmark
     glance can pick up Huaqing / the Terracotta Army on approach
@@ -13436,7 +13834,7 @@ function finishRun(){
  setTimeout(function(){if(state==="finished")$("resultCard").classList.add("on");},1100);
 }
 function respawn(){
- P.s=P.checkpoint;P.x=0;P.vx=0;P.v=42;P.h=0;P.vh=0;P.airborne=false;P.onRail=false;P.flip=0;P.flipping=false;P.onShortcut=false;
+ P.s=P.checkpoint;P.x=0;P.vx=0;P.v=42;P.h=0;P.vh=0;P.airborne=false;P.onRail=false;P.flip=0;P.flipping=false;P.onShortcut=false;P.branchAir=false;
  flashEl.style.transition="none";flashEl.style.opacity=0.85;
  requestAnimationFrame(function(){flashEl.style.transition="opacity .45s";flashEl.style.opacity=0;});
  logEvent("respawn");bigMessage(T("backOnTrack"),"#aef7ff");
@@ -13760,7 +14158,8 @@ function placeGhost(){
  var f=frameAt(gs);
  ghostGroup.visible=true;
  ghostGroup.position.copy(f.pos).addScaledVector(f.R,smp[2])
-   .addScaledVector(f.U,smp[3]+rampSurfaceH(gs,smp[2])+0.04);
+   .addScaledVector(f.U,smp[3]+rampSurfaceH(gs,smp[2])
+     +(Math.abs(smp[2])>12?shortcutHAt(ws(gs)):0)+0.04);
  ghostGroup.quaternion.setFromRotationMatrix(
    new THREE.Matrix4().makeBasis(f.R,f.U,f.F));
 }
@@ -13810,7 +14209,7 @@ function stepPhysics(dt){
  /* --- rail --- */
  var wasRail=P.onRail;
  var pws=ws(P.s);
- if(!P.onRail&&pws>=RAIL.s0-6&&pws<=RAIL.s1&&Math.abs(P.x-RAIL.x)<2.7&&P.h<2.2){
+ if(!P.onRail&&!P.onShortcut&&pws>=RAIL.s0-6&&pws<=RAIL.s1&&Math.abs(P.x-RAIL.x)<2.7&&P.h<2.2){
    P.onRail=true;logEvent("railOn");bigMessage(T("railBoost"),"#ffd23e");AudioSys.boostPad();
  }
  if(P.onRail){
@@ -13860,16 +14259,18 @@ function stepPhysics(dt){
    }
  }else if(!inDrift){P.driftCharge=0;P.driftLogged=false;}
  if(P.onShortcut&&GP.shortcut){
-   if(pws>=GP.shortcut.exit){
-     P.onShortcut=false;logEvent("shortcutExit");
-   }else if(P.spinT<=0&&P.crashT<=0)target=Math.max(target,62);
+   if(pws>=GP.shortcut.exit+90){
+     P.onShortcut=false;P.branchAir=false;logEvent("shortcutExit");
+   }else if(P.spinT<=0&&P.crashT<=0)target=Math.max(target,64);
  }
  var slopeAccel=-f.F.y*24;
+ if(P.onShortcut)
+   slopeAccel-=(shortcutHAt(pws+8)-shortcutHAt(pws-8))/16*30;
  var rate=P.v<target?(boosting||P.overdrive>0||P.mushT>0?27:16):36;
  P.v+=clamp(target-P.v,-rate*dt,rate*dt)+slopeAccel*dt*(P.onRail?0.25:1);
  if(f.loop&&P.v<44)P.v=44;
  P.v=clamp(P.v,0,96);
- P.s+=P.v*dt*(P.onShortcut?1.16:1); /* branch is the shorter line */
+ P.s+=P.v*dt*(P.onShortcut?1.12:1); /* branch is the shorter line */
  if(slideRange&&crossed(prevS,P.s,slideRange[0])){
    logEvent(GP.snowSlide?"snowSlide":"waterSlide");
    bigMessage(GP.snowSlide
@@ -13898,11 +14299,22 @@ function stepPhysics(dt){
        grantItem(P);
      }
    });
- if(GP.shortcut&&!P.onShortcut
-    &&crossed(prevS,P.s,GP.shortcut.entry)&&P.x>2.6&&P.h<2){
+ if(GP.shortcut&&!P.onShortcut&&P.h<2&&P.x<-2.6
+    &&ws(P.s)>GP.shortcut.entry-70&&ws(P.s)<GP.shortcut.entry+70){
+   /* in the fork opening on the right lane: take the branch */
    P.onShortcut=true;logEvent("shortcutEnter");
-   bigMessage(LANG==="en"?"UNDERPASS SHORTCUT!":"桥洞近道！","#7fe7c8");
+   bigMessage(LANG==="en"?"LOTUS BRANCH!":"荷塘岔路！","#ff9ac2");
    AudioSys.boostPad();
+ }
+ if(GP.shortcut&&P.onShortcut&&!P.airborne
+    &&crossed(prevS,P.s,GP.shortcut.exit-55)){
+   /* jump lip before the merge nose: fly back onto the main line */
+   P.airborne=true;P.branchAir=true;
+   P.h=shortcutHAt(GP.shortcut.exit-55);P.vh=11.2;P.airTime=0;
+   P.airDashed=false;P.flipping=true;P.flip=0;
+   P.v=Math.max(P.v,66);P.squash=-0.4;
+   AudioSys.jump();logEvent("shortcutJump");
+   bigMessage(LANG==="en"?"MERGE JUMP!":"汇合飞跃！","#ffb0d8");
  }
  if(AUTO&&autoStops.length&&P.s>=autoStops[0]){logEvent("autoStop"+autoStops.shift());autoFrozen=true;}
  P.topSpeed=Math.max(P.topSpeed,P.v);
@@ -13918,7 +14330,7 @@ function stepPhysics(dt){
     the helix loop and in the air; the rail pins x as before. --- */
  if(P.onShortcut){
    var scCx=shortcutOffAt(ws(P.s));
-   P.x=lerp(P.x,scCx-steer*2.8,Math.min(1,dt*3.2));
+   P.x=lerp(P.x,scCx-steer*3.4,Math.min(1,dt*4.2));
    P.vx=0;
  }else if(!P.onRail){
    var maxLat=6.2+P.v*0.045;
@@ -13960,8 +14372,13 @@ function stepPhysics(dt){
  if(P.airborne){
    P.airTime+=dt;P.h+=P.vh*dt;P.vh-=26*dt;
    if(P.flipping)P.flip-=dt*5.4;
-   if(P.h<=0&&Math.abs(P.x)<=f.width/2+0.62+2.43*f.vs){
-     P.h=0;P.airborne=false;P.flipping=false;P.flip=0;P.squash=1;
+   var groundH=P.branchAir
+     ?(P.onShortcut?shortcutHAt(ws(P.s)):0):0;
+   var groundOk=P.onShortcut
+     ||Math.abs(P.x)<=f.width/2+0.62+2.43*f.vs;
+   if(P.h<=groundH&&groundOk){
+     P.h=0;P.branchAir=false;
+     P.airborne=false;P.flipping=false;P.flip=0;P.squash=1;
      AudioSys.land();
      spawnParticles(trackPoint(P.s,P.x,0.25),14,0xffffff,3.2,1.8,0.55,6);
    }else if(P.h<-8){respawn();return;}
@@ -14008,7 +14425,8 @@ function stepPhysics(dt){
    if(c.taken)continue;
    var ds=wrapDiff(c.s-P.s);
    if(ds<-3||ds>9)continue;
-   if(Math.abs(ds)<2.6&&Math.abs(c.x-P.x)<2.3&&Math.abs(c.h-(P.h+1))<2.6){
+   var effH=P.h+((P.onShortcut&&!P.branchAir)?shortcutHAt(ws(P.s)):0);
+   if(Math.abs(ds)<2.6&&Math.abs(c.x-P.x)<2.3&&Math.abs(c.h-(effH+1))<2.6){
      c.taken=true;c.hideUntil=Infinity;P.coins++;P.boost=Math.min(100,P.boost+4.5);
      coinPlusEl.textContent="+1";coinPlusTimer=0.7;
      AudioSys.coin();
@@ -14018,7 +14436,7 @@ function stepPhysics(dt){
  /* --- splits / tunnel / laps / finish --- */
  if(SPLITS[0]!=null&&crossed(prevS,P.s,SPLITS[0])){logEvent("split1");showSplit(T("split")("01",playerLap,fmtTime(P.time)));AudioSys.beep(true);}
  if(SPLITS[1]!=null&&crossed(prevS,P.s,SPLITS[1])){logEvent("split2");showSplit(T("split")("02",playerLap,fmtTime(P.time)));AudioSys.beep(true);}
- if(crossed(prevS,P.s,TUN0)){logEvent("tunnelEnter");showSplit(T("tunnelMsg"));AudioSys.beep(false);}
+ if(crossed(prevS,P.s,TUN0)&&!P.onShortcut){logEvent("tunnelEnter");showSplit(T("tunnelMsg"));AudioSys.beep(false);}
  if(crossed(prevS,P.s,TUN1)){logEvent("tunnelExit");}
  var prevProg=prevS-START_S,prog=P.s-START_S;
  if(MODE==="tt"){
@@ -14440,7 +14858,7 @@ function updateCamera(dt,time){
     hundreds of metres behind. Real play (AUTO off) is untouched. */
  if(AUTO&&(state==="playing"||state==="countdown"||state==="finished"))dt*=14;
  var f=frameAt(P.s);
- var playerPos=f.pos.clone().addScaledVector(f.R,P.x).addScaledVector(f.U,P.h+rampSurfaceH(P.s,P.x)+0.04);
+ var playerPos=f.pos.clone().addScaledVector(f.R,P.x).addScaledVector(f.U,P.h+playerDeckH()+rampSurfaceH(P.s,P.x)+0.04);
  if(state==="menu"){
    var aspect=innerWidth/innerHeight;
    var portrait=aspect<0.85;
@@ -14550,12 +14968,11 @@ function updateCamera(dt,time){
        if(bd<30)height=Math.min(height,8.2);
      });
      camEffBack=back;camEffHeight=height;
-     /* Hangzhou underpass shortcut: the branch is a real forked road
-        (entry s3380, exit s3740, centre eases 15m left of the main
-        centreline, deck s3320-3780), but the chase anchor below used
-        to sit at -P.x*lat -- on the shortcut (P.x~15) that put the
-        camera back over the MAIN line, ~19m to the side of the car,
-        so the branch never got its own viewpoint (Mike 2026-12-28).
+     /* Hangzhou lotus fork: the branch is a real forked road
+        (entry s3160, exit s3990, centre 31-41m right of the main
+        centreline with its own height profile). The chase anchor
+        must ride the branch path, not -P.x*lat over the main line
+        (Mike 2026-12-28: camera never followed into the fork).
         Blend the anchor + look point onto the branch path itself:
         camera behind the car on its own offset path at its own s,
         look point ahead on the branch, so the view direction follows
@@ -14568,12 +14985,12 @@ function updateCamera(dt,time){
      var scTarget=0;
      if(scDef){
        if(P.onShortcut)camShortcutLatch=true;
-       if(camShortcutLatch&&(pw>scDef.exit+90||pw<scDef.entry-260))
+       if(camShortcutLatch&&(pw>scDef.exit+190||pw<scDef.entry-320))
          camShortcutLatch=false;
        if(camShortcutLatch||P.onShortcut)scTarget=1;
-       else if(pw>scDef.entry-170&&pw<scDef.entry&&P.x>2.2)
-         scTarget=clamp((P.x-2.2)/2.4,0,1)
-           *clamp((pw-(scDef.entry-170))/90,0,1);
+       else if(pw>scDef.entry-220&&pw<scDef.entry+40&&P.x<-2.2)
+         scTarget=clamp((-P.x-2.2)/2.4,0,1)
+           *clamp((pw-(scDef.entry-220))/110,0,1);
      }else camShortcutLatch=false;
      camShortcutBlend+=(scTarget-camShortcutBlend)
        *(1-Math.exp(-dt*(scTarget>camShortcutBlend?3.0:1.6)));
@@ -14601,11 +15018,16 @@ function updateCamera(dt,time){
        var branchLook=lookF.pos.clone()
          .addScaledVector(lookF.R,shortcutOffAt(ws(lookS))+relX
            +camCur.lookSide)
-         .addScaledVector(lookF.U,P.h+camCur.lookUp+camCur.lookUpAdd);
+         .addScaledVector(lookF.U,P.h
+           +(P.branchAir?0:shortcutHAt(ws(lookS)))
+           +camCur.lookUp+camCur.lookUpAdd);
        look2.lerp(branchLook,camShortcutBlend);
      }
      camEffLat=camLat;
-     var desired2=camF.pos.clone().addScaledVector(camF.U,height)
+     var desired2=camF.pos.clone()
+       .addScaledVector(camF.U,height
+         +(scDef?camShortcutBlend
+           *(P.branchAir?playerDeckH():shortcutHAt(ws(P.s-back))):0))
        .addScaledVector(camF.R,camLat);
      camPos.lerp(desired2,1-Math.exp(-dt*shot.posRate));
      camLook.lerp(look2,1-Math.exp(-dt*shot.lookRate));
@@ -14654,7 +15076,7 @@ function updateCamera(dt,time){
     portals (no black screen, no exit flash), light the bore around the
     player, headlight on, engine muffled via AudioSys.tunnelAmt */
  var tw=ws(P.s);
- var tTarget=(state==="menu")?0:clamp(Math.min((tw-(TUN0-35))/70,((TUN1+35)-tw)/70),0,1);
+ var tTarget=(state==="menu"||P.onShortcut)?0:clamp(Math.min((tw-(TUN0-35))/70,((TUN1+35)-tw)/70),0,1);
  tunnelAmt=lerp(tunnelAmt,tTarget,Math.min(1,dt*3.2));
  if(tunnelAmt<0.003)tunnelAmt=0;
  renderer.toneMappingExposure=BASE_EXPOSURE-0.10*tunnelAmt;
@@ -14674,9 +15096,9 @@ function updateCamera(dt,time){
 }
 function placeCooper(dt,time){
  var f=frameAt(P.s);
- var renderH=P.h+rampSurfaceH(P.s,P.x)+0.04;
+ var renderH=P.h+playerDeckH()+rampSurfaceH(P.s,P.x)+0.04;
  blobShadow.position.copy(f.pos).addScaledVector(f.R,P.x)
-   .addScaledVector(f.U,rampSurfaceH(P.s,P.x)+0.045);
+   .addScaledVector(f.U,playerDeckH()+rampSurfaceH(P.s,P.x)+0.045);
  blobShadow.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(f.R,f.F,f.U.clone().negate()));
  var blobScale=(state==="menu"?1.5:1.32)*(1+clamp(P.h,0,12)*0.05);
  blobShadow.scale.set(blobScale,blobScale*1.22,1);
@@ -15134,7 +15556,8 @@ window.__cooperGame={
    yawDeg:+(cooper.body.rotation.y*180/Math.PI).toFixed(2),
    leanDeg:+(cooper.body.rotation.z*180/Math.PI).toFixed(2),
    v:Math.round(P.v),h:+P.h.toFixed(2),onRail:P.onRail,airborne:P.airborne,loop:!!f.loop,
-   onShortcut:!!P.onShortcut,driftCharge:+(P.driftCharge||0).toFixed(2),
+   onShortcut:!!P.onShortcut,branchOff:+shortcutOffAt(ws(P.s)).toFixed(1),
+   branchH:+shortcutHAt(ws(P.s)).toFixed(2),driftCharge:+(P.driftCharge||0).toFixed(2),
    upY:+f.U.y.toFixed(2),coins:P.coins,time:+P.time.toFixed(2),boost:Math.round(P.boost),
    overdrive:+P.overdrive.toFixed(2),pos:playerPos,lap:playerLap,ws:Math.round(ws(P.s)),
    prog:Math.round(P.s-START_S),tunnelAmt:+tunnelAmt.toFixed(2),
@@ -15144,8 +15567,8 @@ window.__cooperGame={
    camHeight:+camEffHeight.toFixed(2),camFov:+camera.fov.toFixed(1),
    camShortcutBlend:+camShortcutBlend.toFixed(3),
    camLat:+camEffLat.toFixed(2),
-   playerNdc:(function(){var pp=f.pos.clone().addScaledVector(f.R,P.x)
-     .addScaledVector(f.U,P.h+1.1).project(camera);
+     playerNdc:(function(){var pp=f.pos.clone().addScaledVector(f.R,P.x)
+     .addScaledVector(f.U,P.h+playerDeckH()+1.1).project(camera);
      return {x:+pp.x.toFixed(3),y:+pp.y.toFixed(3),z:+pp.z.toFixed(3)};})(),
    fps:Math.round(displayFps),fpsRaw:lastFps,
    frameMs:+(displayFps>0?1000/displayFps:frameMsEMA).toFixed(1),
@@ -15163,6 +15586,7 @@ window.__cooperGame={
    state="playing";countMsgEl.style.opacity=0;
    raceT=Math.max(raceT,10);directorReset();
    P.s=s;P.x=0;P.vx=0;P.v=v||40;P.h=0;P.vh=0;P.airborne=false;P.onRail=false;
+   P.onShortcut=false;P.branchAir=false;
    P.flip=0;P.flipping=false;autoFrozen=true;
    rivals.forEach(function(r,i){
      r.s=s+[20,34,50,68,88,110,134][i];r.x=[-2.8,2.6,-3.2,2.9,-2.4,3.3,0.5][i];
