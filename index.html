@@ -256,6 +256,212 @@ body.level-dunhuang .levelCard.sel{border-color:#ffb43a}
 #loadStage{font-size:15px;font-style:normal;font-weight:700;margin-top:14px;letter-spacing:.04em}
 #loadWait{font-size:12.5px;font-style:normal;font-weight:600;opacity:.85;margin-top:6px;min-height:16px}
 #loadRetry{display:none;margin-top:20px;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:17px;color:#27324a;background:linear-gradient(180deg,#ffe95e,#ffb52e);padding:12px 28px;border-radius:8px;box-shadow:0 5px 0 rgba(120,55,0,.75)}
+
+/* ================= UI v2 (2027-01-01): lobby / HUD / results =================
+   Layout hierarchy borrowed from portrait racing lobbies: weakened top
+   status bar, logo, car showcase window, city cards, two big stacked
+   buttons, fixed bottom nav. HUD: position is the largest number, lap
+   and coins grouped under it, speed as a bare number, minimap down the
+   right edge. Results: big position first, ranking table, rewards,
+   next-station primary button. Deep navy + gold trim, white bold text. */
+:root{--navy:rgba(7,28,54,.88);--navy2:rgba(10,42,78,.82);--gold:#f2cf7a;--gold2:#ffe45e}
+/* ---- menu shell ---- */
+#menu{display:flex;flex-direction:column;pointer-events:none}
+#menu::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(5,24,48,.55) 0,rgba(5,24,48,0) 26%,rgba(5,24,48,0) 46%,rgba(5,22,44,.78) 78%,rgba(4,18,38,.94) 100%)}
+#menuTopBar{position:relative;z-index:2;display:flex;align-items:center;gap:9px;
+ padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0;pointer-events:none}
+.menuChip{pointer-events:auto;cursor:pointer;font-family:inherit;font-weight:800;color:#eaf9ff;
+ background:var(--navy2);border:1.5px solid rgba(242,207,122,.55);border-radius:999px;
+ padding:7px 14px;font-size:13px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(0,30,60,.35)}
+.menuChip b{color:var(--gold2)}
+#menuCityChip{margin-right:auto;max-width:56vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu .topBtns{position:static;pointer-events:auto}
+#menu .panel{position:relative;left:auto;top:auto;z-index:2;text-align:center;
+ padding:8px 16px 0;max-width:none;pointer-events:none}
+.gameTitle{transform:rotate(-2.5deg)}
+body.lang-zh .gameTitle .l1{font-size:clamp(44px,11vw,76px)}
+.gameTitle .l2{font-size:clamp(30px,7vw,54px)}
+#subtitle{margin-top:16px;background:var(--navy);border:1.5px solid rgba(242,207,122,.6);
+ border-left:1.5px solid rgba(242,207,122,.6);border-radius:999px;transform:none;
+ padding:6px 18px;letter-spacing:.06em}
+#menuSpacer{flex:1;min-height:56px}
+#menuActions{position:relative;z-index:2;padding:0 14px;pointer-events:none;
+ width:min(620px,100%);margin:0 auto}
+#levelHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+ color:#fff;font-weight:800;text-shadow:0 2px 6px rgba(0,30,60,.65);padding:0 2px 7px}
+#levelHead .lhTitle{font-size:16px;letter-spacing:.22em}
+#levelHead .lhCur{font-size:12.5px;color:var(--gold);letter-spacing:.04em;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+#levelRow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0;width:auto;max-width:none}
+.levelCard{position:relative;overflow:hidden;text-align:left;padding:8px 9px 7px;border-radius:12px;
+ background:linear-gradient(165deg,rgba(10,42,78,.86),rgba(6,26,50,.84));
+ border:1.5px solid rgba(140,200,240,.4)}
+.levelCard .lcBg{position:absolute;right:-2px;bottom:-7px;font-size:21px;font-weight:800;font-style:italic;
+ letter-spacing:.02em;color:rgba(255,255,255,.13);pointer-events:none;white-space:nowrap;line-height:1}
+.levelCard.sel{border-color:var(--gold2);background:linear-gradient(165deg,rgba(72,54,8,.9),rgba(42,32,6,.88));
+ box-shadow:0 0 0 1.5px rgba(255,228,94,.6),0 8px 20px rgba(40,26,0,.45)}
+.levelCard .lcTop{gap:0}
+.levelCard .lcRoute,.levelCard .lcDesc{display:none}
+.levelCard .lcName{position:relative;font-size:14.5px;letter-spacing:.02em}
+.levelCard .lcBadge{display:none!important}
+.levelCard.sel .lcName::after{content:" ●";color:var(--gold2);font-size:9px;vertical-align:2px}
+.levelCard .lcMeta{position:relative;font-size:9.5px;color:#ffe9a8;margin-top:4px;white-space:nowrap}
+.levelCard .lcBest{position:relative;display:block;font-size:10px;color:#bfe3f5;margin-top:1px;white-space:nowrap}
+.menuBtns{margin-top:12px;gap:10px;align-items:stretch}
+#startBtn,#ttBtn{width:100%;transform:none;border-radius:14px;text-align:center;
+ font-style:normal;letter-spacing:.06em;line-height:1.15}
+#startBtn{background:linear-gradient(180deg,#14508e,#0a3468);color:#fff;
+ border:2.5px solid var(--gold2);font-size:clamp(21px,5.6vw,27px);padding:13px 20px 11px;
+ text-shadow:0 2px 0 rgba(4,24,48,.6);
+ box-shadow:0 5px 0 rgba(2,18,38,.9),0 0 0 1px rgba(255,228,94,.35),0 14px 30px rgba(0,40,80,.45)}
+#startBtn:active{transform:translateY(3px)}
+#ttBtn{cursor:pointer;font-family:inherit;font-weight:800;background:linear-gradient(180deg,rgba(10,42,78,.92),rgba(6,28,56,.92));
+ color:#fff;border:2px solid var(--gold);font-size:clamp(17px,4.6vw,21px);padding:11px 20px 9px;
+ box-shadow:0 5px 0 rgba(2,18,38,.85),0 12px 26px rgba(0,40,80,.4);transition:transform .08s}
+#ttBtn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(2,18,38,.85)}
+.btnSub{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;opacity:.78;margin-top:2px}
+#startBtn .key{display:none}
+#menuFoot{position:relative;left:auto;bottom:auto;z-index:2;text-align:center;
+ max-width:92vw;margin:9px auto 0;font-size:10.5px;opacity:.85;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menuFoot .dim{display:none}
+#bottomNav{position:relative;z-index:2;display:flex;gap:2px;margin-top:10px;
+ background:rgba(5,22,44,.92);border-top:1.5px solid rgba(242,207,122,.45);
+ padding:6px 10px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ pointer-events:auto}
+.navBtn{flex:1;cursor:pointer;font-family:inherit;font-weight:800;color:#cfeeff;background:none;
+ border:none;border-radius:10px;padding:7px 2px 5px;font-size:12.5px;letter-spacing:.08em;
+ display:flex;flex-direction:column;align-items:center;gap:1px}
+.navBtn .nic{font-size:19px;line-height:1.1}
+.navBtn:active{background:rgba(255,228,94,.16);color:#fff}
+.navBtn.sel{color:var(--gold2)}
+@media (min-width:900px){
+ #menu .panel{text-align:left;padding:14px 0 0 5vw}
+ #menuActions{margin:0 0 0 5vw;width:min(600px,54vw);padding:0}
+ #menuFoot{text-align:left;margin:9px 0 0 5vw;max-width:54vw}
+ #bottomNav{padding-left:5vw;padding-right:5vw}
+ .levelCard .lcName{font-size:15.5px}
+}
+@media (max-width:640px){
+ #menu .panel{padding-top:2px}
+ body.lang-zh .gameTitle .l1{font-size:47px}
+ .gameTitle .l2{font-size:34px}
+ #subtitle{font-size:10.5px;padding:5px 13px;margin-top:13px;max-width:94vw;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #levelRow{gap:5px}
+ .levelCard{padding:6px 7px 5px;border-radius:10px}
+ .levelCard .lcName{font-size:12.5px}
+ .levelCard .lcBg{font-size:16px;bottom:-5px}
+ .levelCard .lcMeta{font-size:8.5px;margin-top:3px}
+ .levelCard .lcBest{font-size:9px}
+ #menuFoot{display:none}
+ .menuChip{font-size:12px;padding:6px 11px}
+}
+/* ---- HUD v2 ---- */
+#posBox{top:calc(10px + env(safe-area-inset-top,0px));left:14px;background:none;border:none;
+ padding:0;text-shadow:0 3px 0 rgba(8,47,84,.5),0 0 18px rgba(8,80,130,.4)}
+#posRow{display:block}
+#posNum{display:block;font-size:66px;line-height:.95;color:var(--gold2);font-style:italic;
+ text-shadow:0 4px 0 rgba(150,80,0,.75),0 0 26px rgba(255,190,0,.45)}
+#posNum small{font-size:26px;color:#fff;opacity:.95}
+#posBox.tt #posNum{font-size:32px;color:#fff;text-shadow:0 3px 0 rgba(8,47,84,.55)}
+#lapNum{display:block;font-size:19px;color:#fff;margin-top:3px;letter-spacing:.05em}
+#coinRow{font-size:24px;margin-top:5px}
+.coinIcon{width:22px;height:22px}
+#boostLabel{font-size:10.5px;margin:7px 0 3px 2px}
+#boostBar{width:150px}
+#gapTxt{font-size:13px;margin-top:6px}
+#posMsg{font-size:18px}
+#topCenter{width:min(360px,44vw)}
+#timer{font-size:24px}
+#sectionName{font-size:11px}
+#minimap{top:calc(60px + env(safe-area-inset-top,0px));right:12px;width:78px;height:118px;
+ border-radius:14px;background:rgba(5,32,58,.42);border:1.5px solid rgba(242,207,122,.5);opacity:.94}
+#speedBox{right:18px}
+#speedNum{font-size:64px;color:#fff;text-shadow:0 4px 0 rgba(8,47,84,.5),0 0 22px rgba(25,200,230,.4)}
+#speedBar{display:none}
+#speedUnit{font-size:13px;color:#dff6ff}
+#splitMsg{top:15.5%}
+.tBtn{background:rgba(5,38,70,.26);border-color:rgba(255,255,255,.5)}
+@media (max-width:640px){
+ #posNum{font-size:54px}#posNum small{font-size:21px}
+ #posBox.tt #posNum{font-size:26px}
+ #lapNum{font-size:16px}
+ #coinRow{font-size:20px}.coinIcon{width:18px;height:18px}
+ #boostBar{width:122px}
+ #gapTxt{font-size:11.5px;white-space:nowrap}
+ #timer{font-size:19px}#sectionName{font-size:9px;letter-spacing:.22em}
+ #topCenter{width:35vw;left:58%}
+ #minimap{width:66px;height:100px;top:calc(56px + env(safe-area-inset-top,0px))}
+ body.touch #minimap{width:66px;height:100px;top:calc(56px + env(safe-area-inset-top,0px))}
+ #speedNum{font-size:46px}
+ body.touch #speedBox{bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.touch #hint{top:auto;left:14px;transform:none;text-align:left;white-space:normal;
+  bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-width:min(232px,60vw);font-size:12px;line-height:1.35;padding:6px 13px;border-radius:14px}
+}
+/* ---- results v2 ---- */
+#resultCard{background:rgba(4,20,42,.55)}
+#resultCard .card{width:min(94vw,480px);max-width:480px;max-height:94vh;padding:20px 22px 18px;
+ background:linear-gradient(180deg,rgba(9,38,72,.96),rgba(5,26,52,.97));
+ border:2px solid rgba(242,207,122,.65);border-radius:20px}
+#resultHead{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+#resultTitle{margin:0;font-size:19px;color:#dff6ff;text-shadow:none;letter-spacing:.14em}
+#resultPos{font-size:58px;line-height:1;font-style:italic;font-weight:800;color:var(--gold2);
+ text-shadow:0 4px 0 rgba(150,80,0,.8),0 0 30px rgba(255,190,0,.5);margin-top:2px}
+#grade{flex:none;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:44px;background:radial-gradient(circle at 35% 30%,#fff3a6,#ffd23e 55%,#f39c12);
+ color:#7a4400;text-shadow:none;border:3px solid #fff3b0;box-shadow:0 8px 22px rgba(120,70,0,.45);margin:0}
+#rankTable{margin:14px 0 6px}
+.rankRow{padding:5px 10px;border-radius:9px}
+.rankRow .rk{width:36px;color:#ffe9a8}
+.rankRow.me{background:linear-gradient(90deg,rgba(25,242,226,.42),rgba(25,200,230,.2));
+ outline:1.5px solid rgba(125,255,233,.9);color:#fff}
+#resultRewards{margin-top:8px}
+#resultCard .row{font-size:16.5px;padding:6px 4px}
+#resultCard .cardBtns{flex-direction:column;gap:10px;margin-top:16px}
+#nextBtn{width:100%;transform:none;border-radius:13px;font-style:normal;letter-spacing:.05em;
+ background:linear-gradient(180deg,#14508e,#0a3468);color:#fff;border:2.5px solid var(--gold2);
+ font-size:21px;padding:13px 20px;box-shadow:0 5px 0 rgba(2,18,38,.9)}
+#nextBtn:active{transform:translateY(3px)}
+.resultSubBtns{display:flex;gap:9px;width:100%}
+.resultSubBtns .bigBtn{flex:1;transform:none;border-radius:11px;font-style:normal;
+ font-size:15px;padding:10px 6px;background:var(--navy2);color:#dff6ff;
+ border:1.5px solid rgba(242,207,122,.55);box-shadow:0 4px 0 rgba(2,18,38,.85)}
+.resultSubBtns .bigBtn:active{transform:translateY(2px)}
+@media (max-width:640px){
+ #resultCard .card{padding:16px 16px 14px}
+ #resultPos{font-size:48px}
+ #grade{width:62px;height:62px;font-size:37px}
+ .rankRow{font-size:13.5px;padding:4px 8px}
+ .rankRow .gp{width:66px}
+ #resultCard .row{font-size:15px;padding:5px 3px}
+ #nextBtn{font-size:19px;padding:12px 16px}
+}
+@media (max-width:640px){
+ body.lang-en .levelCard .lcName{font-size:9.5px;letter-spacing:-.05em}
+ body.lang-en .levelCard .lcBg{display:none}
+}
+/* short portrait (in-app webview with chrome): compress the lobby so
+   the showcase car stays clear of the city cards */
+@media (max-width:640px) and (max-height:810px){
+ body.lang-zh .gameTitle .l1{font-size:39px}
+ .gameTitle .l2{font-size:28px}
+ #subtitle{margin-top:8px}
+ #levelHead{padding-bottom:5px}
+ .levelCard{padding:5px 7px 4px}
+ .menuBtns{margin-top:9px;gap:8px}
+ #startBtn{padding:10px 18px 8px}
+ #ttBtn{padding:8px 18px 7px}
+ #bottomNav{margin-top:7px;padding-top:4px}
+ .navBtn{padding:5px 2px 3px}
+ .navBtn .nic{font-size:16px}
+}
+/* results as a bottom sheet: the celebrating car stays visible above */
+#resultCard{align-items:flex-end;background:linear-gradient(180deg,rgba(4,20,42,.12) 0,rgba(4,20,42,.38) 42%,rgba(4,20,42,.62) 100%)}
+#resultCard .card{margin-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ background:linear-gradient(180deg,rgba(9,38,72,.93),rgba(5,26,52,.95))}
 </style>
 </head>
 <body>
@@ -443,13 +649,12 @@ body.level-dunhuang .levelCard.sel{border-color:#ffb43a}
 </script>
 
 <div id="hud">
-  <div id="coinBox">
-    <div id="coinRow" class="hudtxt"><span class="coinIcon"></span><span id="coinNum">000</span><span id="coinPlus"></span></div>
-    <div id="boostLabel" class="hudtxt" data-i18n="boost">氮气</div>
-    <div id="boostBar"><div id="boostFill"></div></div>
-  </div>
   <div id="posBox" class="hudtxt">
-    <div id="posRow"><span id="posNum">第 6<small>/8 名</small></span><span id="lapNum">第 1/2 圈</span></div>
+    <div id="posRow"><span id="posNum">第6<small>名</small></span></div>
+    <div id="lapNum">第 1/2 圈</div>
+    <div id="coinRow"><span class="coinIcon"></span><span id="coinNum">000</span><span id="coinPlus"></span></div>
+    <div id="boostLabel" data-i18n="boost">氮气</div>
+    <div id="boostBar"><div id="boostFill"></div></div>
     <div id="gapTxt"></div>
     <div id="posMsg"></div>
   </div>
@@ -467,7 +672,7 @@ body.level-dunhuang .levelCard.sel{border-color:#ffb43a}
   <div id="countMsg">3</div>
   <div id="hint">按住 W 加速 · A / D 左右平移</div>
   <div id="itemSlot"><span class="ic" id="itemIcon"></span><span><span id="itemName">道具</span><br><span class="keyHint" id="itemKeyHint">E 使用</span></span></div>
-  <canvas id="minimap" width="196" height="196" aria-hidden="true"></canvas>
+  <canvas id="minimap" width="156" height="236" aria-hidden="true"></canvas>
   <div id="speedBox" class="hudtxt"><span id="speedNum">0</span> <span id="speedUnit" data-i18n="speedUnit">公里/时</span><div id="speedBar"><div id="speedFill"></div></div></div>
   </div>
 <div id="lmLabels" aria-hidden="true"></div>
@@ -476,30 +681,36 @@ body.level-dunhuang .levelCard.sel{border-color:#ffb43a}
 <div id="autoLog"></div>
 
 <div id="menu">
-  <div class="topBtns"><button class="roundBtn" id="muteBtn2" aria-label="静音">♪</button></div>
+  <div id="menuTopBar">
+    <button class="menuChip" id="menuCityChip" type="button">天津拉力</button>
+    <button class="menuChip" id="diffChip" type="button">普通</button>
+    <div class="topBtns"><button class="roundBtn" id="muteBtn2" aria-label="静音">♪</button></div>
+  </div>
   <div class="panel">
     <div class="gameTitle">
       <span class="l1"><span class="wings">≪</span><span id="titleL1">环中国赛车</span><span class="wings">≫</span></span>
       <span class="l2" id="titleL2">RACING</span>
     </div>
     <div><span id="subtitle">☀ 天津拉力 | 单圈4.50公里 ×2圈=9.00公里 · 8车竞速</span></div>
-    <div class="modeRow">
-      <button class="modeBtn sel" id="modeRaceBtn" data-i18n="modeRace">竞速</button>
-      <button class="modeBtn" id="modeTTBtn" data-i18n="modeTT">计时赛</button>
-    </div>
+  </div>
+  <div id="menuSpacer"></div>
+  <div id="menuActions">
+    <div id="levelHead"><span class="lhTitle" data-i18n="selectCity">选择城市</span><span class="lhCur" id="levelCur"></span></div>
     <div id="levelRow" role="group" aria-label="关卡选择"></div>
     <div class="menuBtns">
-      <button class="bigBtn" id="startBtn">≫ <span data-i18n="startRace">开始比赛</span><span class="key" data-i18n="enterKey">回车 ⏎</span></button>
-      <div class="menuRow">
-        <button class="bigBtn" id="controlsBtn">▣ <span data-i18n="controls">操作说明</span></button>
-        <button class="bigBtn" id="settingsBtn">⚙ <span data-i18n="settings">设置</span></button>
-      </div>
+      <button class="bigBtn" id="startBtn" type="button">≫ <span data-i18n="startRace">开始环中国之旅</span><span class="btnSub" id="startSub"></span></button>
+      <button id="ttBtn" type="button"><span data-i18n="ttStart">计时赛挑战</span><span class="btnSub" data-i18n="ttStartSub">单人两圈 · 挑战最佳成绩</span></button>
     </div>
   </div>
   <div id="menuFoot">
-    <span id="menuFootText">天津城市拉力 · 8 车竞速 · 封闭环线跑 2 圈（世纪钟 → 解放桥 → 意式风情区 → 北安桥 → 天津之眼 → 大沽桥 → 瓷房子 → 古文化街 → 海岸隧道 → 津塔/津湾广场）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换（发车/混战/冲线）· C 锁定标准镜头</span><br>
-    <span class="dim" data-i18n="menuFootDim">贴图全部由程序绘制 · 音效为合成音 · 原创赛车与赛道</span>
+    <span id="menuFootText">天津城市拉力 · 8 车竞速 · 封闭环线跑 2 圈（世纪钟 → 解放桥 → 意式风情区 → 北安桥 → 天津之眼 → 大沽桥 → 瓷房子 → 古文化街 → 海岸隧道 → 津塔/津湾广场）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换（发车/混战/冲线）· C 锁定标准镜头</span>
   </div>
+  <nav id="bottomNav">
+    <button class="navBtn sel" id="navLevelBtn" type="button"><span class="nic">🏁</span><span data-i18n="navLevels">赛事</span></button>
+    <button class="navBtn" id="controlsBtn" type="button"><span class="nic">▣</span><span data-i18n="controls">操作说明</span></button>
+    <button class="navBtn" id="settingsBtn" type="button"><span class="nic">⚙</span><span data-i18n="settings">设置</span></button>
+    <button class="navBtn" id="navLangBtn" type="button"><span class="nic">文</span><span id="navLangTxt">EN</span></button>
+  </nav>
 </div>
 
 <div class="overlay" id="controlsCard">
@@ -558,17 +769,24 @@ body.level-dunhuang .levelCard.sel{border-color:#ffb43a}
 
 <div class="overlay" id="resultCard">
   <div class="card">
-    <h2 id="resultTitle">冲线！</h2>
-    <div id="grade">S</div>
+    <div id="resultHead">
+      <div><h2 id="resultTitle">冲线！</h2><div id="resultPos">第1名</div></div>
+      <div id="grade">S</div>
+    </div>
     <div id="rankTable"></div>
-    <div class="row"><span data-i18n="rTimeL">用时</span><b id="rTime">0:00.000</b></div>
-    <div class="row"><span data-i18n="rCoinsL">金币</span><b id="rCoins">0</b></div>
-    <div class="row"><span data-i18n="rSpeedL">最高速</span><b id="rSpeed">0 公里/时</b></div>
-    <div class="row"><span data-i18n="rBestL">最佳</span><b id="rBest">—</b></div>
+    <div id="resultRewards">
+      <div class="row"><span data-i18n="rTimeL">用时</span><b id="rTime">0:00.000</b></div>
+      <div class="row"><span data-i18n="rCoinsL">金币</span><b id="rCoins">0</b></div>
+      <div class="row"><span data-i18n="rSpeedL">最高速</span><b id="rSpeed">0 公里/时</b></div>
+      <div class="row"><span data-i18n="rBestL">最佳</span><b id="rBest">—</b></div>
+    </div>
     <div class="cardBtns">
-      <button class="bigBtn btnYellow" id="againBtn">≫ <span data-i18n="raceAgain">再来一局</span></button>
-      <button class="bigBtn btnBlue" id="resultLevelBtn" data-i18n="changeLevel">换关卡</button>
-      <button class="bigBtn btnBlue" id="menuBtn" data-i18n="menu">回菜单</button>
+      <button class="bigBtn" id="nextBtn" type="button">下一站 ≫</button>
+      <div class="resultSubBtns">
+        <button class="bigBtn" id="againBtn" type="button">↻ <span data-i18n="raceAgain">再来一局</span></button>
+        <button class="bigBtn" id="resultLevelBtn" type="button" data-i18n="changeLevel">换关卡</button>
+        <button class="bigBtn" id="menuBtn" type="button" data-i18n="menu">返回大厅</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1746,10 +1964,14 @@ function levelLapKm(def){if(def.lapKm)return def.lapKm;var t=0;def.segments.forE
 function levelBestKey(id){return "hzscBest_"+id;}
 function levelTTKey(id){return "hzscTT_"+id;}
 
+function ordinal(p){var s=["th","st","nd","rd"],v=p%100;return p+(s[(v-20)%10]||s[v]||s[0]);}
 var STR={
 zh:{docTitle:"环中国赛车 · 天津拉力",titleL1:"环中国赛车",
  subtitle:function(a,b){return "☀ 天津拉力 | 单圈"+a+"公里 ×2圈="+b+"公里 · 8车竞速";},
- startRace:"开始比赛",enterKey:"回车 ⏎",controls:"操作说明",settings:"设置",language:"语言",done:"完成",
+ startRace:"开始环中国之旅",enterKey:"回车 ⏎",controls:"操作说明",settings:"设置",language:"语言",done:"完成",
+ ttStart:"计时赛挑战",ttStartSub:"单人两圈 · 挑战最佳成绩",selectCity:"选择城市",navLevels:"赛事",
+ startSub:function(city,km){return city+" · "+km+" 公里 ×2圈 · 8车竞速";},
+ nextStation:function(city){return "下一站 · "+city+" ≫";},cityBest:function(city,best){return "🏁 "+city+" · "+best;},
  menuFoot:"天津城市拉力 · 8 车竞速 · 封闭环线跑 2 圈（世纪钟 → 解放桥 → 意式风情区 → 北安桥 → 天津之眼 → 大沽桥 → 瓷房子 → 古文化街 → 海岸隧道 → 津塔/津湾广场）· W 加速 · A/D 左右平移 · Shift 氮气 · Space 跳跃 · 镜头自动切换（发车/混战/冲线）· C 锁定标准镜头",
  menuFootDim:"贴图全部由程序绘制 · 音效为合成音 · 原创赛车与赛道",
  cAccel:"加速",cSlide:"左右平移",cBoost:"氮气（吃金币补充）",cJump:"跳跃",cDash:"空中冲刺",cBrake:"刹车",
@@ -1757,10 +1979,10 @@ zh:{docTitle:"环中国赛车 · 天津拉力",titleL1:"环中国赛车",
  cPause:"暂停",cPhoneKey:"手机",cPhone:"屏幕按钮左右平移 / 加速 / 氮气 / 跳跃；镜头全自动切换，不用操作",
  creditsTitle:"关于本关",
  creditsBody:"地标为原创三维模型，立面贴图由程序按建筑特征绘制（窗格、屋顶、砖纹、牌匾、塔身分层），未使用真实照片；赛车、道具与音效均为原创；引擎 Three.js（MIT 许可）。矮建筑在展示岛上，解放桥 / 大沽桥跨赛道，北安桥斜跨水面连岛，天津之眼骑永乐桥跨水。",
- gotIt:"知道了！",paused:"已暂停",resume:"继续比赛",restart:"重新开始",menu:"回菜单",
+ gotIt:"知道了！",paused:"已暂停",resume:"继续比赛",restart:"重新开始",menu:"返回大厅",
  rTimeL:"用时",rCoinsL:"金币",rSpeedL:"最高速",rBestL:"最佳",raceAgain:"再来一局",
  gas:"加速",boost:"氮气",jump:"跳跃",speedUnit:"公里/时",
- pos:function(p){return "第 "+p+"<small>/8 名</small>";},
+ pos:function(p){return "第"+p+"<small>名</small>";},posBig:function(p){return "第"+p+"名";},
  lap:function(l,n,fin){return "第 "+l+"/"+n+" 圈"+(fin?" · 最后一圈":"");},
  fps:function(f,ms,bloom){return "帧率 "+f+" · "+ms+"毫秒 · 泛光"+bloom;},
  bloomOn:"开",bloomOff:"关",bloomEco:"关·省电",bloomFallback:"已回退",
@@ -1785,7 +2007,7 @@ zh:{docTitle:"环中国赛车 · 天津拉力",titleL1:"环中国赛车",
  muteAria:"静音",levelSelect:"关卡选择",pauseAria:"暂停",errPrefix:"出错了：",runErrPrefix:"运行出错：",
  difficulty:"难度",diffEasy:"简单",diffNormal:"普通",diffHard:"困难",
  changeLevel:"换关卡",levelCurrent:"当前关卡",levelBestNone:"最佳 —",
- levelMeta:function(km,laps,n){return "单圈 "+km+" 公里 ×"+laps+"圈 · "+n+" 处地标";},
+ levelMeta:function(km,laps,n){return km+"公里×"+laps+"圈";},
  levelBest:function(t){return "最佳 "+t;},levelSwitching:function(n){return "正在切换到"+n+"…";},
  levelName_tianjin:"天津拉力",levelName_beijing:"北京拉力",levelName_shanghai:"上海拉力",levelName_chongqing:"重庆拉力",levelName_xian:"西安拉力",levelName_sichuan:"四川拉力",levelName_harbin:"哈尔滨拉力",levelName_hangzhou:"杭州拉力",levelName_lhasa:"拉萨拉力",levelName_dunhuang:"敦煌拉力",gateMid:"崖壁回程",
  modeRace:"竞速",modeTT:"计时赛",
@@ -1808,7 +2030,10 @@ zh:{docTitle:"环中国赛车 · 天津拉力",titleL1:"环中国赛车",
  ttLapDelta:function(v){return (v<=0?"比最佳单圈快 ":"比最佳单圈慢 ")+Math.abs(v).toFixed(2)+" 秒";}},
 en:{docTitle:"CHINA RALLY RACING · Tianjin Rally",titleL1:"CHINA RALLY",
  subtitle:function(a,b){return "☀ TIANJIN RALLY | "+a+" KM × 2 LAPS = "+b+" KM · 8 RACERS";},
- startRace:"START RACE",enterKey:"ENTER ⏎",controls:"CONTROLS",settings:"SETTINGS",language:"LANGUAGE",done:"DONE",
+ startRace:"START THE TOUR",enterKey:"ENTER ⏎",controls:"CONTROLS",settings:"SETTINGS",language:"LANGUAGE",done:"DONE",
+ ttStart:"TIME TRIAL",ttStartSub:"SOLO · 2 LAPS · BEAT YOUR BEST",selectCity:"SELECT CITY",navLevels:"EVENTS",
+ startSub:function(city,km){return city+" · "+km+" KM × 2 LAPS · 8 RACERS";},
+ nextStation:function(city){return "NEXT · "+city+" ≫";},cityBest:function(city,best){return "🏁 "+city+" · "+best;},
  menuFoot:"Tianjin city rally · 8 racers · closed circuit, 2 laps (Century Clock → Jiefang Bridge → Italian Quarter → Bei'an Bridge → Tianjin Eye → Dagu Bridge → Porcelain House → Ancient Culture St → coastal tunnel → Jin Tower / Jinwan Plaza) · W accelerate · A/D slide · Shift boost · Space jump · auto camera (start / pack / finish) · C locks standard camera",
  menuFootDim:"All textures procedurally drawn · synthesized audio · original cars & track",
  cAccel:"Accelerate",cSlide:"Slide sideways",cBoost:"Boost (coins refill it)",cJump:"Jump",cDash:"Air dash",cBrake:"Brake",
@@ -1816,10 +2041,10 @@ en:{docTitle:"CHINA RALLY RACING · Tianjin Rally",titleL1:"CHINA RALLY",
  cPause:"Pause",cPhoneKey:"Phone",cPhone:"On-screen buttons slide / accelerate / boost / jump; camera switches automatically",
  creditsTitle:"About this level",
  creditsBody:"Landmarks are original 3D models with procedurally drawn facade textures (window rhythm, roofs, brickwork, plaques, tier bands) — no photographs; cars, items and audio are original; engine Three.js (MIT licence). Low buildings sit on display islands; Jiefang and Dagu bridges cross the track, Bei\'an Bridge spans the water to its island, and the Tianjin Eye rides Yongle Bridge across the water.",
- gotIt:"GOT IT!",paused:"PAUSED",resume:"RESUME",restart:"RESTART",menu:"MENU",
+ gotIt:"GOT IT!",paused:"PAUSED",resume:"RESUME",restart:"RESTART",menu:"LOBBY",
  rTimeL:"TIME",rCoinsL:"COINS",rSpeedL:"TOP SPEED",rBestL:"BEST",raceAgain:"RACE AGAIN",
  gas:"GAS",boost:"BOOST",jump:"JUMP",speedUnit:"km/h",
- pos:function(p){return "POS "+p+"<small>/8</small>";},
+ pos:function(p){return ordinal(p);},posBig:function(p){return ordinal(p);},
  lap:function(l,n,fin){return "LAP "+l+"/"+n+(fin?" · FINAL":"");},
  fps:function(f,ms,bloom){return f+" FPS · "+ms+"ms · Bloom "+bloom;},
  bloomOn:"ON",bloomOff:"OFF",bloomEco:"OFF · Eco",bloomFallback:"Fallback",
@@ -1844,7 +2069,7 @@ en:{docTitle:"CHINA RALLY RACING · Tianjin Rally",titleL1:"CHINA RALLY",
  muteAria:"Mute",levelSelect:"Level select",pauseAria:"Pause",errPrefix:"Error: ",runErrPrefix:"Runtime error: ",
  difficulty:"DIFFICULTY",diffEasy:"EASY",diffNormal:"NORMAL",diffHard:"HARD",
  changeLevel:"CHANGE LEVEL",levelCurrent:"CURRENT",levelBestNone:"BEST —",
- levelMeta:function(km,laps,n){return km+" KM × "+laps+" LAPS · "+n+" LANDMARKS";},
+ levelMeta:function(km,laps,n){return km+"KM×"+laps;},
  levelBest:function(t){return "BEST "+t;},levelSwitching:function(n){return "Switching to "+n+"…";},
  levelName_tianjin:"TIANJIN RALLY",levelName_beijing:"BEIJING RALLY",levelName_shanghai:"SHANGHAI RALLY",levelName_chongqing:"CHONGQING RALLY",levelName_xian:"XI'AN RALLY",levelName_sichuan:"SICHUAN RALLY",levelName_harbin:"HARBIN RALLY",levelName_hangzhou:"HANGZHOU RALLY",levelName_lhasa:"LHASA RALLY",levelName_dunhuang:"DUNHUANG RALLY",gateMid:"CLIFF RETURN",
  modeRace:"RACE",modeTT:"TIME TRIAL",
@@ -15119,8 +15344,13 @@ function applyLang(){
  $("diffEasyBtn").classList.toggle("sel",DIFF==="easy");
  $("diffNormalBtn").classList.toggle("sel",DIFF==="normal");
  $("diffHardBtn").classList.toggle("sel",DIFF==="hard");
- $("modeRaceBtn").classList.toggle("sel",MODE==="race");
- $("modeTTBtn").classList.toggle("sel",MODE==="tt");
+ var _city=T("levelName_"+LEVEL.id),_best=levelBestText(LEVEL);
+ $("menuCityChip").textContent=T("cityBest")(_city,_best);
+ $("levelCur").textContent=_city+" · "+_best;
+ $("diffChip").textContent=T(DIFF==="easy"?"diffEasy":DIFF==="hard"?"diffHard":"diffNormal");
+ $("startSub").textContent=T("startSub")(_city,(LAP_LEN/1000).toFixed(2));
+ $("navLangTxt").textContent=(LANG==="zh")?"EN":"中文";
+ posBoxEl.classList.toggle("tt",MODE==="tt");
  $("langZhBtn").classList.toggle("sel",LANG==="zh");
  $("langEnBtn").classList.toggle("sel",LANG==="en");
  /* landmark floating labels */
@@ -15462,7 +15692,13 @@ $("muteBtn").addEventListener("click",toggleMute);
 $("muteBtn2").addEventListener("click",toggleMute);
 $("pauseBtn").addEventListener("click",function(){togglePause();});
 $("camToast").textContent=camAuto?T("camAuto"):T("camLock");
-$("startBtn").addEventListener("click",function(){AudioSys.init();AudioSys.resume();startRun();});
+$("startBtn").addEventListener("click",function(){AudioSys.init();AudioSys.resume();if(MODE!=="race")setMode("race");startRun();});
+$("ttBtn").addEventListener("click",function(){AudioSys.init();AudioSys.resume();if(MODE!=="tt")setMode("tt");startRun();});
+$("diffChip").addEventListener("click",function(){$("settingsCard").classList.add("on");});
+$("navLangBtn").addEventListener("click",function(){setLang(LANG==="zh"?"en":"zh");AudioSys.init();AudioSys.tone(880,0.12,"triangle",0.06,1175);});
+function pulseLevelRow(){var row=$("levelRow");if(!row)return;row.classList.remove("pulse");void row.offsetWidth;row.classList.add("pulse");var sel=row.querySelector(".levelCard.sel");if(sel&&sel.focus)sel.focus({preventScroll:true});}
+$("navLevelBtn").addEventListener("click",pulseLevelRow);
+$("menuCityChip").addEventListener("click",pulseLevelRow);
 $("controlsBtn").addEventListener("click",function(){$("controlsCard").classList.add("on");});
 $("controlsClose").addEventListener("click",function(){$("controlsCard").classList.remove("on");});
 $("resumeBtn").addEventListener("click",function(){togglePause();});
@@ -15485,8 +15721,6 @@ function setMode(m){if(m!=="race"&&m!=="tt")return;MODE=m;
 $("diffEasyBtn").addEventListener("click",function(){setDifficulty("easy");});
 $("diffNormalBtn").addEventListener("click",function(){setDifficulty("normal");});
 $("diffHardBtn").addEventListener("click",function(){setDifficulty("hard");});
-$("modeRaceBtn").addEventListener("click",function(){setMode("race");});
-$("modeTTBtn").addEventListener("click",function(){setMode("tt");});
 /* ================= level select =================
    Cards are generated from LEVEL_DEFS: route mini-map simulated from
    the segment profile, lap length from segment lengths, landmark
@@ -15564,10 +15798,9 @@ function renderLevelCards(){
    btn.type="button";
    btn.className="levelCard"+(def.id===LEVEL.id?" sel":"");
    btn.setAttribute("aria-pressed",def.id===LEVEL.id?"true":"false");
-   btn.innerHTML='<span class="lcTop">'+levelRouteSVG(def)+
-     '<span><span class="lcName">'+T("levelName_"+def.id)+
-     '<span class="lcBadge">'+T("levelCurrent")+'</span></span>'+
-     '<span class="lcDesc">'+def.card.desc[LANG]+'</span></span></span>'+
+   btn.innerHTML='<span class="lcBg" aria-hidden="true">'+
+     STR.en["levelName_"+def.id].replace(" RALLY","")+'</span>'+
+     '<span class="lcTop"><span class="lcName">'+(LANG==="zh"?T("levelName_"+def.id).replace("拉力",""):T("levelName_"+def.id).replace(" RALLY",""))+'</span></span>'+
      '<span class="lcMeta">'+
      T("levelMeta")(levelLapKm(def).toFixed(2),def.laps,def.landmarks.length)+'</span>'+
      '<span class="lcBest">'+levelBestText(def)+'</span>';
@@ -15624,6 +15857,7 @@ function goLevelSelect(){
 }
 $("pauseLevelBtn").addEventListener("click",goLevelSelect);
 $("resultLevelBtn").addEventListener("click",goLevelSelect);
+$("nextBtn").addEventListener("click",function(){var i=LEVEL_DEFS.indexOf(LEVEL);var nx=LEVEL_DEFS[(i+1)%LEVEL_DEFS.length];$("resultCard").classList.remove("on");switchLevel(nx.id);});
 /* swipe across the cards to switch level */
 (function(){
  var row=$("levelRow"),tx0=null;
@@ -15674,7 +15908,7 @@ function startRun(){
 function toMenu(){
  state="menu";resetRace();P.s=START_S+(LEVEL.scenery==="beijing"?96:26);P.x=-1.4; /* menu pose past the gate (Beijing: past the overpass) */
  menuT0=elapsed;
- menuEl.style.display="block";hudEl.classList.remove("on");
+ menuEl.style.display="block";hudEl.classList.remove("on");applyLang();
  document.body.classList.remove("playing");
  countMsgEl.style.opacity=0;camInit=false;directorReset();
  placeRivals(0.016,elapsed);
@@ -15713,8 +15947,11 @@ function updateRanking(silent){
 function renderResult(){
  if(!lastResult)return;
  var R=lastResult;
+ var _ni=LEVEL_DEFS.indexOf(LEVEL),_nx=LEVEL_DEFS[(_ni+1)%LEVEL_DEFS.length];
+ $("nextBtn").textContent=T("nextStation")(T("levelName_"+_nx.id));
  if(R.mode==="tt"){
    $("resultTitle").textContent=R.newRecord?T("ttNewRecord"):T("ttFinish");
+   $("resultPos").textContent=fmtTime(R.t);
    $("rTime").textContent=fmtTime(R.t);
    $("rCoins").textContent=T("coinsUnit")(R.coins);
    $("rSpeed").textContent=T("speedVal")(Math.round(R.topSpeed*3.6));
@@ -15730,7 +15967,8 @@ function renderResult(){
      (R.deltaOld!==null?row(T("ttDeltaBest")(R.deltaOld),""):"");
    return;
  }
- $("resultTitle").textContent=R.pos===1?T("champion"):T("finishAt")(R.pos);
+ $("resultTitle").textContent=R.pos===1?T("champion"):T("finish");
+ $("resultPos").textContent=T("posBig")(R.pos);
  $("rTime").textContent=fmtTime(R.t);
  $("rCoins").textContent=T("coinsUnit")(R.coins);
  $("rSpeed").textContent=T("speedVal")(Math.round(R.topSpeed*3.6));
@@ -15739,7 +15977,7 @@ function renderResult(){
    var gap=row.time-R.winner;
    var nm=row.r.isPlayer?T("you"):((LANG==="en"&&row.r.nameEn)?row.r.nameEn:row.r.name);
    return '<div class="rankRow'+(row.r.isPlayer?" me":"")+'">'+
-     '<span class="rk">'+(i+1)+'</span>'+
+     '<span class="rk">'+(LANG==="en"?ordinal(i+1):(i+1))+'</span>'+
      '<span class="dot" style="background:#'+row.r.color.toString(16).padStart(6,"0")+'"></span>'+
      '<span class="nm">'+nm+(row.r.isPlayer?" ★":"")+'</span>'+
      '<span class="tm">'+fmtTime(row.time)+'</span>'+
@@ -15772,7 +16010,7 @@ function finishTT(t){
  var f=frameAt(P.s);
  for(var i=0;i<5;i++)spawnParticles(f.pos.clone().addScaledVector(f.U,4+i),36,
    pick([0xffd23e,0x19f2e2,0xff4fa3,0x7ede5e,0xff8a3d]),7,9,1.6,12);
- setTimeout(function(){if(state==="finished")$("resultCard").classList.add("on");},1100);
+ setTimeout(function(){if(state==="finished")$("resultCard").classList.add("on");},1500);
 }
 
 function finishRun(){
@@ -15798,11 +16036,11 @@ function finishRun(){
  lastResult={rows:rows,winner:winner,pos:playerPos,t:t,coins:P.coins,
    topSpeed:P.topSpeed,best:bestTime};
  renderResult();
- bigMessage(playerPos===1?T("champion"):T("finish"),"#ffe45e");
+ bigMessage(playerPos===1?T("champion"):T("finishAt")(playerPos),"#ffe45e");
  var f=frameAt(P.s);
  for(var i=0;i<5;i++)spawnParticles(f.pos.clone().addScaledVector(f.U,4+i),36,
    pick([0xffd23e,0x19f2e2,0xff4fa3,0x7ede5e,0xff8a3d]),7,9,1.6,12);
- setTimeout(function(){if(state==="finished")$("resultCard").classList.add("on");},1100);
+ setTimeout(function(){if(state==="finished")$("resultCard").classList.add("on");},1500);
 }
 function respawn(){
  P.s=P.checkpoint;P.x=0;P.vx=0;P.v=42;P.h=0;P.vh=0;P.airborne=false;P.onRail=false;P.flip=0;P.flipping=false;P.onShortcut=false;P.branchAir=false;
@@ -16879,14 +17117,16 @@ function updateCamera(dt,time){
      .addScaledVector(rh,Math.sin(theta));
    var perp=rh.clone().multiplyScalar(Math.cos(theta))
      .addScaledVector(fh,-Math.sin(theta));
-   var camDist=lerp(portrait?16.2:10.8,portrait?20:15,pan);
-   var camH=lerp(portrait?4.9:2.9,portrait?7.2:5.2,pan);
+   var camDist=lerp(portrait?15.6:10.8,portrait?19.5:15,pan);
+   var camH=lerp(portrait?3.0:2.9,portrait?5.6:5.2,pan);
    if(LEVEL.scenery==="beijing")camH*=0.72;
-   var lookDist=lerp(portrait?3:11,portrait?9:13,pan);
+   var lookDist=lerp(portrait?1.6:11,portrait?8:13,pan);
    var lookSide=lerp(portrait?1.75:7.6,portrait?1.2:3.2,pan);
-   var lookH=lerp(portrait?3.3:1.1,portrait?5.2:3.4,pan);
-   if(LEVEL.scenery==="beijing"&&portrait)lookH=lerp(1.15,3.6,pan);
-   if(LEVEL.scenery==="shanghai")lookH=lerp(portrait?2.6:1.4,portrait?7.5:5.5,pan);
+   /* portrait lobby: look low so the car sits in the showcase window
+      above the city cards instead of behind them */
+   var lookH=lerp(portrait?-1.7:1.1,portrait?1.4:3.4,pan);
+   if(LEVEL.scenery==="beijing"&&portrait)lookH=lerp(-1.8,0.8,pan);
+   if(LEVEL.scenery==="shanghai")lookH=lerp(portrait?-1.4:1.4,portrait?2.8:5.5,pan);
    var desired=playerPos.clone().addScaledVector(viewDir,-camDist)
      .addScaledVector(perp,(portrait?0.6:2.6)*(1-pan)+sway*0.35)
      .addScaledVector(f.U,camH);
@@ -17120,16 +17360,16 @@ function initMinimap(){
  samples.forEach(function(sm){
   minX=Math.min(minX,sm.pos.x);maxX=Math.max(maxX,sm.pos.x);
   minZ=Math.min(minZ,sm.pos.z);maxZ=Math.max(maxZ,sm.pos.z);});
- var sc=Math.min(168/(maxX-minX||1),168/(maxZ-minZ||1));
+ var sc=Math.min(128/(maxX-minX||1),208/(maxZ-minZ||1));
  minimapPath={sc:sc,cx:(minX+maxX)/2,cz:(minZ+maxZ)/2};
 }
 function minimapXY(pos){
- return [98+(pos.x-minimapPath.cx)*minimapPath.sc,
-         98+(pos.z-minimapPath.cz)*minimapPath.sc];
+ return [78+(pos.x-minimapPath.cx)*minimapPath.sc,
+         118+(pos.z-minimapPath.cz)*minimapPath.sc];
 }
 function drawMinimap(){
  if(!minimapCtx){initMinimap();if(!minimapCtx)return;}
- var c=minimapCtx;c.clearRect(0,0,196,196);
+ var c=minimapCtx;c.clearRect(0,0,156,236);
  c.lineJoin="round";c.lineCap="round";
  c.beginPath();
  for(var i=0;i<samples.length;i+=6){
