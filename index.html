@@ -15984,6 +15984,16 @@ function renderResult(){
      '<span class="gp">'+(i===0?T("winner"):(row.actual?"+":"≈+")+gap.toFixed(1)+"s")+'</span></div>';
  }).join("");
 }
+/* results drawer up: the race HUD (position, minimap, pause/mute,
+   speed, touch buttons and the fps line via body.playing) steps aside
+   so nothing shows through above the sheet; startRun/toMenu restore
+   their usual HUD state on race-again / back-to-lobby. */
+function showResultCard(){
+ if(state!=="finished")return;
+ hudEl.classList.remove("on");
+ document.body.classList.remove("playing");
+ $("resultCard").classList.add("on");
+}
 function finishTT(t){
  var lap2Time=P.time-ttLapStartT;
  ttLapSamples[1]=ttSamples;
@@ -16010,7 +16020,7 @@ function finishTT(t){
  var f=frameAt(P.s);
  for(var i=0;i<5;i++)spawnParticles(f.pos.clone().addScaledVector(f.U,4+i),36,
    pick([0xffd23e,0x19f2e2,0xff4fa3,0x7ede5e,0xff8a3d]),7,9,1.6,12);
- setTimeout(function(){if(state==="finished")$("resultCard").classList.add("on");},1500);
+ setTimeout(showResultCard,1500);
 }
 
 function finishRun(){
@@ -16040,7 +16050,7 @@ function finishRun(){
  var f=frameAt(P.s);
  for(var i=0;i<5;i++)spawnParticles(f.pos.clone().addScaledVector(f.U,4+i),36,
    pick([0xffd23e,0x19f2e2,0xff4fa3,0x7ede5e,0xff8a3d]),7,9,1.6,12);
- setTimeout(function(){if(state==="finished")$("resultCard").classList.add("on");},1500);
+ setTimeout(showResultCard,1500);
 }
 function respawn(){
  P.s=P.checkpoint;P.x=0;P.vx=0;P.v=42;P.h=0;P.vh=0;P.airborne=false;P.onRail=false;P.flip=0;P.flipping=false;P.onShortcut=false;P.branchAir=false;
@@ -17110,7 +17120,14 @@ function updateCamera(dt,time){
    function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
    var pan=reducedMotion?0:(smooth(5,9,mt)-smooth(13,17,mt));
    menuPan=pan;
-   var theta=pan*(LEVEL.scenery==="shanghai"?(portrait?0.92:0.70):(portrait?1.34:1.18))*(LEVEL.scenery==="beijing"?-1:1);
+   /* Beijing menu pose sits inside the rival pack (player past the
+      overpass at START+96, pack rendered around it), so its camera
+      rises over the rear rivals and orbits less, keeping the player
+      car centred with the gate/bridge behind it instead of letting
+      the pack and trackside lanterns fill the frame. */
+   var bjMenu=LEVEL.scenery==="beijing";
+   var theta=pan*(LEVEL.scenery==="shanghai"?(portrait?0.92:0.70)
+     :bjMenu?(portrait?0.66:0.58):(portrait?1.34:1.18))*(bjMenu?-1:1);
    var fh=f.F.clone();fh.y=0;fh.normalize();
    var rh=f.R.clone();rh.y=0;rh.normalize();
    var viewDir=fh.clone().multiplyScalar(Math.cos(theta))
@@ -17119,13 +17136,19 @@ function updateCamera(dt,time){
      .addScaledVector(fh,-Math.sin(theta));
    var camDist=lerp(portrait?15.6:10.8,portrait?19.5:15,pan);
    var camH=lerp(portrait?3.0:2.9,portrait?5.6:5.2,pan);
-   if(LEVEL.scenery==="beijing")camH*=0.72;
    var lookDist=lerp(portrait?1.6:11,portrait?8:13,pan);
    var lookSide=lerp(portrait?1.75:7.6,portrait?1.2:3.2,pan);
    /* portrait lobby: look low so the car sits in the showcase window
       above the city cards instead of behind them */
    var lookH=lerp(portrait?-1.7:1.1,portrait?1.4:3.4,pan);
-   if(LEVEL.scenery==="beijing"&&portrait)lookH=lerp(-1.8,0.8,pan);
+   if(bjMenu){
+     /* hold close and high over the player's nose so it fills the
+        showcase window clear of the pack around it, then pull back
+        on the pan to reveal Tiananmen behind the cars */
+     camDist=lerp(portrait?12.5:10.5,portrait?21:17,pan);
+     camH=lerp(portrait?5.8:4.6,portrait?6.4:5.6,pan);
+     if(portrait){lookSide=lerp(0.6,0.8,pan);lookH=lerp(-1.9,-0.8,pan);}
+   }
    if(LEVEL.scenery==="shanghai")lookH=lerp(portrait?-1.4:1.4,portrait?2.8:5.5,pan);
    var desired=playerPos.clone().addScaledVector(viewDir,-camDist)
      .addScaledVector(perp,(portrait?0.6:2.6)*(1-pan)+sway*0.35)
@@ -17297,7 +17320,7 @@ function updateCamera(dt,time){
  camera.position.copy(camPos).add(shakeOffset);
  camera.up.copy(camUp);
  camera.lookAt(camLook);
- var targetFov=(state==="menu"?66:camCur.fov)
+ var targetFov=(state==="menu"?(LEVEL.scenery==="beijing"?60:66):camCur.fov)
    +clamp(P.v/88,0,1)*(state==="menu"?11:camCur.fovSpeed)
    +(P.boosting?(state==="menu"?6:camCur.fovBoost):0)
    +P.dashKick*(state==="menu"?7:camCur.fovDash)
